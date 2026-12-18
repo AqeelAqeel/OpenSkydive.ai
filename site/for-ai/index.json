@@ -5,7 +5,7 @@
   "canonical_url": "https://openskydive.ai/for-ai/",
   "llms_txt": "https://openskydive.ai/llms.txt",
   "llms_full_txt": "https://openskydive.ai/llms-full.txt",
-  "updated_at": "2026-12-18T19:25:24Z",
+  "updated_at": "2026-12-18T19:48:43Z",
   "files": [
     {
       "path": "/for-ai/methodology.md",
@@ -27,17 +27,17 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 48863,
-      "sha256": "a37d0b66dc481abe96bbbd939aaf3de35a860bf1787c04793ff59c304f34164b",
+      "bytes": 53251,
+      "sha256": "4ca821af4f2f4091df13138ffba4d190030fac691967b77bb93c812962587f4e",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
     },
     {
       "path": "/for-ai/benchmarks/livebench_v01_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json",
       "media_type": "application/json",
-      "bytes": 5640,
-      "sha256": "7b9cbdde1a89b3df1c8e95d0ea440541e68de5a845c16221383f9f3e4ae37d01",
-      "description": "SkydiveLiveBench v0.1 raw results: 9 models x 84 real-clock moving-target, expiring-toast, and 150 ms layout-shift trials on one RTX PRO 6000."
+      "bytes": 9231,
+      "sha256": "16cd3fc9866d29f051d516ad729447676cdd38a72efb4ca5f7e7d91acf3a9a43",
+      "description": "SkydiveLiveBench v0.1 raw results: 15 models x 84 real-clock moving-target, expiring-toast, and 150 ms layout-shift trials on one RTX PRO 6000."
     },
     {
       "path": "/for-ai/benchmarks/suite_720p_raw.json",
@@ -75,9 +75,9 @@
       "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
       "media_type": "application/json",
-      "bytes": 3643,
-      "sha256": "cf0dfe54979774963601dc82871d23fbbd6dc4846f39c64316e41f18bb509be4",
-      "description": "ScreenSpot-Pro-100 raw results: 12 models (native bf16, 1280px Q8_0 GGUF, and 2-look zoomed crop) x 100 pro-app 4K/CAD/IDE controls on one RTX PRO 6000."
+      "bytes": 4189,
+      "sha256": "22e2a7ab3df64c4a185de7664b7d3c5d996dad954b5f8f7b0daed9d8f37f636b",
+      "description": "ScreenSpot-Pro-100 raw results: 14 models (native bf16, 1280px Q8_0 GGUF, and 2-look zoomed crop) x 100 pro-app 4K/CAD/IDE controls on one RTX PRO 6000."
     },
     {
       "path": "/for-ai/benchmarks/screenspot_pro100_manifest.json",
