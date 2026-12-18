@@ -336,6 +336,71 @@
       "icon_pct": 28.9,
       "p50_ms": 32177.9,
       "vram_gb": 21.84
+    },
+    "Deixis-0.8B-Games": {
+      "model": "Deixis-0.8B-Games",
+      "repo": "eschatialabs/Deixis-0.8B-Games",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 2.1,
+      "overall_pct": 16.0,
+      "hits": "16/100",
+      "text_pct": 21.0,
+      "icon_pct": 7.9,
+      "p50_ms": 447.7,
+      "p95_ms": 476.6
+    },
+    "Deixis-4B-Games": {
+      "model": "Deixis-4B-Games",
+      "repo": "eschatialabs/Deixis-4B-Games",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 10.95,
+      "overall_pct": 43.0,
+      "hits": "43/100",
+      "text_pct": 54.8,
+      "icon_pct": 23.7,
+      "p50_ms": 519.0,
+      "p95_ms": 541.8
+    },
+    "Qwen3-VL-2B-Instruct": {
+      "model": "Qwen3-VL-2B-Instruct",
+      "repo": "Qwen/Qwen3-VL-2B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 13.47,
+      "overall_pct": 17.0,
+      "hits": "17/100",
+      "text_pct": 24.2,
+      "icon_pct": 5.3,
+      "p50_ms": 339.4,
+      "p95_ms": 401.8
+    },
+    "OS-Atlas-Base-7B": {
+      "model": "OS-Atlas-Base-7B",
+      "repo": "OS-Copilot/OS-Atlas-Base-7B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 20.93,
+      "overall_pct": 10.0,
+      "hits": "10/100",
+      "text_pct": 16.1,
+      "icon_pct": 0.0,
+      "p50_ms": 518.7,
+      "p95_ms": 640.3
+    },
+    "ShowUI-2B": {
+      "model": "ShowUI-2B",
+      "repo": "showlab/ShowUI-2B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 21.11,
+      "overall_pct": 4.0,
+      "hits": "4/100",
+      "text_pct": 6.5,
+      "icon_pct": 0.0,
+      "p50_ms": 361.4,
+      "p95_ms": 375.0
     }
   }
 }
