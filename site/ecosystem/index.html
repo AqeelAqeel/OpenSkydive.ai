@@ -64,7 +64,7 @@
             "name": "Which open-source Skydive alternatives train their own local action weights?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open-weight local action models tracked and benchmarked on openskydive.ai include OpenSkydive-9B v0.1-pre-alpha (Approximate Labs), Dexter-1 0.8B (Steelman Labs), Swooplet-Omni-2B, Kinglet-2B (OpenDive), Deixis-0.8B and Deixis-4B, LFM3-VL-2B-ComputerUse, Valen-Decision-1.5, Holo-3.1, UI-TARS-1.5 7B and NorthCUA-Nano 9B."
+              "text": "Open-weight local action models tracked and benchmarked on openskydive.ai include OpenSkydive-9B-preview (v0.2, Approximate Labs), Dexter-1 0.8B (Steelman Labs), Swooplet-Omni-2B, Kinglet-2B (OpenDive), Deixis-0.8B and Deixis-4B, LFM3-VL-2B-ComputerUse, Valen-Decision-1.5, Holo-3.1, Holo1.5, UI-TARS-1.5 7B, GTA1-7B, GUI-Owl-7B, Jedi-7B-1080p and NorthCUA-Nano 9B."
             }
           }
         ]
@@ -620,6 +620,17 @@
             <p class="caveat">BYO-model macOS app (no trained weights); waits for each screen to settle between Accessibility steps rather than steering continuously from live video.</p>
           </article>
 
+          <article id="paulibot" data-cat="runtimes" data-weights="false" data-os="macos">
+            <div class="project-heading">
+              <h3>PauliBot</h3>
+              <span class="project-type">Full-duplex voice &amp; Accessibility client (BYO / beta)</span>
+            </div>
+            <div class="attribution">CyboPal Lab <span>Apache 2.0 client</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Swift macOS 14+ voice assistant aimed at Computer Use and Robot Use. Reads interface text and macOS Accessibility controls first, falling back to screenshots only when visual context is needed to cut vision token usage.</p>
+            <div class="sources"><a href="https://github.com/cybopal/PauliBot">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://lab.cybopal.com/">CyboPal Lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">Apache-2.0 macOS client, while its hosted full-duplex omni-modal backend is currently in private beta with no open model weights released.</p>
+          </article>
+
           <div class="group-label" id="wrappers">More voice shells</div>
 
           <article id="shells-entry" data-cat="shells" data-weights="false" data-os="macos windows linux">
@@ -647,7 +658,13 @@
                     <th role="rowheader" scope="row"><a href="https://github.com/web-casa/divemakeup">divemakeup</a></th>
                     <td role="cell" class="meta-cell">Mac / Win / Linux</td>
                     <td role="cell" class="meta-cell">Check repo</td>
-                    <td role="cell">100% Go cross-platform Skydive-style voice and screen shell with native GPU pipeline.</td>
+                    <td role="cell">~30&nbsp;MB 100% Go + MyGo Native GPU cross-platform visual desktop tutor and Skydive-style shell (<a href="https://dive.makeup">dive.makeup</a>).</td>
+                  </tr>
+                  <tr role="row" data-os="macos linux">
+                    <th role="rowheader" scope="row"><a href="https://github.com/Rikinshah787/open-skydive">open-skydive (Rikinshah787)</a></th>
+                    <td role="cell" class="meta-cell">Mac / Linux (exp.)</td>
+                    <td role="cell" class="meta-cell">Apache 2.0</td>
+                    <td role="cell">Rust voice-and-screen desktop agent with remote control from a phone.</td>
                   </tr>
                   <tr role="row" data-os="macos">
                     <th role="rowheader" scope="row"><a href="https://github.com/zicojiao/opendive">opendive (zicojiao)</a></th>

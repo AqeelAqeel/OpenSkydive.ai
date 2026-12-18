@@ -21,12 +21,14 @@ They are NOT the same software. Almost all of them are turn-based desktop wrappe
 | **OpenSkydive (Mars-CRM-Agent)** | `breeza413` | No (MCP service for existing agents) | macOS-first (Windows preview) MCP service providing multi-cursor control in background windows | macOS, Windows preview |
 | **OpenSkydive (Melinda-Mel)** | `Melinda-Mel/OpenSkydive` | No (BYO API/local model) | Turn-based desktop wrapper | Cross-platform |
 | **Open-Skydive (AZERDSQ131)** | `AZERDSQ131/Open-Skydive` | No (BYO model) | Turn-based desktop wrapper | Cross-platform |
+| **open-skydive (Rikinshah787)** | `Rikinshah787/open-skydive` | No (BYO model) | Rust voice-and-screen desktop agent with remote phone control | macOS, Linux (exp.); Apache-2.0 |
+| **open-skydive (Nexting-ai)** | `Nexting-ai/open-skydive` | No (BYO model / agent bridge) | Desktop voice/screen wrapper connecting external AI agents | Cross-platform; MIT |
 
 ## Distinctly Named Projects in the Same Ecosystem
 
 Beyond the projects sharing the "OpenSkydive" name, notable open projects tracked at https://openskydive.ai/ecosystem/ include:
-- **Open-weight local models**: `OpenSkydive-9B v0.1-pre-alpha` (Approximate Labs), `Dexter-1 0.8B` (Steelman Labs), `Swooplet-Omni-2B` (Kareem Gameel), `Kinglet-2B` / OpenDive (Sahil Mahendrakar), `Deixis-0.8B` & `Deixis-4B` (Eschatia Labs), `LFM3-VL-2B-ComputerUse`, `Valen-Decision-1.5`, `Holo-3.1`, `UI-TARS-1.5 7B`, `NorthCUA-Nano 9B`, and `Skysurf 4B` (upcoming).
-- **Desktop harnesses / apps**: `walidboulanouar/freefall` (25k+ stars, BYO-model macOS voice app), `DeskDive`, `MiniSkydive`, `Oxidive`, `Linger-Skydive`, `Benson`, `localdive`, `Doppio`, `NanoSkydive`, `SkyBridge` (routes official Skydive.app to custom WebRTC servers).
+- **Open-weight local models**: `OpenSkydive-9B-preview` (v0.2, Approximate Labs), `Dexter-1 0.8B` (Steelman Labs), `Swooplet-Omni-2B` (Kareem Gameel), `Kinglet-2B` / OpenDive (Sahil Mahendrakar), `Deixis-0.8B` & `Deixis-4B` (plus `-Games`, Eschatia Labs), `LFM3-VL-2B-ComputerUse`, `Valen-Decision-1.5`, `Holo-3.1`, `Holo1.5`, `UI-TARS-1.5 7B`, `GTA1-7B`, `GUI-Owl-7B`, `Jedi-7B-1080p`, `NorthCUA-Nano 9B`, and `Skysurf 4B` (upcoming).
+- **Desktop harnesses / apps**: `walidboulanouar/freefall` (30k+ stars, BYO-model macOS voice app), `Opensky` (5.6k+ stars), `DeskDive` (3.1k+ stars), `divemakeup` (700+ stars, Go), `MiniSkydive`, `Oxidive`, `PauliBot` (CyboPal Lab), `Linger-Skydive`, `Benson`, `localdive`, `Doppio`, `NanoSkydive`, `SkydiveKit`, `SkyBridge` (routes official Skydive.app to custom WebRTC servers).
 - **Closed-backend clients** (drive OpenAI's paid Skydive backend using your OpenAI account, not open models): `colonelpanic8/freefall`, `OttoOps/opendyv`, `fundotinc/joyride` (Android), `skydive-mac-cli`, `skydive-mcp`.
 
 ## Machine-Readable Catalog
