@@ -59,13 +59,11 @@ node --check functions/api/waitlist.js
 node --check functions/api/interest.js
 ```
 
-## Deployment & PR security (Cloudflare Pages)
+## Deployment & PR security
 
-- **Build command:** *(none)*
-- **Build output directory:** `site`
-- **Root directory:** `/`
-- **KV binding security:** Bind `WAITLIST_KV` to **Production only** in Cloudflare Pages Settings -> Bindings. Keep `WAITLIST_KV` **unbound on Preview deployments** so untrusted external PRs can preview UI changes without access to production waitlist data.
-- **Branch protection:** Protect `main` with required CI (`Validate PR`) and CODEOWNERS review (especially on `functions/`, `.github/`, and `scripts/`).
+- **Automatic CD on merge to `main`:** `.github/workflows/deploy.yml` runs **only on `push` to `main`** (never on pull requests), validates `site/` and `functions/`, deploys to Cloudflare Pages (`openskydive`) using a least-privilege API token scoped solely to Pages Write + `openskydive.ai` Cache Purge, purges the edge cache, and smoke-tests `/`, `/api/waitlist`, and `/api/interest`.
+- **Zero KV exposure on external PRs:** `WAITLIST_KV` is bound to Production only in Cloudflare Pages (unbound on Preview), and PR workflows (`.github/workflows/ci.yml`) run with `contents: read` and zero secrets.
+- **Branch protection:** `main` requires passing `validate` CI, CODEOWNERS review on all paths (including `functions/`, `.github/`, `scripts/`, and `site/robots.txt`), and GitHub secret scanning + push protection.
 
 ## License
 

@@ -1,0 +1,60 @@
+name: Deploy openskydive.ai
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-openskydive
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate before deploy
+        run: |
+          node --check functions/api/waitlist.js
+          node --check functions/api/interest.js
+          python3 scripts/validate.py
+
+      - name: Deploy site/ and functions/ to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@latest pages deploy site \
+            --project-name=openskydive \
+            --branch=main
+
+      - name: Purge Cloudflare edge cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
+
+      - name: Smoke-test live site and API endpoints
+        run: |
+          sleep 8
+          test "$(curl -sS -o /dev/null -w '%{http_code}' https://openskydive.ai/)" = "200"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS https://openskydive.ai/api/waitlist)" = "204"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS https://openskydive.ai/api/interest)" = "204"
+          echo "Live deploy verified: / (200), /api/waitlist (204), /api/interest (204)."
