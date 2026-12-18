@@ -514,6 +514,42 @@
       "text_pct": 53.2,
       "icon_pct": 18.4,
       "p50_ms": 447.1
+    },
+    "GUI-Owl-1.5-2B": {
+      "model": "GUI-Owl-1.5-2B",
+      "repo": "mPLUG/GUI-Owl-1.5-2B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 4.76,
+      "overall_pct": 18.0,
+      "hits": "18/100",
+      "text_pct": 25.8,
+      "icon_pct": 5.3,
+      "p50_ms": 333.8
+    },
+    "GUI-Owl-1.5-4B": {
+      "model": "GUI-Owl-1.5-4B",
+      "repo": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 13.22,
+      "overall_pct": 28.0,
+      "hits": "28/100",
+      "text_pct": 29.0,
+      "icon_pct": 26.3,
+      "p50_ms": 408.9
+    },
+    "GUI-Owl-1.5-8B": {
+      "model": "GUI-Owl-1.5-8B",
+      "repo": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 26.52,
+      "overall_pct": 40.0,
+      "hits": "40/100",
+      "text_pct": 48.4,
+      "icon_pct": 26.3,
+      "p50_ms": 507.3
     }
   }
 }
