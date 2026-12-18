@@ -325,6 +325,17 @@
       "icon_pct": 0.0,
       "p50_ms": 872.3,
       "p95_ms": 1061.5
+    },
+    "MAI-UI-8B": {
+      "model": "MAI-UI-8B",
+      "repo": "Tongyi-MAI/MAI-UI-8B",
+      "n": 100,
+      "overall_pct": 54.0,
+      "hits": "54/100",
+      "text_pct": 69.4,
+      "icon_pct": 28.9,
+      "p50_ms": 32177.9,
+      "vram_gb": 21.84
     }
   }
 }

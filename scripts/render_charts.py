@@ -385,11 +385,11 @@ def main() -> int:
         y_label="Pro desktop accuracy (100 controls) ↑",
         points=ssp_pts,
         x_min=60.0,
-        x_max=16000.0,
-        x_ticks=[100, 200, 500, 1000, 2000, 5000, 10000],
+        x_max=42000.0,
+        x_ticks=[100, 200, 500, 1000, 2000, 5000, 10000, 30000],
         y_max=70.0,
         y_ticks=[0, 10, 20, 30, 40, 50, 60, 70],
-        always_label={"GTA1-7B", "UI-Venus-Ground-7B", "Fara-7B", "UI-TARS-1.5-7B", "Qwen3-VL-4B-Instruct", "Valen-Decision-1.5-0.8B"},
+        always_label={"MAI-UI-8B", "MAI-UI-2B", "GTA1-7B", "UI-Venus-Ground-7B", "GUI-Owl-7B", "Fara-7B", "UI-TARS-1.5-7B", "Qwen3-VL-4B-Instruct", "Valen-Decision-1.5-0.8B"},
     )
     lb_svg = build_svg_scatter(
         chart_id="livebench",

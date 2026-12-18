@@ -1405,6 +1405,25 @@
         "toast_stale_clicks": 24,
         "shift_150ms_pct": 0.0,
         "shift_decoy_clicks": 12
+      },
+      "MAI-UI-8B": {
+        "model": "MAI-UI-8B",
+        "repo": "Tongyi-MAI/MAI-UI-8B",
+        "runtime": "PyTorch SDPA bf16",
+        "loop": "1-shot screenshot",
+        "step_p50_ms": 3714.1,
+        "moving_80_pct": 0.0,
+        "moving_180_pct": 0.0,
+        "moving_320_pct": 8.3,
+        "moving_overall_pct": 2.8,
+        "moving_median_lag_px": 295.5,
+        "toast_200ms_pct": 0.0,
+        "toast_500ms_pct": 0.0,
+        "toast_1000ms_pct": 0.0,
+        "toast_overall_pct": 0.0,
+        "toast_stale_clicks": 36,
+        "shift_150ms_pct": 0.0,
+        "shift_decoy_clicks": 12
       }
     }
   },
@@ -1965,6 +1984,17 @@
         "icon_pct": 0.0,
         "p50_ms": 872.3,
         "p95_ms": 1061.5
+      },
+      "MAI-UI-8B": {
+        "model": "MAI-UI-8B",
+        "repo": "Tongyi-MAI/MAI-UI-8B",
+        "n": 100,
+        "overall_pct": 54.0,
+        "hits": "54/100",
+        "text_pct": 69.4,
+        "icon_pct": 28.9,
+        "p50_ms": 32177.9,
+        "vram_gb": 21.84
       }
     }
   },
