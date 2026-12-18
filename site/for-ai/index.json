@@ -27,16 +27,16 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 63437,
-      "sha256": "2fc992fa2ceb0f98f6f4aa5fb72defdb5448e19eec402467dc8c20e949cc903c",
+      "bytes": 67535,
+      "sha256": "15cd12fd30e44a99bef4a6a011930e3ca2bb5fed3ce1771236e8bfc4739f24c2",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
     },
     {
       "path": "/for-ai/benchmarks/livebench_v01_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json",
       "media_type": "application/json",
-      "bytes": 13309,
-      "sha256": "a171dbd46da403ababbb071fb65ef194e46805eb8c1c243d29be2ec863c6bde8",
+      "bytes": 15641,
+      "sha256": "a912ca4b4ce0c9d146df9f1efc5e000a21d64efdbca6292a055eb0f546e88653",
       "description": "Reaction-speed diagnostic raw results: 22 models x 84 physical-clock moving-target, expiring-toast, and 150 ms layout-shift trials on one RTX PRO 6000."
     },
     {
@@ -75,8 +75,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
       "media_type": "application/json",
-      "bytes": 6032,
-      "sha256": "bf81094e76299e8dc474e9ca2e67f414c6daaf7f919811e59a9b97ad94f98bb2",
+      "bytes": 7775,
+      "sha256": "31ca3b596641700cd46e40e925a6dd2f91a0770e79f3e46b284f1cc15aef3e41",
       "description": "ScreenSpot-Pro-100 raw results: 21 models (native bf16, 1280px Q8_0 GGUF, and 2-look zoomed crop) x 100 pro-app 4K/CAD/IDE controls on one RTX PRO 6000."
     },
     {
