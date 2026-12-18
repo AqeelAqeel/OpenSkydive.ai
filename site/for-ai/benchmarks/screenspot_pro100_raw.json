@@ -452,6 +452,32 @@
       "text_pct": 54.8,
       "icon_pct": 18.4,
       "p50_ms": 8439.5
+    },
+    "Holo2-8B": {
+      "model": "Holo2-8B",
+      "repo": "Hcompany/Holo2-8B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 18.28,
+      "overall_pct": 39.0,
+      "hits": "39/100",
+      "text_pct": 50.0,
+      "icon_pct": 21.1,
+      "p50_ms": 490.0,
+      "p95_ms": 495.6
+    },
+    "Qwen3-VL-30B-A3B-Instruct": {
+      "model": "Qwen3-VL-30B-A3B-Instruct",
+      "repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 66.62,
+      "overall_pct": 42.0,
+      "hits": "42/100",
+      "text_pct": 51.6,
+      "icon_pct": 26.3,
+      "p50_ms": 820.8,
+      "p95_ms": 856.4
     }
   }
 }
