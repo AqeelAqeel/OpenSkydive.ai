@@ -27,6 +27,8 @@ site/                       Static web root deployed to Cloudflare Pages
 ├── llms.txt, llms-full.txt Summaries for AI agents & search crawlers
 ├── robots.txt, sitemap.xml Crawler configuration
 functions/                  Cloudflare Pages Functions (/api/waitlist, /api/interest)
+bench/                      Open, reproducible same-GPU benchmark runner (720p & LiveBench v0.1)
+scripts/render_charts.py    Generates data-driven SVG Pareto charts & tables from site/benchmarks.json
 scripts/validate.py         Local & CI integrity + privacy checks
 .github/                    CODEOWNERS and PR validation workflow
 wrangler.toml.example       Example local Wrangler config (pages_build_output_dir = "site")
