@@ -305,6 +305,13 @@
             <td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td>
           </tr>
           <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo1.5-3B">Holo1.5 3B</a> <span>bf16 1-shot</span></th>
+            <td role="cell" data-label="Step p50">281.2&nbsp;ms</td>
+            <td role="cell" data-label="Move 80/180/320">42 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td>
+          </tr>
+          <tr role="row">
             <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1 4B</a> <span>bf16 1-shot</span></th>
             <td role="cell" data-label="Step p50">329.4&nbsp;ms</td>
             <td role="cell" data-label="Move 80/180/320">17 / 0 / 0%</td>
@@ -326,6 +333,13 @@
             <td role="cell" data-label="150 ms shift">0% <span>0 decoy</span></td>
           </tr>
           <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo1.5-7B">Holo1.5 7B</a> <span>bf16 1-shot</span></th>
+            <td role="cell" data-label="Step p50">390.3&nbsp;ms</td>
+            <td role="cell" data-label="Move 80/180/320">17 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td>
+          </tr>
+          <tr role="row">
             <th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5 7B</a> <span>bf16 1-shot</span></th>
             <td role="cell" data-label="Step p50"><b>409.7&nbsp;ms</b></td>
             <td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td>
@@ -338,6 +352,20 @@
             <td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td>
             <td role="cell" data-label="Toast TTL">0 / 50 / 67%</td>
             <td role="cell" data-label="150 ms shift">0% <span>10/12 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/microsoft/Fara-7B">Fara-7B</a> <span>bf16 1-shot</span></th>
+            <td role="cell" data-label="Step p50">784.5&nbsp;ms</td>
+            <td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 0 / 100%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/inclusionAI/UI-Venus-Ground-7B">UI-Venus-Ground 7B</a> <span>bf16 1-shot</span></th>
+            <td role="cell" data-label="Step p50">3,186.0&nbsp;ms</td>
+            <td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 0 / 0%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td>
           </tr>
         </tbody>
       </table>
@@ -799,9 +827,9 @@
       </div>
 
       <div id="screenspot-pro">
-        <h3>Dense pro desktop controls (ScreenSpot-Pro-100, 14 models, same GPU)</h3>
-        <p>100 stratified items across 10 professional apps (Blender, Photoshop, Premiere, PyCharm, Android Studio, Excel, AutoCAD, SolidWorks, macOS and Linux; 62 text targets and 38 tiny toolbar icons) on one RTX PRO 6000. <strong>Holo-3.1 9B</strong> reaches 62.0% (55.3% tiny icons) at 1.63&nbsp;s/step while scoring just 2.8% on LiveBench moving targets, underscoring the static-vs-live Pareto split. Capping 4K frames to 1280&nbsp;px / 600 tokens crushes tiny icons (Deixis-4B drops 40% to 12%), while a 45&nbsp;ms zoomed crop doubles Swooplet-Omni-2B from 10% to 23%. <a href="/for-ai/benchmarks/screenspot_pro100_raw.json">Raw JSON</a> · <a href="/for-ai/benchmarks/screenspot_pro100_manifest.json">100-item manifest</a>.</p>
-        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across 14 open models">
+        <h3>Dense pro desktop controls (ScreenSpot-Pro-100, 18 models, same GPU)</h3>
+        <p>100 stratified items across 10 professional apps (Blender, Photoshop, Premiere, PyCharm, Android Studio, Excel, AutoCAD, SolidWorks, macOS and Linux; 62 text targets and 38 tiny toolbar icons) on one RTX PRO 6000. <strong>Holo-3.1 9B</strong> reaches 62.0% (55.3% tiny icons) at 1.63&nbsp;s/step and <strong>Holo1.5 7B</strong> hits 47.0% at 954&nbsp;ms, while both score under 6% on LiveBench moving targets. Capping 4K frames to 1280&nbsp;px / 600 tokens crushes tiny icons (Deixis-4B drops 40% to 12%), while a 45&nbsp;ms zoomed crop doubles Swooplet-Omni-2B from 10% to 23%. <a href="/for-ai/benchmarks/screenspot_pro100_raw.json">Raw JSON</a> · <a href="/for-ai/benchmarks/screenspot_pro100_manifest.json">100-item manifest</a>.</p>
+        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across 18 open models">
           <thead role="rowgroup">
             <tr role="row">
               <th scope="col" role="columnheader">Model &amp; input mode</th>
@@ -822,12 +850,36 @@
               <td role="cell" data-label="VRAM">25.58&nbsp;GB</td>
             </tr>
             <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo1.5-7B">Holo1.5 7B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall"><b>47.0%</b> <span>47/100</span></td>
+              <td role="cell" data-label="Text"><b>50.0%</b></td>
+              <td role="cell" data-label="Tiny icons"><b>42.1%</b></td>
+              <td role="cell" data-label="Step p50">954.4&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">24.94&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo1.5-3B">Holo1.5 3B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall"><b>41.0%</b> <span>41/100</span></td>
+              <td role="cell" data-label="Text">48.4%</td>
+              <td role="cell" data-label="Tiny icons">28.9%</td>
+              <td role="cell" data-label="Step p50">686.1&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">24.92&nbsp;GB</td>
+            </tr>
+            <tr role="row">
               <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B">Deixis-4B</a> <span>bf16 native</span></th>
               <td role="cell" data-label="Overall"><b>40.0%</b> <span>40/100</span></td>
               <td role="cell" data-label="Text"><b>48.4%</b></td>
               <td role="cell" data-label="Tiny icons"><b>26.3%</b></td>
               <td role="cell" data-label="Step p50">499.8&nbsp;ms</td>
               <td role="cell" data-label="VRAM">9.97&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/inclusionAI/UI-Venus-Ground-7B">UI-Venus-Ground 7B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">39.0% <span>39/100</span></td>
+              <td role="cell" data-label="Text">48.4%</td>
+              <td role="cell" data-label="Tiny icons">23.7%</td>
+              <td role="cell" data-label="Step p50">13,141.0&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">17.68&nbsp;GB</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1 4B</a> <span>bf16 native</span></th>
@@ -844,6 +896,14 @@
               <td role="cell" data-label="Tiny icons">5.3%</td>
               <td role="cell" data-label="Step p50">308.0&nbsp;ms</td>
               <td role="cell" data-label="VRAM">2.15&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/microsoft/Fara-7B">Fara-7B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">25.0% <span>25/100</span></td>
+              <td role="cell" data-label="Text">35.5%</td>
+              <td role="cell" data-label="Tiny icons">7.9%</td>
+              <td role="cell" data-label="Step p50">1,086.0&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">17.30&nbsp;GB</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a> <span>Q8_0 2-look crop</span></th>

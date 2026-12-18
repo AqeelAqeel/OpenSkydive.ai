@@ -3,8 +3,8 @@
   "source_dataset": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
   "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB VRAM)",
   "item_count": 100,
-  "model_count": 14,
-  "updated_at": "2026-12-18T19:48:43Z",
+  "model_count": 18,
+  "updated_at": "2026-12-18T20:09:14Z",
   "results": {
     "Holo-3.1-0.8B": {
       "model": "Holo-3.1-0.8B",
@@ -159,6 +159,50 @@
       "icon_pct": 55.3,
       "p50_ms": 1630.6,
       "vram_gb": 25.58
+    },
+    "UI-Venus-Ground-7B": {
+      "model": "UI-Venus-Ground-7B",
+      "repo": "inclusionAI/UI-Venus-Ground-7B",
+      "n": 100,
+      "overall_pct": 39.0,
+      "hits": "39/100",
+      "text_pct": 48.4,
+      "icon_pct": 23.7,
+      "p50_ms": 13141.0,
+      "vram_gb": 17.68
+    },
+    "Fara-7B": {
+      "model": "Fara-7B",
+      "repo": "microsoft/Fara-7B",
+      "n": 100,
+      "overall_pct": 25.0,
+      "hits": "25/100",
+      "text_pct": 35.5,
+      "icon_pct": 7.9,
+      "p50_ms": 1086.0,
+      "vram_gb": 17.3
+    },
+    "Holo1.5-3B": {
+      "model": "Holo1.5-3B",
+      "repo": "Hcompany/Holo1.5-3B",
+      "n": 100,
+      "overall_pct": 41.0,
+      "hits": "41/100",
+      "text_pct": 48.4,
+      "icon_pct": 28.9,
+      "p50_ms": 686.1,
+      "vram_gb": 24.92
+    },
+    "Holo1.5-7B": {
+      "model": "Holo1.5-7B",
+      "repo": "Hcompany/Holo1.5-7B",
+      "n": 100,
+      "overall_pct": 47.0,
+      "hits": "47/100",
+      "text_pct": 50.0,
+      "icon_pct": 42.1,
+      "p50_ms": 954.4,
+      "vram_gb": 24.94
     }
   }
 }
