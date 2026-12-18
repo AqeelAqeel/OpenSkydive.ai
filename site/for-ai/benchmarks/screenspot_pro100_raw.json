@@ -401,6 +401,45 @@
       "icon_pct": 0.0,
       "p50_ms": 361.4,
       "p95_ms": 375.0
+    },
+    "Holo2-4B": {
+      "model": "Holo2-4B",
+      "repo": "Hcompany/Holo2-4B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 9.58,
+      "overall_pct": 42.0,
+      "hits": "42/100",
+      "text_pct": 51.6,
+      "icon_pct": 26.3,
+      "p50_ms": 341.7,
+      "p95_ms": 357.9
+    },
+    "Holo2-30B-A3B": {
+      "model": "Holo2-30B-A3B",
+      "repo": "Hcompany/Holo2-30B-A3B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 78.84,
+      "overall_pct": 43.0,
+      "hits": "43/100",
+      "text_pct": 54.8,
+      "icon_pct": 23.7,
+      "p50_ms": 770.4,
+      "p95_ms": 812.5
+    },
+    "UI-TARS-2B-SFT": {
+      "model": "UI-TARS-2B-SFT",
+      "repo": "ByteDance-Seed/UI-TARS-2B-SFT",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 22.03,
+      "overall_pct": 13.0,
+      "hits": "13/100",
+      "text_pct": 19.4,
+      "icon_pct": 2.6,
+      "p50_ms": 402.7,
+      "p95_ms": 420.2
     }
   }
 }
