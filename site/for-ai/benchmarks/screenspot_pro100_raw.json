@@ -478,6 +478,42 @@
       "icon_pct": 26.3,
       "p50_ms": 820.8,
       "p95_ms": 856.4
+    },
+    "Deixis-0.8B-Games (Q8_0 GGUF)": {
+      "model": "Deixis-0.8B-Games (Q8_0 GGUF)",
+      "repo": "eschatialabs/Deixis-0.8B-Games-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 1.95,
+      "overall_pct": 19.0,
+      "hits": "19/100",
+      "text_pct": 27.4,
+      "icon_pct": 5.3,
+      "p50_ms": 190.6
+    },
+    "Deixis-4B-Games (Q8_0 GGUF)": {
+      "model": "Deixis-4B-Games (Q8_0 GGUF)",
+      "repo": "eschatialabs/Deixis-4B-Games-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 5.96,
+      "overall_pct": 41.0,
+      "hits": "41/100",
+      "text_pct": 53.2,
+      "icon_pct": 21.1,
+      "p50_ms": 450.4
+    },
+    "Deixis-4B-Games (Q4_K_M GGUF)": {
+      "model": "Deixis-4B-Games (Q4_K_M GGUF)",
+      "repo": "eschatialabs/Deixis-4B-Games-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 4.34,
+      "overall_pct": 40.0,
+      "hits": "40/100",
+      "text_pct": 53.2,
+      "icon_pct": 18.4,
+      "p50_ms": 447.1
     }
   }
 }

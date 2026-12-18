@@ -27,16 +27,16 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 85455,
-      "sha256": "1c5f479f8b5606053cfdad51d73458d82e5000eee97a7f2fb5a56f6e1fb552d4",
+      "bytes": 90463,
+      "sha256": "1a0800a254a6323e8d9925b3953f030e0fc344ed9d89b2e0d08dfe64bb202341",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
     },
     {
       "path": "/for-ai/benchmarks/livebench_v01_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json",
       "media_type": "application/json",
-      "bytes": 23818,
-      "sha256": "a216831ab2250eb7c0cbc912759305f9376f84922b89ad57bcd94fcbc04aa2bc",
+      "bytes": 25701,
+      "sha256": "ae0047adae59bf5fa5ecdb25256d8658ceaa2ca9a54aff2f1229f88c46360b98",
       "description": "Reaction-speed diagnostic raw results: 22 models x 84 physical-clock moving-target, expiring-toast, and 150 ms layout-shift trials on one RTX PRO 6000."
     },
     {
@@ -59,8 +59,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 10394,
-      "sha256": "c9e48182fb06aec0922642c241f44215d55315685c26e6e9b76f55bf4d3e62e4",
+      "bytes": 12037,
+      "sha256": "69381b2668a46fc030693da41c8edb85db89a2918172473dec7c795fd71e043d",
       "description": "DeixisBench EN150 raw results: 9 models (5 PyTorch bf16 + 4 CUDA Q8_0 GGUF) x 150 click, drag, and absent-target refusal trials on one RTX PRO 6000."
     },
     {
@@ -75,8 +75,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
       "media_type": "application/json",
-      "bytes": 13391,
-      "sha256": "a7d9370ae002adcb803ba0335c369f0dba3bf6adbe99eb27bc7fa4782efeab61",
+      "bytes": 14591,
+      "sha256": "772ff16c00ec2d09e04ccee4e617f85c31e07419ff964b8e051baf6e7ba161b1",
       "description": "ScreenSpot-Pro-100 raw results: 21 models (native bf16, 1280px Q8_0 GGUF, and 2-look zoomed crop) x 100 pro-app 4K/CAD/IDE controls on one RTX PRO 6000."
     },
     {
