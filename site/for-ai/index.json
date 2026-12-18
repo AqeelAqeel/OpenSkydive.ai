@@ -27,8 +27,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 60680,
-      "sha256": "3a9b322639e86349d8896867f6b5c245ef6f95f8564fb3eed2c83d4218bc8d32",
+      "bytes": 63437,
+      "sha256": "2fc992fa2ceb0f98f6f4aa5fb72defdb5448e19eec402467dc8c20e949cc903c",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
     },
     {
@@ -59,8 +59,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 4978,
-      "sha256": "8ee06710810f73b008081375bdae7aa23f32c4b1555331e47340105567d318e4",
+      "bytes": 7375,
+      "sha256": "986a4c81302c463b408169e5ea63767e735b6a9150daf29aa1364433e458f108",
       "description": "DeixisBench EN150 raw results: 9 models (5 PyTorch bf16 + 4 CUDA Q8_0 GGUF) x 150 click, drag, and absent-target refusal trials on one RTX PRO 6000."
     },
     {

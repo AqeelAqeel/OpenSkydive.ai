@@ -1,14 +1,5 @@
 {
-  "benchmark": "DeixisBench EN150",
-  "source_dataset": "https://huggingface.co/datasets/eschatialabs/DeixisBench",
-  "license": "CC-BY-4.0",
-  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB VRAM)",
-  "splits": {
-    "click": 50,
-    "drag": 50,
-    "not_found": 50
-  },
-  "updated_at": "2026-12-18T18:30:06Z",
+  "description": "Stratified 150-item English slice of eschatialabs/DeixisBench (CC-BY-4.0, seed=20261218): 50 clicks, 50 drags, and 50 absent-target refusals with exact DOM boxes on one RTX PRO 6000.",
   "results": {
     "Deixis-0.8B": {
       "model": "Deixis-0.8B",
@@ -153,6 +144,86 @@
       "absent_refused": "0/50",
       "click_p50_ms": 63.8,
       "all_p50_ms": 64.8
+    },
+    "Holo-3.1 9B": {
+      "model": "Holo-3.1 9B",
+      "repo": "Hcompany/Holo-3.1-9B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 19.63,
+      "click_acc_pct": 52.0,
+      "click_hits": "26/50",
+      "false_refusal_pct": 6.0,
+      "drag_acc_pct": 24.0,
+      "drag_hits": "12/50",
+      "absent_refusal_pct": 2.0,
+      "absent_refused": "1/50",
+      "click_p50_ms": 716.6,
+      "all_p50_ms": 859.8
+    },
+    "Holo1.5 3B": {
+      "model": "Holo1.5 3B",
+      "repo": "Hcompany/Holo1.5-3B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 8.86,
+      "click_acc_pct": 48.0,
+      "click_hits": "24/50",
+      "false_refusal_pct": 2.0,
+      "drag_acc_pct": 0.0,
+      "drag_hits": "0/50",
+      "absent_refusal_pct": 26.0,
+      "absent_refused": "13/50",
+      "click_p50_ms": 366.2,
+      "all_p50_ms": 388.0
+    },
+    "Holo1.5 7B": {
+      "model": "Holo1.5 7B",
+      "repo": "Hcompany/Holo1.5-7B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 17.36,
+      "click_acc_pct": 60.0,
+      "click_hits": "30/50",
+      "false_refusal_pct": 0.0,
+      "drag_acc_pct": 0.0,
+      "drag_hits": "0/50",
+      "absent_refusal_pct": 0.0,
+      "absent_refused": "0/50",
+      "click_p50_ms": 460.9,
+      "all_p50_ms": 468.6
+    },
+    "Qwen3-VL-4B-Instruct": {
+      "model": "Qwen3-VL-4B-Instruct",
+      "repo": "Qwen/Qwen3-VL-4B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 9.63,
+      "click_acc_pct": 20.0,
+      "click_hits": "10/50",
+      "false_refusal_pct": 50.0,
+      "drag_acc_pct": 0.0,
+      "drag_hits": "0/50",
+      "absent_refusal_pct": 90.0,
+      "absent_refused": "45/50",
+      "click_p50_ms": 310.7,
+      "all_p50_ms": 225.4
+    },
+    "Qwen3-VL-8B-Instruct": {
+      "model": "Qwen3-VL-8B-Instruct",
+      "repo": "Qwen/Qwen3-VL-8B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 18.34,
+      "click_acc_pct": 8.0,
+      "click_hits": "4/50",
+      "false_refusal_pct": 68.0,
+      "drag_acc_pct": 0.0,
+      "drag_hits": "0/50",
+      "absent_refusal_pct": 90.0,
+      "absent_refused": "45/50",
+      "click_p50_ms": 395.9,
+      "all_p50_ms": 365.2
     }
   }
 }

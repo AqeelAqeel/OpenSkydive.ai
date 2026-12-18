@@ -321,6 +321,47 @@ def build_livebench_table(lb: dict) -> str:
     return "\n".join(out)
 
 
+def build_deixis_table(db: dict) -> str:
+    rows = sorted(
+        db.values(),
+        key=lambda r: (-(r["drag_acc_pct"] * 0.4 + r["click_acc_pct"] * 0.4 + r["absent_refusal_pct"] * 0.2), r["click_p50_ms"]),
+    )
+    out = [
+        f'        <table class="probe" role="table" aria-label="DeixisBench EN150 click, drag and refusal results across {len(rows)} models on RTX PRO 6000">',
+        '          <thead role="rowgroup"><tr role="row">',
+        '            <th role="columnheader" scope="col">Model &amp; runtime</th>',
+        '            <th role="columnheader" scope="col">Click (50)</th>',
+        '            <th role="columnheader" scope="col">False refusal</th>',
+        '            <th role="columnheader" scope="col">Drag (50)</th>',
+        '            <th role="columnheader" scope="col">Absent refused (50)</th>',
+        '            <th role="columnheader" scope="col">Click p50 / VRAM</th>',
+        '          </tr></thead>',
+        '          <tbody role="rowgroup">',
+    ]
+    for r in rows:
+        name = r["model"]
+        rt = "Q8_0 GGUF" if "Q8_0" in name else "bf16"
+        disp = name.replace(" (Q8_0 GGUF)", "")
+        clk = f'<b>{r["click_acc_pct"]:.1f}%</b>' if r["click_acc_pct"] >= 50.0 else f'{r["click_acc_pct"]:.1f}%'
+        fref = f'<b>{r["false_refusal_pct"]:.1f}%</b>' if r["false_refusal_pct"] <= 4.0 and r["click_acc_pct"] >= 35.0 else f'{r["false_refusal_pct"]:.1f}%'
+        drg = f'<b>{r["drag_acc_pct"]:.1f}%</b>' if r["drag_acc_pct"] >= 24.0 else f'{r["drag_acc_pct"]:.1f}%'
+        absr = f'<b>{r["absent_refusal_pct"]:.1f}%</b>' if r["absent_refusal_pct"] >= 60.0 and r["false_refusal_pct"] <= 20.0 else f'{r["absent_refusal_pct"]:.1f}%'
+        p50 = f'{r["click_p50_ms"]:,.1f}&nbsp;ms'
+        p50_b = f'<b>{p50}</b>' if r["click_p50_ms"] <= 200.0 else p50
+        out.append(
+            f'            <tr role="row">'
+            f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{rt}</span></th>'
+            f'<td role="cell" data-label="Click">{clk} <span>{html.escape(r["click_hits"])}</span></td>'
+            f'<td role="cell" data-label="False refusal">{fref}</td>'
+            f'<td role="cell" data-label="Drag">{drg} <span>{html.escape(r["drag_hits"])}</span></td>'
+            f'<td role="cell" data-label="Absent refused">{absr} <span>{html.escape(r["absent_refused"])}</span></td>'
+            f'<td role="cell" data-label="Click p50 / VRAM">{p50_b} <span>{r["vram_gb"]:.2f}&nbsp;GB</span></td>'
+            f'</tr>'
+        )
+    out.append('          </tbody></table>')
+    return "\n".join(out)
+
+
 def replace_block(text: str, marker: str, content: str) -> str:
     pat = re.compile(rf"(<!-- AUTO:{marker}:START -->).*?(<!-- AUTO:{marker}:END -->)", re.S)
     m = pat.search(text)
@@ -333,6 +374,7 @@ def main() -> int:
     data = json.loads(BENCH_JSON.read_text(encoding="utf-8"))
     ssp = data["screenspot_pro_100"]["results"]
     lb = data["skydive_livebench_v01"]["results"]
+    db = data["deixisbench_en150"]["results"]
 
     ssp_pts = [{"name": v["model"], "time": float(v["p50_ms"]), "rate": float(v["overall_pct"])} for v in ssp.values()]
     lb_pts = [{"name": v["model"], "time": float(v["step_p50_ms"]), "rate": float(v["moving_overall_pct"])} for v in lb.values()]
@@ -375,12 +417,15 @@ def main() -> int:
     page = BENCH_HTML.read_text(encoding="utf-8")
     page = replace_block(page, "SSP_CHART", ssp_svg)
     page = replace_block(page, "SSP_TABLE", build_ssp_table(ssp))
+    page = replace_block(page, "DEIXIS_TABLE", build_deixis_table(db))
     page = replace_block(page, "LB_CHART", lb_svg)
     page = replace_block(page, "LB_TABLE", build_livebench_table(lb))
     page = re.sub(r"ScreenSpot-Pro-100, \d+ models", f"ScreenSpot-Pro-100, {len(ssp)} models", page)
+    page = re.sub(r"DeixisBench EN150(?:, \d+ models)?", f"DeixisBench EN150, {len(db)} models", page)
+    page = re.sub(r"we evaluated \d+ models \(both PyTorch bf16", f"we evaluated {len(db)} models (both PyTorch bf16", page)
     page = re.sub(r"Reaction-speed diagnostic \(\d+ models", f"Reaction-speed diagnostic ({len(lb)} models", page)
     BENCH_HTML.write_text(page, encoding="utf-8")
-    print(f"Rendered synced SVG charts & tables: ScreenSpot-Pro-100 ({len(ssp)} models), LiveBench ({len(lb)} models).")
+    print(f"Rendered synced SVG charts & tables: ScreenSpot-Pro-100 ({len(ssp)} models), DeixisBench ({len(db)} models), LiveBench ({len(lb)} models).")
     return 0
 
 
