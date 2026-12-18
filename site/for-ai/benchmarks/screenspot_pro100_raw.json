@@ -550,6 +550,18 @@
       "text_pct": 48.4,
       "icon_pct": 26.3,
       "p50_ms": 507.3
+    },
+    "GUI-Owl-1.5-32B": {
+      "model": "GUI-Owl-1.5-32B",
+      "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 67.9,
+      "overall_pct": 43.0,
+      "hits": "43/100",
+      "text_pct": 54.8,
+      "icon_pct": 23.7,
+      "p50_ms": 1979.7
     }
   }
 }

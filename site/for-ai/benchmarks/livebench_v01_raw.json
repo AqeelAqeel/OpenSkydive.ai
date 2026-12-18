@@ -874,6 +874,25 @@
       "toast_stale_clicks": 12,
       "shift_150ms_pct": 0.0,
       "shift_decoy_clicks": 12
+    },
+    "GUI-Owl-1.5-32B": {
+      "model": "GUI-Owl-1.5-32B",
+      "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+      "runtime": "PyTorch SDPA bf16",
+      "loop": "1-shot screenshot",
+      "step_p50_ms": 1309.2,
+      "moving_80_pct": 0.0,
+      "moving_180_pct": 0.0,
+      "moving_320_pct": 0.0,
+      "moving_overall_pct": 0.0,
+      "moving_median_lag_px": 234.2,
+      "toast_200ms_pct": 0.0,
+      "toast_500ms_pct": 0.0,
+      "toast_1000ms_pct": 0.0,
+      "toast_overall_pct": 0.0,
+      "toast_stale_clicks": 36,
+      "shift_150ms_pct": 0.0,
+      "shift_decoy_clicks": 12
     }
   }
 }

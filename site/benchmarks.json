@@ -1728,6 +1728,25 @@
         "toast_stale_clicks": 12,
         "shift_150ms_pct": 0.0,
         "shift_decoy_clicks": 12
+      },
+      "GUI-Owl-1.5-32B": {
+        "model": "GUI-Owl-1.5-32B",
+        "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+        "runtime": "PyTorch SDPA bf16",
+        "loop": "1-shot screenshot",
+        "step_p50_ms": 1309.2,
+        "moving_80_pct": 0.0,
+        "moving_180_pct": 0.0,
+        "moving_320_pct": 0.0,
+        "moving_overall_pct": 0.0,
+        "moving_median_lag_px": 234.2,
+        "toast_200ms_pct": 0.0,
+        "toast_500ms_pct": 0.0,
+        "toast_1000ms_pct": 0.0,
+        "toast_overall_pct": 0.0,
+        "toast_stale_clicks": 36,
+        "shift_150ms_pct": 0.0,
+        "shift_decoy_clicks": 12
       }
     }
   },
@@ -2657,6 +2676,18 @@
         "text_pct": 48.4,
         "icon_pct": 26.3,
         "p50_ms": 507.3
+      },
+      "GUI-Owl-1.5-32B": {
+        "model": "GUI-Owl-1.5-32B",
+        "repo": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+        "runtime": "PyTorch SDPA bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 67.9,
+        "overall_pct": 43.0,
+        "hits": "43/100",
+        "text_pct": 54.8,
+        "icon_pct": 23.7,
+        "p50_ms": 1979.7
       }
     }
   },
