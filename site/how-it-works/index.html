@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How live computer use works | OpenSkydive</title>
+  <meta name="description" content="Compare how two agents scrub a video to find an open door, see how three local models share the work and compare hardware for running OpenSkydive.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/how-it-works/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="How live computer use works | OpenSkydive">
+  <meta property="og:description" content="Compare how two agents scrub a video to find an open door, see how three local models share the work and compare hardware for running OpenSkydive.">
+  <meta property="og:url" content="https://openskydive.ai/how-it-works/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/how-it-works-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/how-it-works-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Turn-based vs. live control. Halftone illustration of a classic computer mouse above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/how-it-works/">
+  <meta name="twitter:title" content="How live computer use works | OpenSkydive">
+  <meta name="twitter:description" content="Compare how two agents scrub a video to find an open door, see how three local models share the work and compare hardware for running OpenSkydive.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/how-it-works-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Turn-based vs. live control. Halftone illustration of a classic computer mouse above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <script src="/assets/how-it-works.js?v=20261218g" defer></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "How live computer use works",
+        "url": "https://openskydive.ai/how-it-works/",
+        "author": {"@type": "Organization", "name": "Approximate Labs"},
+        "dateModified": "2026-12-18"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is live computer use different from turn-based computer-use agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turn-based agents send a static screenshot to a model and wait 1 to 5+ seconds for one click or keystroke. Live control reads a continuous screen stream at 5 frames per second (every 200 ms) and emits mouse and keyboard chunks at 30 actions per second so the cursor keeps adjusting while targets move."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does OpenSkydive combine fast mouse control with language-model planning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenSkydive pairs a local 9B visual motor (adapted from Lumine-2) with a slower language model planner running asynchronously in the background plus a local speech model, so the pointer keeps moving while reasoning runs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="how-it-works">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/" aria-current="page">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page guide">
+    <div class="page-title">
+      <img class="chapter" src="/assets/mouse.webp" width="400" height="276" alt="">
+      <h1>Turn-based vs. <em>live control</em></h1>
+      <p>Who stops when the door opens at 0:14?</p>
+    </div>
+    <figure class="comparison" id="comparison" aria-label="Two agents looking for the open door in the same video">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <pattern id="wall" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="#dfecff"/>
+            <path fill="#729eef" d="M0 1h2v2H0zm3 3h2v2H3z"/>
+          </pattern>
+          <linearGradient id="floor" x2="0" y2="1">
+            <stop stop-color="#93aada"/><stop offset=".25" stop-color="#d6e3ff"/><stop offset="1" stop-color="#b1c9f5"/>
+          </linearGradient>
+          <linearGradient id="sunrise" x2="0" y2="1">
+            <stop stop-color="#ffbc6c"/><stop offset=".47" stop-color="#fff9ce"/><stop offset=".7" stop-color="#ffd791"/><stop offset="1" stop-color="#f3a84c"/>
+          </linearGradient>
+          <radialGradient id="bounce">
+            <stop stop-color="#ffdf94" stop-opacity=".8"/><stop offset="1" stop-color="#ffc372" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="paint" x2=".25" y2="1">
+            <stop stop-color="#1f3b81"/><stop offset=".5" stop-color="#152960"/><stop offset="1" stop-color="#0c1940"/>
+          </linearGradient>
+          <linearGradient id="brass" x2="0" y2="1">
+            <stop stop-color="#fff3ce"/><stop offset=".5" stop-color="#e8bc71"/><stop offset="1" stop-color="#945c29"/>
+          </linearGradient>
+          <g id="room">
+            <path fill="url(#wall)" d="M-48 0h736v300H-48z"/>
+            <path fill="#c3cbd0" d="M-48 281h736v19H-48z"/>
+            <path stroke="#e3ebf1" stroke-width="3" d="M-48 280h736"/>
+            <path stroke="#738190" d="M-48 285h736"/>
+            <path fill="url(#floor)" d="M-48 300h736v60H-48z"/>
+            <path fill="none" stroke="#18202e" opacity=".55" d="M-48 301h736M-48 321h736M-48 351h736M99 300l-99 60m209-60-52 60m163-60v60m111-60 52 60m58-60 99 60"/>
+            <path fill="#192432" opacity=".38" d="M228 300V25h176l15 13v262z"/>
+            <path fill="#f8faff" d="M235 300V31h170v269z"/>
+            <path stroke="#fafafa" stroke-width="3" fill="none" d="M236 300V32h168v268"/>
+            <path stroke="#909eac" stroke-width="2" fill="none" d="M242 300V38h156v262"/>
+            <path stroke="#fff" stroke-width="2" fill="none" d="M245 300V41h150v259"/>
+            <path fill="#8c99a6" d="M250 300V46h140v254z"/>
+            <path fill="#17212e" d="M252 300V48h136v252z"/>
+            <rect x="444" y="154" width="17" height="25" rx="2" fill="#394656"/>
+            <rect x="443" y="152" width="17" height="25" rx="2" fill="#cdd6dd"/>
+            <path fill="#86929e" d="M447 157h9v15h-9z"/>
+            <path fill="#f7f8f9" d="M448 158h7v11h-7z"/>
+          </g>
+          <g id="daylight">
+            <ellipse fill="url(#bounce)" cx="320" cy="266" rx="236" ry="244"/>
+            <path fill="url(#sunrise)" d="M252 48h136v252H252z"/>
+            <circle fill="#fffef1" cx="348" cy="142" r="25"/>
+            <path fill="#fac07f" d="M252 172l27-14 34 26 43-14 32 14v23H252z"/>
+            <path fill="#db915e" d="M252 196l35-10 22 7 54-14 25-13v42H252z"/>
+            <path fill="#995c42" d="M252 184l36 11 29 6 37-6 34-15v31H252z"/>
+            <path fill="#ffe4a0" d="M252 209h136v91H252z"/>
+            <path fill="#fffadd" d="M335 209h23l-10 5 21 6-28 2 37 11-47 7 32 13-23 47h-53l37-46-18-14 42-6-32-12 27-5z"/>
+            <path fill="#b97240" d="M252 204l48 11-48 4zm136-5-37 11 37 5z"/>
+            <path fill="#f4af52" d="M252 300h136l-78 60H45z"/>
+            <path fill="#fff3bd" d="M271 300h107l-89 60H83z"/>
+            <path stroke="#c88d49" opacity=".7" d="M179 321h181M76 351h246M320 300v52"/>
+          </g>
+          <g id="door-panel">
+            <path fill="url(#paint)" stroke="#182638" stroke-width="2" d="M1 1h130v248H1z"/>
+            <path fill="none" stroke="#9ebbf8" stroke-width="2" d="M15 15h102v107H15zm0 131h102v83H15z"/>
+            <path fill="none" stroke="#15253a" stroke-width="4" d="M17 16h99v103H17zm0 131h99v79H17z"/>
+            <path fill="none" stroke="#607fbd" stroke-width="2" d="M22 115V22h90m-90 199v-68h90"/>
+            <path stroke="#a9b4b8" stroke-width="4" d="M0 22v14m0 172v14"/>
+            <circle fill="#19202c" cx="119" cy="135" r="8"/>
+            <circle fill="url(#brass)" cx="119" cy="133" r="7"/>
+            <path stroke="#182537" stroke-width="6" stroke-linecap="round" d="M119 136H94"/>
+            <rect fill="url(#brass)" x="91" y="130" width="31" height="6" rx="3"/>
+          </g>
+          <path id="cursor" d="M2 2 3 24l5-5 5 10 5-3-5-9 8-1Z" stroke="#101721" stroke-width="1.7" stroke-linejoin="round" fill="#fff"/>
+        </defs>
+      </svg>
+      <div class="lanes">
+        <div class="lane turn">
+          <div class="lane-title"><h2>Turn-based</h2><span>Screenshot → wait → jump</span></div>
+          <div class="video-preview">
+            <div class="doorway">
+              <svg viewBox="-48 0 736 360" aria-hidden="true"><use href="#room"/><use href="#daylight" class="daylight"/></svg>
+              <svg viewBox="0 0 132 250" class="door" aria-hidden="true"><use href="#door-panel"/></svg>
+              <span class="door-state">Door closed</span>
+              <span class="reply" hidden>Waiting for reply…</span>
+            </div>
+            <div class="video-timeline">
+              <span class="timestamp">0:04</span>
+              <div class="seek-track" aria-hidden="true">
+                <span class="playhead"><svg viewBox="0 0 24 32"><use href="#cursor"/></svg></span>
+              </div>
+              <span>0:24</span>
+            </div>
+          </div>
+          <p class="result">Took a screenshot at 0:04</p>
+        </div>
+        <div class="lane live">
+          <div class="lane-title"><h2>Live control</h2><span>5 frames per second</span></div>
+          <div class="video-preview">
+            <div class="doorway">
+              <svg viewBox="-48 0 736 360" aria-hidden="true"><use href="#room"/><use href="#daylight" class="daylight"/></svg>
+              <svg viewBox="0 0 132 250" class="door" aria-hidden="true"><use href="#door-panel"/></svg>
+              <span class="door-state">Door closed</span><span class="frame-count">Frame 1 of 15</span>
+            </div>
+            <div class="video-timeline">
+              <span class="timestamp">0:04</span>
+              <div class="seek-track" aria-hidden="true">
+                <span class="playhead"><svg viewBox="0 0 24 32"><use href="#cursor"/></svg></span>
+              </div>
+              <span>0:24</span>
+            </div>
+          </div>
+          <p class="result">Dragging the timeline…</p>
+        </div>
+      </div>
+      <div class="transport" hidden>
+        <button type="button" class="play"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M3 1 15 8 3 15Z"/><path d="M2 1h4v14H2zm8 0h4v14h-4z"/></svg><span>Play</span></button>
+        <div class="scrub">
+          <input type="range" min="0" max="4000" step="10" value="0" aria-label="Comparison playback time">
+        </div>
+        <span class="time">0.00 s</span>
+      </div>
+      <figcaption>
+        <span>Watch the gold marks. The jumps miss in both directions. Live control checks the video every 200&nbsp;ms and stops at 0:14.</span>
+        <a href="#experience">What it feels like today <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </figcaption>
+    </figure>
+    <section class="reading" id="what-makes-skydive">
+      <h2>What makes Skydive different</h2>
+      <p>Pre-Skydive agents take a screenshot, wait 1 to 5 seconds or more, then click once. OpenAI’s Skydive streams continuous H.264 desktop video and full-duplex Opus audio over WebRTC. A low-latency channel carries mouse and keyboard commands and temporary ink marks you can click through. Move your physical mouse or press Escape and Skydive stops immediately.</p>
+      <p>Independent testers ran GPT-6.1 Terra on both interfaces. On a puzzle that waited between moves, both finished 170 moves in about 4 minutes 50 seconds. Given 30 seconds to click 12 moving targets, <strong>turn-based Computer Use scored 0 hits and Skydive scored 7 hits.</strong> Live control lets the agent adjust while the screen changes and the model is still thinking.</p>
+      <p><a href="https://x.com/alezander9/status/2133656429634707813">Independent telemetry testing</a> also showed how eager that loop is. Skydive never requests a screenshot: frames stream into a running model that outputs nothing most of the time and executes commands 31&nbsp;ms after arrival. Saying “Click A. No, wait, click B” clicked A first 15 times out of 15, and the model reacts to spoken loudness rather than a text transcript. Rebuilding a streaming loop on the public API with the same model cut typed-command latency from 2.9–3.5&nbsp;s to 0.56–0.62&nbsp;s, though feeding frames directly into a running model still avoids roughly 200&nbsp;ms of per-request overhead, and always-on cloud streaming burns through roughly 5 hours a week on OpenAI’s Pro 100 plan.</p>
+    </section>
+    <div class="reading">
+      <h2 id="architecture">Inside OpenSkydive</h2>
+      <p>A turn-based agent sends a screenshot to a model and waits for a click location. That can work for a stationary button. To follow a moving target, the agent needs to correct its course along the way.</p>
+      <p>OpenSkydive’s 9B visual motor reads a screen frame every 200 ms (5 Hz) and produces mouse and keyboard input directly. A language model plans asynchronously. The motor keeps adjusting the pointer while it waits for a new goal. Both models can run on your machine without calling a remote API.</p>
+      <p>A third model processes speech as it arrives. Voice and video run locally. We’re still training OpenSkydive to respond to spoken directions while it moves.</p>
+    </div>
+    <figure class="timing">
+      <h3>One second in OpenSkydive</h3>
+      <div class="ruler" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span><span>1,000 ms</span></div>
+      <div class="timing-row"><span>Screen</span><div class="frames" role="img" aria-label="Five frames"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+      <div class="timing-row"><span>Mouse</span><div class="deltas" role="img" aria-label="Five mouse deltas"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="timing-row"><span>Keys</span><div class="slices" role="img" aria-label="Thirty keyboard slices"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="timing-row"><span>Voice</span><div class="speech"><span>“Slower”</span></div></div>
+      <figcaption>Each frame produces one mouse movement and six 33 ms keyboard slices. “Slower” shows where a spoken correction could arrive during a drag.</figcaption>
+    </figure>
+    <div class="reading">
+      <h2>Why true live control needs a new architecture</h2>
+      <p>In our <a href="/research/#macos">first macOS recording</a>, OpenSkydive draws a rectangle. By the time the planner asks for another one, the app has switched back to the selection tool. The agent leaves a stray line and never draws the second box.</p>
+      <p>A voice app can capture the screen in milliseconds and still wait seconds for a model to answer. Even a fast pointer needs to know when the screen, the plan or your instructions have changed.</p>
+      <p>At Approximate Labs, we’re building a streaming model that learns to watch, listen and plan together. The goal is to let a word like “stop” interrupt a drag. Today’s <a href="/research/#v01-release">OpenSkydive-9B pre&#8209;alpha</a> still uses a separate planner. Its median step took <a href="/benchmarks/#measured">160.3&nbsp;ms</a> in our GPU test, within the 200&nbsp;ms frame interval above.</p>
+    </div>
+    <section class="experience" id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title">What it actually feels like today</h2>
+      <p>Watch the pointer after you speak. Does it jump once, follow a moving target or leave your own mouse free?</p>
+      <table aria-labelledby="exp-title" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Setup</th>
+            <th scope="col" role="columnheader">What you see</th>
+            <th scope="col" role="columnheader">Where it works and fails</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader">Taking turns<span><a href="/ecosystem/#freefall-shell">Freefall</a> or <a href="/ecosystem/#opensky">Opensky</a> with a cloud model</span></th>
+            <td role="cell">You speak, wait 1 to 5 seconds or more, then your cursor jumps. You can interrupt between turns.</td>
+            <td role="cell">Good for forms and menus. A moving target can slip away while you wait. Cloud providers may charge per screenshot.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Offline clicks<span><a href="/ecosystem/#swooplet">Swooplet-Omni-2B</a> or <a href="/ecosystem/#localdive">localdive</a></span></th>
+            <td role="cell">Your cursor moves one step at a time. The model runs on your machine, with no API fees.</td>
+            <td role="cell">Useful for short clicks and typing. Long plans and continuous drags are harder.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Mid-sentence clicks<span><a href="/ecosystem/#opendive">OpenDive</a> on macOS</span></th>
+            <td role="cell">A native button can respond before you finish speaking. OpenDive predicts your intent and uses macOS Accessibility.</td>
+            <td role="cell">Works on controls that macOS can identify. Games and drawing canvases often expose no buttons. Earlybird and Kinglet-2B weights are now public.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Live steering<span><a href="/ecosystem/#dexter">Dexter-1</a> or <a href="/ecosystem/#openskydive">OpenSkydive-9B</a></span></th>
+            <td role="cell">The pointer changes course as new frames arrive, even while a separate model plans the next step.</td>
+            <td role="cell">Tracks moving targets from pixels alone. OpenSkydive can miss diagonal drags or click even when the target is missing.</td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Background control<span><a href="/ecosystem/#mars-crm-openskydive">Mars-CRM MCP</a> or <a href="/ecosystem/#cua">Cua</a></span></th>
+            <td role="cell">You keep your mouse. A coding agent works in another window or a virtual machine.</td>
+            <td role="cell">You can keep typing while the agent works. These tools don’t provide live voice steering.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>What to try on your machine</h3>
+      <dl class="machines">
+        <dt>Apple Silicon Mac</dt>
+        <dd>Try Freefall with an API, Swooplet offline or Cua in a virtual machine. Swooplet’s author tested an 8&nbsp;GB M1 Mac mini.</dd>
+        <dt>Windows laptop</dt>
+        <dd>Try Freefall with a cloud model. Both its Windows installer and Mars-CRM’s background controls are in preview.</dd>
+        <dt>Linux with NVIDIA</dt>
+        <dd>Try Dexter-1 or OpenSkydive-9B for live steering. In <a href="/benchmarks/#measured">our tests</a>, Dexter used 2.4&nbsp;GB of GPU memory and OpenSkydive used 19.2&nbsp;GB. For offline clicks, try Swooplet.</dd>
+      </dl>
+      <p class="fine"><a href="/ecosystem/#closed-clients">Clients for OpenAI’s Skydive</a> on Windows and Linux require an OpenAI account and use its closed model.</p>
+    </section>
+    <section class="hardware" id="hardware" aria-labelledby="tiers">
+      <h2 id="tiers">Local hardware tiers</h2>
+      <p>More memory makes room for a larger reasoner. The speeds below describe hardware capacity. The motor still reads the screen at 5 Hz.</p>
+      <table aria-labelledby="tiers" role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Hardware</th><th scope="col" role="columnheader">Live speed</th><th scope="col" role="columnheader">Intelligence</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader">Laptop<span>24–32 GB RAM or a 24 GB GPU<br>MacBook Pro (M3/M4 Pro) · RTX 4090</span></th>
+            <td role="cell">~3–5 actions/sec<span>Estimated</span></td>
+            <td role="cell">Compact local<span>8–14B reasoner and local voice, or a cloud reasoner</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Workstation<span>48–64 GB Mac Studio or 48–96 GB GPU<br>M2/M3/M4 Max · RTX PRO 6000</span></th>
+            <td role="cell">5+ actions/sec<span>~130 ms/step measured</span></td>
+            <td role="cell">Strong local<span>27–32B reasoner with fully local voice and video</span></td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">Frontier local<span>96–192 GB<br>96 GB Blackwell · Mac Studio Ultra</span></th>
+            <td role="cell">5–10 actions/sec<span>Co-trained target</span></td>
+            <td role="cell">Local mixture of experts<span>Unified vision, audio and reasoning</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fine">Each step reads one frame and outputs one mouse delta and six 33 ms keyboard slices. Local audio adds under 1 GB.</p>
+    </section>
+    <a class="next" href="/ecosystem/">Explore the ecosystem <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

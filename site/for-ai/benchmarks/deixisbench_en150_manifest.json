@@ -1,0 +1,3457 @@
+{
+  "dataset": "eschatialabs/DeixisBench",
+  "split": "test (English stratified: 50 click, 50 drag, 50 not_found, seed=20261218)",
+  "license": "CC-BY-4.0",
+  "items": [
+    {
+      "id": "b60ea86d4fe86e285bdee31ab28aa15e21655b37c59366854184695f1b5cadd2",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s2.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click the Refresh button in the second row from the top",
+      "task": "click",
+      "target": [
+        1854,
+        868,
+        1882,
+        896
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "f2cbc41051b25b2372e3f71c0c7fbf741d93f93f8063d913ab665a3fdfbecc44",
+      "image": "en-light/screens/editor__en__fullhd__light__s4.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Press the Copy button sitting fifth",
+      "task": "click",
+      "target": [
+        1884,
+        1018,
+        1912,
+        1046
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "7b0a632914f8f59324e276bfd40f334327d98c6963c58e07dbe4db57abcb2a12",
+      "image": "en-light/screens/sheet__en__mobile__light__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Select the Bold icon",
+      "task": "click",
+      "target": [
+        380,
+        107,
+        436,
+        163
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "69b89850fd5f751b9bc9359661f7ffd69629a779026e7cd398a858de2733b5a6",
+      "image": "en-light/screens/sheet__en__desktop__light__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Choose the Paste icon",
+      "task": "click",
+      "target": [
+        200,
+        90,
+        228,
+        118
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "86850a9aa97bf2f4328aec4918760b38521d3f1a6fd662c369345124f3d99af8",
+      "image": "en-light/screens/editor__en__mobile__light__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Go ahead and click Python",
+      "task": "click",
+      "target": [
+        448,
+        1645,
+        555,
+        1685
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "0712fc6ead47185b41e37b60a9642912465bf8c027955340b367bfde80009d9a",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Press the second one showing 12,000 for me",
+      "task": "click",
+      "target": [
+        221,
+        294,
+        309,
+        321
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "47e5dcfe420f733c167478209f6c544b9034f6ce1e0ea075d0981337936cc519",
+      "image": "en-light/screens/editor__en__mobile__light__s4.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Click on Source control",
+      "task": "click",
+      "target": [
+        15,
+        200,
+        71,
+        256
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "348bfa35a14b288487f41320ff2fd0d11ad0db2261f057a83b8bbb0aa93f2e71",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s1.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click on the first row's Search button",
+      "task": "click",
+      "target": [
+        1756,
+        4,
+        1784,
+        32
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "fd17fe9e9babeb34b114a50cbe0e064fbf91816a8b5d4248865d27570849e0f0",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s0.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Choose the Next sheet icon",
+      "task": "click",
+      "target": [
+        38,
+        1020,
+        66,
+        1048
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "567801512ddbe15c91f043c1c7d1a9da04c504e208db8c9c344b3c687f47eab4",
+      "image": "en-light/screens/sheet__en__desktop__light__s2.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Select Insert image",
+      "task": "click",
+      "target": [
+        905,
+        90,
+        933,
+        118
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "f533858bc842ea74b47faa82e3504249fd8c25ea65d9fd6a64d736429bbf6de6",
+      "image": "en-light/screens/sheet__en__fullhd__light__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Hit 12,000",
+      "task": "click",
+      "target": [
+        278,
+        266,
+        396,
+        293
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "26569f5dbbb2c88c30a768402a5013510923057344fe3f8e7f77067d8431c80a",
+      "image": "en-light/screens/editor__en__mobile__light__s1.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Select the Quick fix icon",
+      "task": "click",
+      "target": [
+        708,
+        1464,
+        764,
+        1520
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "bdddf01150921bb7afaf6b72deec77bb0e7b523075885b44939a90aa78f717fd",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Click the Add sheet button",
+      "task": "click",
+      "target": [
+        519,
+        1569,
+        575,
+        1625
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "868c17303a1e549098eb5c45a7a710f469d6858364cf5bc0870b3da387c6982a",
+      "image": "en-light/screens/editor__en__desktop__light__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Click Open folder",
+      "task": "click",
+      "target": [
+        1148,
+        4,
+        1176,
+        32
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "f1147f9174e22016b7062ebac3ec4f20e623d51ca3b8671d622bfcb668f22370",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Tap the Align center button",
+      "task": "click",
+      "target": [
+        559,
+        90,
+        587,
+        118
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "e4308f4a27a3919c2eb5b5cd0dae2f2a1986c2d3e0393bd027dc3daf4e6f453f",
+      "image": "en-dark/screens/editor__en__mobile__dark__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Hit More",
+      "task": "click",
+      "target": [
+        708,
+        7,
+        764,
+        63
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "a3482b3d3aff571b1eeeced3e1f5d50197ec6f9b7048369894f6b32a7f7772bf",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Find 12,000 and click it",
+      "task": "click",
+      "target": [
+        434,
+        404,
+        607,
+        458
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "d3c0f6695a22df4cea78c46ece6ceef37c915a4638e814c45c240e50ab271bc4",
+      "image": "en-light/screens/sheet__en__fullhd__light__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Hit 5",
+      "task": "click",
+      "target": [
+        0,
+        294,
+        44,
+        321
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "69ef64213f3c3314754223b00b882d8989bd52c8136b9975bfedfb84818fdfa5",
+      "image": "en-dark/screens/editor__en__desktop__dark__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Click on Source control",
+      "task": "click",
+      "target": [
+        12,
+        778,
+        34,
+        800
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "198898f0e72d183cdf068b9a26d7b2a27b26b381a01d5734129b45be67b1b948",
+      "image": "en-light/screens/sheet__en__fullhd__light__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Find the first element labeled 12,000 and click it",
+      "task": "click",
+      "target": [
+        161,
+        266,
+        278,
+        293
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "3a8ef48d70e73361e4a6effad43f14c131b8715acf4dd76291aabd69fa8c7a36",
+      "image": "en-light/screens/sheet__en__fullhd__light__s2.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Hit 2,600",
+      "task": "click",
+      "target": [
+        396,
+        322,
+        513,
+        349
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "37453a9ea1df49015b9bbecc926bbbe62bbe42ab3e2374760c401d64603cc779",
+      "image": "en-dark/screens/editor__en__desktop__dark__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Pick the second Debug icon",
+      "task": "click",
+      "target": [
+        8,
+        160,
+        36,
+        188
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "74a56c368759d3b966096c43166bfc5e8dee85373292d64f736059be79c7d7db",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Give the Insert function button a tap",
+      "task": "click",
+      "target": [
+        232,
+        181,
+        288,
+        237
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "5304746a35cdc78d3a64ad871c9e00381b68e41d4bfae8adecbcb62265be0026",
+      "image": "en-dark/screens/editor__en__desktop__dark__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Find the New file icon and click it",
+      "task": "click",
+      "target": [
+        143,
+        53,
+        167,
+        77
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "81af7d8754dd5490d054875862e0c00d465c1f366e12373416fb905272e199b8",
+      "image": "en-dark/screens/editor__en__mobile__dark__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Go ahead and click the fourth Quick fix button in the list",
+      "task": "click",
+      "target": [
+        708,
+        1584,
+        764,
+        1640
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "acbac9de23765a52674d0aeba492ac350705252a905475334ed0812638c1fa4d",
+      "image": "en-light/screens/editor__en__fullhd__light__s4.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "I want the More button second from the top, please",
+      "task": "click",
+      "target": [
+        1880,
+        38,
+        1908,
+        66
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "4b266ccffbfe9cac13f60e1cabfafd6a93c09a50c4f9f14988e81ffef48fed2b",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Click Strikethrough",
+      "task": "click",
+      "target": [
+        386,
+        90,
+        414,
+        118
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "d682387187580a8e62d641cc1f8a28e2b16e288c7dd62fbb5e337bfb02aff853",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Hit Underline",
+      "task": "click",
+      "target": [
+        341,
+        90,
+        369,
+        118
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "4c5083261356c0f96c5de427c0995baa11d3d1240443cf034bcba841b05918eb",
+      "image": "en-dark/screens/editor__en__desktop__dark__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Could you press Copy?",
+      "task": "click",
+      "target": [
+        1244,
+        738,
+        1272,
+        766
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "add9d6d881bbc076279ee2aa0665eca3e9389a7dddbf21a2c017c59b6eced18b",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Go ahead and click 17",
+      "task": "click",
+      "target": [
+        0,
+        630,
+        44,
+        657
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "fab3fba30059206ba6274a95c5eae2465bea2fa5f81e8e437d1132f52d8e737a",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s1.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Give the Sort range button a tap",
+      "task": "click",
+      "target": [
+        1123,
+        90,
+        1151,
+        118
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "0c4a5ff9b0d739e92302e6eaf1baf6ff61f94387e83766088941a5d540f7b9cd",
+      "image": "en-light/screens/sheet__en__desktop__light__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Select the first Total one on the screen",
+      "task": "click",
+      "target": [
+        485,
+        182,
+        574,
+        209
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "78807007b33c1f6b6e06f724c0598de3fc172302985f69140fbfcffef0f8f6e5",
+      "image": "en-light/screens/editor__en__mobile__light__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Go ahead and click tests/test_api.py:9 Unused variable tmp",
+      "task": "click",
+      "target": [
+        144,
+        1594,
+        628,
+        1630
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "f2581e1a55783454239d8fa84c57b0da73afc963dc9384833768ac42e23ac615",
+      "image": "en-light/screens/editor__en__desktop__light__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Please open tests.py",
+      "task": "click",
+      "target": [
+        858,
+        0,
+        1028,
+        30
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "57ec53814b1cd03cb8ed43f1d7ad1fcda2d9a5dd033b6dee8da2b1a099003bbd",
+      "image": "en-light/screens/editor__en__desktop__light__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Tap the Refresh button",
+      "task": "click",
+      "target": [
+        199,
+        53,
+        223,
+        77
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "e3f471a30b1081de0a4b6c330742e2b28aeecef53abe4ef86b2c5be83262d532",
+      "image": "en-light/screens/editor__en__mobile__light__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Please click the Debug button first from the top",
+      "task": "click",
+      "target": [
+        636,
+        75,
+        692,
+        131
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "a5a29714f7de59900a302ff02c31b231d8e43109176100dac913412940d96dcc",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Press C",
+      "task": "click",
+      "target": [
+        221,
+        158,
+        309,
+        181
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "dbd12b76dee47b8190ed12abbb2fc40fb2ce2e7d9276e9ecfd174ca5809cf679",
+      "image": "en-dark/screens/editor__en__desktop__dark__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Give the Open folder button a tap",
+      "task": "click",
+      "target": [
+        1148,
+        4,
+        1176,
+        32
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "55e4d53b0fd1672a3ae0311401b1a3b11eefe74cb4cfe55e540c0a8cd60c0924",
+      "image": "en-dark/screens/editor__en__desktop__dark__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Pick the first app.py one on the screen",
+      "task": "click",
+      "target": [
+        425,
+        40,
+        481,
+        62
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "4b202dcdd8f33962015631ed403f4ea29cbf4437a398d24718287c378fdd3364",
+      "image": "en-dark/screens/editor__en__mobile__dark__s1.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Give the Menu button a tap",
+      "task": "click",
+      "target": [
+        16,
+        7,
+        72,
+        63
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "0eeb2045ed3dbc29f326409d306bafeacca0a2e1a81b733322543875fe181bbe",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Click on 12",
+      "task": "click",
+      "target": [
+        0,
+        490,
+        44,
+        517
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "ae94684e3fbd5e75daa0f3f72111a236ef715f6e33fe1a66042aa6b689cf0003",
+      "image": "en-light/screens/editor__en__mobile__light__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Click the Toggle theme button",
+      "task": "click",
+      "target": [
+        712,
+        1643,
+        756,
+        1687
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "bf67e5ae7efe4c9789443176d66b6720613beb3f84c755a343b0a22cbc67d9af",
+      "image": "en-light/screens/editor__en__mobile__light__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Please open utils.py:12 Variable cache may be undefined",
+      "task": "click",
+      "target": [
+        144,
+        1594,
+        628,
+        1630
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "f162bc7a80e0bee3140736b2f1afa88fdd31f6866c2625ccd368ca78fe257df9",
+      "image": "en-light/screens/editor__en__mobile__light__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Click the Tests action",
+      "task": "click",
+      "target": [
+        15,
+        380,
+        71,
+        436
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "8da7d6bca7508bdcfdc663bc2491631695cff8e1f98cc599a729e143bdde6ed5",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Find 17 and click it",
+      "task": "click",
+      "target": [
+        0,
+        1188,
+        88,
+        1242
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "882a1061d6bc835f2968c9776d979da569c04d330a72242ab5aa3cc8daaf43d6",
+      "image": "en-light/screens/sheet__en__desktop__light__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Choose the Version history icon",
+      "task": "click",
+      "target": [
+        947,
+        10,
+        975,
+        38
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "d718413dce109e2db01099afd8f853e3563999cf38e4478a3f922396017aba7a",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s0.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Press the More button in the first row for me",
+      "task": "click",
+      "target": [
+        1884,
+        4,
+        1912,
+        32
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "bf08d5b8b8ba9b61ee2013f7db1dc889afe3aea067e1d2bb520fdf8520b95499",
+      "image": "en-light/screens/editor__en__desktop__light__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Click the README.md option",
+      "task": "click",
+      "target": [
+        858,
+        0,
+        1028,
+        30
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "ff6dbadf2ec6a68e8fd97171eda2c9672d22410eaf58d674300d5571ae4ab582",
+      "image": "en-light/screens/editor__en__desktop__light__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Click the Refresh button",
+      "task": "click",
+      "target": [
+        1214,
+        588,
+        1242,
+        616
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "e9c182af593f9836d2171f5b862eb3dfe0a2495c5a9e703ea18092ec44dbb849",
+      "image": "en-light/screens/editor__en__fullhd__light__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Select the first Source control icon for me",
+      "task": "click",
+      "target": [
+        8,
+        100,
+        36,
+        128
+      ],
+      "drag_start": null,
+      "drag_end": null,
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "b7f1525820e60539fb7dbb36e2cedd213824fa31dad94e67b23f9156ea2dc392",
+      "image": "en-light/screens/editor__en__fullhd__light__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Could you drag the entry 'src' to the space above 'model_user.py'?",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        290,
+        255,
+        314
+      ],
+      "drag_end": [
+        52,
+        654,
+        255,
+        678
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "67e7c26e4cc24ecafd3ad0e3248b939388b21988a5df3db02bc418fbf902e9e5",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the border of column A across to column J",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        128,
+        158,
+        132,
+        181
+      ],
+      "drag_end": [
+        839,
+        158,
+        927,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "661fd6104f7e895bbfdff0ba2026c2562974c962dd4b69de764573f9d7feff20",
+      "image": "en-light/screens/sheet__en__desktop__light__s2.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Move the border of column L across to column F",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1099,
+        158,
+        1103,
+        181
+      ],
+      "drag_end": [
+        485,
+        158,
+        574,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "5b2063a616bd77f743f27588e0ae367c3d31419d872811c0c77316ae528bf4eb",
+      "image": "en-light/screens/sheet__en__desktop__light__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Could you drag the border of column D to column I?",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        393,
+        158,
+        397,
+        181
+      ],
+      "drag_end": [
+        750,
+        158,
+        839,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "a75652d2d2a77ec6697229a519ea6ceda5c4771b793c50ac3c5dfa15e259dfdc",
+      "image": "en-light/screens/sheet__en__mobile__light__s1.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Move the border of column D to column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        776,
+        244,
+        780,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "6a78c40e2c7178588ecc7b52932ea39b608d6fee2c71515549404169d51cb61f",
+      "image": "en-light/screens/sheet__en__mobile__light__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Shift the border of column D over to column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        776,
+        244,
+        780,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "c4ed72e2576f02a0cdd45abf4423cb7f53ba7c9c8838e33daead907c8f790967",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s4.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Drag the border of column D across to column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        776,
+        244,
+        780,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "aa767c34640b6dc233fa030bce85de6e85d023d9fe000bbadddcf26c8c362cd2",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s2.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Drag the border of column F across to column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        744,
+        158,
+        748,
+        181
+      ],
+      "drag_end": [
+        161,
+        158,
+        278,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "1e58d80b196ded990bd241a918e0effcb40c6bba0592befab2d9e768692f7bf2",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Pull the entry 'model_base.py' over to the space above 'scripts'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        446,
+        255,
+        470
+      ],
+      "drag_end": [
+        52,
+        368,
+        255,
+        392
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "a9866e2146215caffa4371303d20a239aa2691b8f72c8f3d9794554770715856",
+      "image": "en-light/screens/sheet__en__desktop__light__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Move the border of column L across to column C",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1099,
+        158,
+        1103,
+        181
+      ],
+      "drag_end": [
+        221,
+        158,
+        309,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "4f5e8e61db2d21e3f3f15e5a8027f43a84e7e0355844db4fe43fece111abfb85",
+      "image": "en-light/screens/editor__en__desktop__light__s2.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the entry 'app.py' onto the space above '.gitignore'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        368,
+        255,
+        392
+      ],
+      "drag_end": [
+        52,
+        394,
+        255,
+        418
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "2fc75cc5ec91d766d893251d27190d9221680f521657f4c4e03e59db4b3aaf8d",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s2.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Move the border of column I over to column C",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        835,
+        158,
+        839,
+        181
+      ],
+      "drag_end": [
+        221,
+        158,
+        309,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "7e1b3466d24ea9ad06d73c9025bedc8fa2598ec403f0c4f509e97c426faf7561",
+      "image": "en-light/screens/editor__en__desktop__light__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the entry 'guide.md' to the space above 'model_base.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        82,
+        255,
+        106
+      ],
+      "drag_end": [
+        52,
+        654,
+        255,
+        678
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "24f9323c48498f48e3dca7778d4680ebaaf820973574787ffe0eb48f9960f187",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s1.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Drag and drop the entry 'README.md' onto the space above 'docs'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        498,
+        255,
+        522
+      ],
+      "drag_end": [
+        52,
+        394,
+        255,
+        418
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "e42bfae27d428bfb918b7cdf52743e8e8956af838c97c6e8c3e244ee5979ad32",
+      "image": "en-light/screens/editor__en__fullhd__light__s4.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Drag the entry 'logo.svg' onto the space above 'utils.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        134,
+        255,
+        158
+      ],
+      "drag_end": [
+        52,
+        186,
+        255,
+        210
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "6e92d4a196d89c50341a6bd32825f4ff8f8dd7e88b46a15283449d56fa87252f",
+      "image": "en-light/screens/editor__en__fullhd__light__s0.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Take the entry 'logo.svg' and drag it to the space above 'scripts'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        394,
+        255,
+        418
+      ],
+      "drag_end": [
+        52,
+        316,
+        255,
+        340
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "92e26c6aead5e65906803501644958935ec80b019a792f74b2679e3205244819",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s1.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Drag the border of column I until it reaches column E",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1095,
+        158,
+        1099,
+        181
+      ],
+      "drag_end": [
+        513,
+        158,
+        630,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "a473d2b8c79a0410825922d9bf0bd003d4598d432117e5b7aed0202ae33b6551",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the border of column N to column F",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1276,
+        158,
+        1280,
+        181
+      ],
+      "drag_end": [
+        485,
+        158,
+        574,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "0d3f27f35056eb1615f01571af2cf3ab6889c809e42969884b02105b3ca8f815",
+      "image": "en-light/screens/sheet__en__mobile__light__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Slide the border of column A to column C",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        257,
+        244,
+        261,
+        290
+      ],
+      "drag_end": [
+        434,
+        244,
+        607,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "d4487ac2f06ad833d6ed02197fc45e8f029054e532b5b8ba797154545dc2bc25",
+      "image": "en-light/screens/editor__en__fullhd__light__s2.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Please move the entry 'models' to the space above 'app.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        264,
+        255,
+        288
+      ],
+      "drag_end": [
+        52,
+        550,
+        255,
+        574
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "aa3787c1b412c71df1a27f2e840daf34878b6c8baa5ba3f4ca12c8508133817f",
+      "image": "en-light/screens/sheet__en__desktop__light__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the border of column L to column D",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1099,
+        158,
+        1103,
+        181
+      ],
+      "drag_end": [
+        309,
+        158,
+        397,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "8b882d42e5a3775c4082b1ff2613ad655b5aff21d7f4b324d228208ab1965334",
+      "image": "en-dark/screens/editor__en__desktop__dark__s1.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Shift the entry 'model_order.py' over to the space above 'models'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        186,
+        255,
+        210
+      ],
+      "drag_end": [
+        52,
+        264,
+        255,
+        288
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "dcbac9b624aef28129499866eeae616a1c8f07c6cb4ac6bd27e0542e91e1fce3",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s0.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Slide the border of column P to column E",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1916,
+        158,
+        1920,
+        181
+      ],
+      "drag_end": [
+        513,
+        158,
+        630,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "e63c034caef4468a3b195e6e9d91c24c0d6401de8dfe31208a7775ec9892b3d3",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s4.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Slide the border of column D to column M",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        509,
+        158,
+        513,
+        181
+      ],
+      "drag_end": [
+        1451,
+        158,
+        1568,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "4638d2950fe60429d302e237b470bfcc167ac8f4812efec3ff0790cc76a5ada0",
+      "image": "en-light/screens/editor__en__desktop__light__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the entry 'models' across to the space above 'model_order.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        576,
+        255,
+        600
+      ],
+      "drag_end": [
+        52,
+        472,
+        255,
+        496
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "1b0e5f78ba05289d58111e9d667efeff21d42612e8531f14bf707b6223d886eb",
+      "image": "en-light/screens/sheet__en__fullhd__light__s2.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Move the border of column E onto column D",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        626,
+        158,
+        630,
+        181
+      ],
+      "drag_end": [
+        396,
+        158,
+        513,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "9a016a793480fe20acb88b68ae9f46fce68a69a2af57f9a746a771ed9dc45f87",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s3.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Drag the border of column C onto column D",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        603,
+        244,
+        607,
+        290
+      ],
+      "drag_end": [
+        607,
+        244,
+        780,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "9402eb8e77d7a60f58516d4bc5d1697e4d3e7724a063810585f19820f710f894",
+      "image": "en-light/screens/sheet__en__mobile__light__s4.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Just drag the border of column C to column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        603,
+        244,
+        607,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "dc65db7bf0dfda53337eb52ea76aab187817cd3ef283991e166bf9801acb7ea4",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s4.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Drop the entry 'build.sh' on the space above 'README.md'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        654,
+        255,
+        678
+      ],
+      "drag_end": [
+        52,
+        108,
+        255,
+        132
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "2c8891be14c77c9fac0f079f9af4b6d091d7bc9946234edeb1854b0489d7178d",
+      "image": "en-dark/screens/editor__en__desktop__dark__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the entry 'api.py' to the space above 'deploy.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        238,
+        255,
+        262
+      ],
+      "drag_end": [
+        52,
+        420,
+        255,
+        444
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "f7e51ffe26531858a3d30b856813b5eae2ea3c55c03e9f3d1a29f0f57d1e84f8",
+      "image": "en-dark/screens/editor__en__desktop__dark__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the entry 'deploy.py' onto the space above 'src'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        316,
+        255,
+        340
+      ],
+      "drag_end": [
+        52,
+        576,
+        255,
+        600
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "73fb6ef3217070d1e8c9d009585c0104d79c8bdfdec8f194f35d9da65e6f0af7",
+      "image": "en-dark/screens/editor__en__desktop__dark__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Move the entry 'deploy.py' across to the space above 'model_base.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        290,
+        255,
+        314
+      ],
+      "drag_end": [
+        52,
+        472,
+        255,
+        496
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "d54ddc63ced45e89922feccd661c6af452f50dfcfecf1de90a22206964b99d4d",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s2.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Shift the entry 'api.py' over to the space above 'app.py'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        134,
+        255,
+        158
+      ],
+      "drag_end": [
+        52,
+        394,
+        255,
+        418
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "7db644b572680c63c5254e69494068c7d696d80d6e964a08123c68e40bfd02ca",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Shift the border of column B over to column E",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        217,
+        158,
+        221,
+        181
+      ],
+      "drag_end": [
+        397,
+        158,
+        485,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "1012da1559d568e924298cdc1833a54bfc06b0e7c67491b146c812c816eda452",
+      "image": "en-dark/screens/editor__en__desktop__dark__s2.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Move the entry 'utils.py' to the space above 'styles.css'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        628,
+        255,
+        652
+      ],
+      "drag_end": [
+        52,
+        108,
+        255,
+        132
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "252a5ae9de69337172751df56568ad6d1cee5f05973c622d72c0c42c44da0776",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s2.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Drag the border of column A onto column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        257,
+        244,
+        261,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "8b407e19a70fff38363c9fc815d3b2e113730ae2bbb0e8b8349b37eebab66ac3",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s0.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Take the entry 'tests' and drag it to the space above 'models'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        524,
+        255,
+        548
+      ],
+      "drag_end": [
+        52,
+        576,
+        255,
+        600
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "fe644cac16af21c61a10f6cfafad1b0fe6af15491a7f63e8dc259a5f20193204",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s1.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Drag the border of column D until it reaches column B",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        776,
+        244,
+        780,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "db98eaef8d7795e5d94a2a2a0818f8700fbb51bf1db8008afdc0a43b43486a7e",
+      "image": "en-light/screens/editor__en__fullhd__light__s1.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Push the entry 'utils.py' over to the space above 'build.sh'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        446,
+        255,
+        470
+      ],
+      "drag_end": [
+        52,
+        82,
+        255,
+        106
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "8e81cd3659b4bfd4edd3f9225d32f3a0e1e12e9ea307a75206baf0947e5f2fdf",
+      "image": "en-light/screens/editor__en__desktop__light__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the entry 'test_api.py' onto the space above '.gitignore'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        212,
+        255,
+        236
+      ],
+      "drag_end": [
+        52,
+        186,
+        255,
+        210
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "37b33e4dd228b83674e05d6eb92388eecacff5cc66db135646643074ae485f6a",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Move the border of column F onto column K",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        744,
+        158,
+        748,
+        181
+      ],
+      "drag_end": [
+        1216,
+        158,
+        1334,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "a87b3c23693e09b6e13991885a4e74549c988b30d21e8cdc3251989d2230d1b9",
+      "image": "en-light/screens/editor__en__desktop__light__s0.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Push the entry 'model_base.py' over to the space above '.gitignore'",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        52,
+        316,
+        255,
+        340
+      ],
+      "drag_end": [
+        52,
+        394,
+        255,
+        418
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "04ad58216a3aac9e3d443f02dbe414234bb86b0d16c813cea7fb54a6f48d9a41",
+      "image": "en-light/screens/sheet__en__mobile__light__s3.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Pull the border of column A over to column D",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        257,
+        244,
+        261,
+        290
+      ],
+      "drag_end": [
+        607,
+        244,
+        780,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "f27caab5283227d8b39c22b3d6396cfddf0996a0b3a286833c98278bd0cfb3ed",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s0.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Could you drag the border of column C to column B?",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        603,
+        244,
+        607,
+        290
+      ],
+      "drag_end": [
+        261,
+        244,
+        434,
+        290
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "102865d6ee34f701fcc49ac5d2b826638cf699370a6cd0d37006835c237a725a",
+      "image": "en-light/screens/sheet__en__fullhd__light__s3.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Just drag the border of column N to column O",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1682,
+        158,
+        1686,
+        181
+      ],
+      "drag_end": [
+        1686,
+        158,
+        1803,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "8f1e49218350a2d25654840295cee5a4ab562c472a869d0666142b3ae6d5e0f1",
+      "image": "en-light/screens/sheet__en__desktop__light__s3.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the border of column C onto column A",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        305,
+        158,
+        309,
+        181
+      ],
+      "drag_end": [
+        44,
+        158,
+        132,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "43b5a7172d40d28af6c9c97c4b688ee851c425a043b1471a32d9e71ec98ff831",
+      "image": "en-light/screens/sheet__en__fullhd__light__s4.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Please move the border of column K to column O",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1330,
+        158,
+        1334,
+        181
+      ],
+      "drag_end": [
+        1686,
+        158,
+        1803,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "9a37e0313019487bd08390548e6298b5154ffea07f04f5bd2ae7de3b8889fb7c",
+      "image": "en-light/screens/sheet__en__fullhd__light__s0.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Move the border of column J to column O",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        1212,
+        158,
+        1216,
+        181
+      ],
+      "drag_end": [
+        1686,
+        158,
+        1803,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "cbb140a5858f55ff705f5ee1f8990c50dd18d4df61edafdc45123458d256c5de",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s4.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Drag the border of column H over to column G",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        746,
+        158,
+        750,
+        181
+      ],
+      "drag_end": [
+        574,
+        158,
+        662,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "d44a929004f807e04f19be942a49af9b9bbe9235f7947a18bb74b9431dcc3af0",
+      "image": "en-light/screens/sheet__en__fullhd__light__s1.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Please move the border of column H to column I",
+      "task": "drag",
+      "target": null,
+      "drag_start": [
+        978,
+        158,
+        982,
+        181
+      ],
+      "drag_end": [
+        982,
+        158,
+        1099,
+        181
+      ],
+      "absent": false,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "ae8bedddca43cd548a2a3e3e186e4ffaac6e528d040a272314f07beb3f190654",
+      "image": "en-light/screens/sheet__en__fullhd__light__s1__sheet_cell_E1__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "I need Q4",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "9c5faed05f3bac78a5b48e0664e758d6b376b2c028dbf13a704b212c4a8d9bc5",
+      "image": "en-light/screens/sheet__en__mobile__light__s2__sheet_row_13__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Press 13",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "d8ea90d49aa9efa025f38a31120a861828453da4c61c09987d271ad1ee537e30",
+      "image": "en-light/screens/editor__en__fullhd__light__s3__editor_problem_3__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Go ahead and click utils.py:27 Comparison to None should use 'is None'",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "0b1f8b2ed7aa6a34491251e13fbe47cffbf2c30fa8f32dd8d5e00585fae068e6",
+      "image": "en-light/screens/sheet__en__mobile__light__s3__sheet_cell_D2__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Pick 2,600",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "80f418543755a3a63069083bb2a92a8f06af001a31cefa86a625829354265923",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s4__sheet_col_D__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Tap D",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "e558d97c6e80580f3a3decdd67438498342080d9bd8fc06dd10ef2d1c32a09ac",
+      "image": "en-light/screens/sheet__en__fullhd__light__s4__sheet_cell_D4__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click 12,500",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "095c9c7271863340c322ea8c6a1c15f2612b60340ccc268b35333f6c545a9689",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s3__editor_eol__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Just click LF for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "a35805c7537cf97279910ad8d9838ce206a268c63bb9ee489a7fb3c4615dbac6",
+      "image": "en-light/screens/editor__en__mobile__light__s3__editor_ptab_output__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Please open Output",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "00b17b54eec64eda13b9a7205fc7ae4d29aa609ed3f2db7b066105418d7ef89c",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s3__editor_eol__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click on LF",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "b4b2a81c95845468aa140c9fa2135f05aa99cb12dea4be1f735a959e09a971d1",
+      "image": "en-light/screens/editor__en__fullhd__light__s3__editor_problem_3__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Tap utils.py:27 Comparison to None should use 'is None'",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "41aa8c3cca61f02e23c24b12dc608a19193855c09a15896cb97a62412a58a2f8",
+      "image": "en-light/screens/sheet__en__desktop__light__s3__sheet_cell_C6__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Select 12,000",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "1fc9261d4f970fd3c6e910dedfc3788d65ce0f360bec179b77b05c2eb7dba338",
+      "image": "en-dark/screens/editor__en__mobile__dark__s2__editor_ptab_output__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Go to Output",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "a70b1f1af2a549428624b6979e938db52b60cb9c8b808b121d215a63a9195f97",
+      "image": "en-dark/screens/editor__en__desktop__dark__s1__editor_encoding__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Could you click UTF-8?",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "a801f081b8b924a4c44fd521cd680803b4a968582acba605ae3516bfb49cbe73",
+      "image": "en-light/screens/sheet__en__mobile__light__s1__sheet_cell_C5__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Go ahead and click 88,500",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "277e000030e2f30ea6456c78f1d7ad0b5d585a90d0695ffc6ffd3b4c65cedfb9",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s3__sheet_cell_D3__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Just click 12,500 for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "11ee2de73437a3189647d2303a6fab7f8b20cb259995952b1cee1aebab721c13",
+      "image": "en-light/screens/sheet__en__mobile__light__s0__sheet_row_6__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Hit 6",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "7d17028f41b4da599665a0fa0551afbbe7a1c233ad33ae8275d8cc122e592c44",
+      "image": "en-light/screens/editor__en__mobile__light__s3__editor_ptab_output__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Take me to Output",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "d253305f0c720ea7da007d04da12040bc8d6aebf46f77472dea1871332ab798e",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s2__sheet_sheet_1__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "I need Budget",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "4119677566a336285f4c309ce5f126935eb2752273bb18aeeb42391c74f16cc6",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s4__sheet_row_15__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Just click 15 for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "e2bd5028fb5792dc16a823d8156c3946ad099e0c9dd36507a77fbed19f54dc28",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s4__editor_tab_4__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click api.py",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "b5c48e44942c437817c60cbe64e123f6b50ffff567421d4524fb688a12b09d38",
+      "image": "en-light/screens/editor__en__mobile__light__s4__editor_ptab_output__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Can you open Output?",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "4d17a528346499404521c4631db39c2f17e5d1b78aa9951a6cb85d1f2acf82f3",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s3__sheet_cell_D1__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Press Q3",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "ac6c6cd269abfccea5bfbe726a69e02286c79ed5039e534d1aec78e943efff4d",
+      "image": "en-light/screens/editor__en__desktop__light__s0__editor_tree_11__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Go ahead and click src",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "100e8a6ff27abdda6fa0252930f94e5eba22ababc969064929b6192c32e98ae9",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s4__sheet_row_15__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Press 15",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "1c8c381b604f56baa0c30ad96eb5959dbee51064b852961cb21d521a01132814",
+      "image": "en-light/screens/sheet__en__desktop__light__s1__sheet_row_5__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Could you click 5?",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "64746d162fd6fff064e79e08b23b285d82b2adb049abc30457edbe1555cdead3",
+      "image": "en-light/screens/editor__en__fullhd__light__s2__editor_tree_9__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Take me to docs",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "c3eec3ce98cdf9bac484f44fa5868d6cc563566a5447be2cd4263fcb0c1c2a82",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s2__sheet_font__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Select Sans",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "dad4960a1d9eff84af80bc9588e8e305809a7caef6bd33ecf3542d241a7b777b",
+      "image": "en-dark/screens/editor__en__desktop__dark__s0__editor_eol__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Select LF",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "c6c1ede22177daecbd615ac013eb03d36eeffe3b9fad7d71fc1f214967ded2cd",
+      "image": "en-dark/screens/editor__en__mobile__dark__s3__editor_problem_3__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Open up models/model_user.py:31 Missing type hint for parameter limit",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "3b33fc3a5cf6133d177464ad3f8782b4e3050a09864866b1a8047896b7eabb06",
+      "image": "en-light/screens/sheet__en__mobile__light__s4__sheet_cell_B4__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Select 12,000",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "b94917df8d2e8799663604a07f9483ee7bbede06da07871a147dfa98f6665930",
+      "image": "en-light/screens/sheet__en__mobile__light__s0__sheet_row_6__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Click on 6",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "a688e8f11cdd8c99cbcfd590fa099442f3fc7a3ee4f24c61a136bc5a2994e771",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s1__sheet_sheet_2__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Give Revenue a click",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "dcf310b72a68ecee07f9a27c6fdf153bd27e8da69ad4ceb52d9e05855654abc4",
+      "image": "en-dark/screens/editor__en__mobile__dark__s1__editor_crumb_3__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Just click app.py for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "189c60b7e86f0fed061b3740815e02531849587ceda3f89c57c765c9f169adbc",
+      "image": "en-light/screens/editor__en__desktop__light__s1__editor_crumb_3__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "I need app.py",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "8a27b50e97ed6e7c738a1155f7f9ab68cb4367355b016336a99d86b49c0dc4ce",
+      "image": "en-light/screens/sheet__en__fullhd__light__s4__sheet_cell_D4__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click 12,500",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "60cf8e02bb25cb3403fe5ae4ed73f0ca76a7d37e11b10c4187fc15aece3a76b2",
+      "image": "en-light/screens/editor__en__fullhd__light__s0__editor_eol__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Choose LF",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "9c944bd22f61259c504ce1a1c0539ca861a61911013fa78749904df838aed677",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s2__sheet_sheet_4__removed.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Press Forecast",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "7daeaf3f71d45724c190b5d55836477bb4625f0f4b6e20d26285f8e7469635a8",
+      "image": "en-dark/screens/sheet__en__desktop__dark__s0__sheet_zoom_level__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Just click 100% for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "0a01a4b59a9ed0c221a7fdfa1b6ae531e97510a728309bf5eb0a34a51b2e10e4",
+      "image": "en-dark/screens/editor__en__desktop__dark__s3__editor_problem_5__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Please click utils.py:27 Comparison to None should use 'is None'",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "dark"
+    },
+    {
+      "id": "7ea0bdd5040221e3acc86b062abf32b4441acb9f90dfb7ff80b43d946e1d064d",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s2__sheet_font__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Tap on Sans",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "59f8d699c60218cb02e4c4abe1ace3cae8b1602369bb472d60251e943f6faf03",
+      "image": "en-light/screens/editor__en__fullhd__light__s1__editor_problem_4__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Click api.py:48 Line too long (96 characters)",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "light"
+    },
+    {
+      "id": "f2280677a80b6466724976e2ef6681d528f5db1174976c7fc91e2c7fd6aacc5a",
+      "image": "en-light/screens/editor__en__desktop__light__s3__editor_tree_8__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Find tests and click it",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "89bc757df62ff57e8218dc3dfa83fbd0bd37ab02f03e8af678555b3caebd2bda",
+      "image": "en-dark/screens/sheet__en__mobile__dark__s4__sheet_row_1__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Could you click 1?",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "39191ac0d1c465385f5a602d8371eb0d5adc23f7888162cd2d880c44cc1771fc",
+      "image": "en-light/screens/sheet__en__desktop__light__s2__sheet_row_1__hidden.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Find 1 and click it",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "4537c42dc27082c58d7c3bca9dbe5d08f010549928e95ddc5745431b0de5db8d",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s1__sheet_cell_E4__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Tap 124,700",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "75ba54754d2ac4e4d4433772841926db060d0377604370846f251b62f9018d97",
+      "image": "en-light/screens/sheet__en__desktop__light__s2__sheet_row_1__removed.png",
+      "image_size": [
+        1280,
+        800
+      ],
+      "instruction": "Just click 1 for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "desktop",
+      "theme": "light"
+    },
+    {
+      "id": "9df9149de986642e2910599b0eb7bb8f6390c0ee2ac12230b3b216afef23181b",
+      "image": "en-dark/screens/editor__en__mobile__dark__s0__editor_ptab_problems__hidden.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Hit Problems",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "dark"
+    },
+    {
+      "id": "275a414e790291d6be43fc0f17a874bee49e38897c858459109dc17c7faef99f",
+      "image": "en-dark/screens/editor__en__fullhd__dark__s4__editor_tab_4__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Hit api.py",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "fullhd",
+      "theme": "dark"
+    },
+    {
+      "id": "e8676248764f458c4f1f1994776e6df1e674cedae6c55370c359715785e37877",
+      "image": "en-light/screens/editor__en__mobile__light__s2__editor_crumb_3__removed.png",
+      "image_size": [
+        780,
+        1688
+      ],
+      "instruction": "Choose app.py",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "editor",
+      "viewport": "mobile",
+      "theme": "light"
+    },
+    {
+      "id": "de4a85afd7ae996e4c98f0715bd958d86e748964598f4072dfba014adbc86feb",
+      "image": "en-dark/screens/sheet__en__fullhd__dark__s2__sheet_sheet_4__hidden.png",
+      "image_size": [
+        1920,
+        1080
+      ],
+      "instruction": "Just click Forecast for me",
+      "task": "not_found",
+      "target": null,
+      "drag_start": null,
+      "drag_end": null,
+      "absent": true,
+      "lang": "en",
+      "app": "sheet",
+      "viewport": "fullhd",
+      "theme": "dark"
+    }
+  ]
+}

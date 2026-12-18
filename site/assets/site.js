@@ -1,0 +1,146 @@
+const menu = document.querySelector('.menu');
+const header = document.querySelector('.mast');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  header.classList.toggle('open', open);
+  menu.firstChild.data = open ? 'Close' : 'Menu';
+}
+menu.hidden = false;
+menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && header.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+for (const name of ['click', 'focusin']) {
+  document.addEventListener(name, event => {
+    if (!header.classList.contains('open')) return;
+    if (!header.contains(event.target) || (name === 'click' && event.target.closest('a'))) setMenu(false);
+  });
+}
+// Leave native controls available without JS. With JS, keep them off the
+// artwork until play so Chromium does not paint a loading ring over the poster.
+for (const video of document.querySelectorAll('video[poster]')) {
+  const player = document.createElement('div');
+  const play = document.createElement('button');
+  const title = video.getAttribute('aria-label') ||
+    document.getElementById(video.getAttribute('aria-labelledby'))?.textContent;
+  player.className = 'player';
+  play.className = 'poster-play';
+  play.type = 'button';
+  play.setAttribute('aria-label', 'Play ' + (title || 'video'));
+  video.before(player);
+  player.append(video, play);
+  video.controls = false;
+
+  function showControls() {
+    const focused = document.activeElement === play;
+    video.controls = true;
+    play.remove();
+    if (focused) video.focus({preventScroll: true});
+  }
+  video.addEventListener('play', showControls, {once: true});
+  play.addEventListener('click', () => video.play().catch(showControls));
+}
+
+let chosenIntent = '';
+const pulse = document.querySelector('#pulse');
+if (pulse) {
+  const buttons = [...pulse.querySelectorAll('button[data-intent]')];
+  const note = pulse.querySelector('.pulse-note');
+  const isPreview = /^(100\.|127\.|localhost$|\[::1\]$)/.test(location.hostname);
+  const replies = {
+    'use-local-app': ['Noted. Start with ', 'choosing a local project', '/ecosystem/#which-to-pick'],
+    'follow-models': ['Noted. Check ', 'OpenSkydive-9B v0.1 weights & release notes', '/research/#v01-release'],
+    'compare-benchmarks': ['Noted. Jump to ', 'SkydiveLiveBench & same-GPU results', '/benchmarks/#livebench'],
+    'research-collab': ['Noted. Join builders and researchers in ', 'OpenSkydive Discord', 'https://discord.gg/c8BhwSZxCK'],
+  };
+  let voted = false;
+  for (const btn of buttons) {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      const intent = btn.dataset.intent;
+      chosenIntent = intent;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+      const [prefix, label, href] = replies[intent] || [];
+      if (prefix && note) {
+        note.hidden = false;
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+        note.replaceChildren(document.createTextNode(prefix), a, document.createTextNode('.'));
+      }
+      if (!voted && !isPreview) {
+        voted = true;
+        fetch('/api/interest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ intent }),
+        }).catch(() => {});
+      }
+    });
+  }
+}
+
+const signup = document.querySelector('#waitlist-form');
+if (signup) {
+  const input = signup.elements.email;
+  const button = signup.querySelector('button');
+  const status = document.querySelector('.status');
+  const preview = /^(100\.|127\.|localhost$|\[::1\]$)/.test(location.hostname);
+  const initial = [...status.childNodes];
+  button.disabled = false;
+  // A jump to the form should also put the cursor in the email field.
+  function focusForm() {
+    if (location.hash === '#waitlist-form') input.focus({preventScroll: true});
+  }
+  window.addEventListener('load', () => requestAnimationFrame(focusForm), {once: true});
+  for (const link of document.querySelectorAll('a[href$="#waitlist-form"]')) {
+    link.addEventListener('click', () => requestAnimationFrame(focusForm));
+  }
+  input.addEventListener('input', () => {
+    input.setCustomValidity('');
+    if (!button.disabled && !initial[0].isConnected) status.replaceChildren(...initial);
+  });
+
+  signup.addEventListener('submit', async event => {
+    event.preventDefault();
+    const email = input.value.trim();
+    if (button.disabled) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      input.setCustomValidity('Please enter a valid email address.');
+      input.reportValidity();
+      return;
+    }
+    if (preview) {
+      status.textContent = 'Preview only. Your email hasn’t been saved.';
+      return;
+    }
+
+    button.disabled = input.readOnly = true;
+    status.textContent = 'Joining the waitlist…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, page: location.hostname, interest: chosenIntent }),
+        signal: controller.signal
+      });
+      const result = await res.json();
+      if (!res.ok || result.ok !== true) throw new Error();
+      status.textContent = result.already_subscribed
+        ? 'You’re already on the waitlist.'
+        : 'You’re on the waitlist. We’ll email you at release.';
+      input.value = '';
+    } catch {
+      status.textContent = 'We couldn’t confirm your signup. Please try again.';
+    } finally {
+      clearTimeout(timeout);
+      button.disabled = input.readOnly = false;
+    }
+  });
+}

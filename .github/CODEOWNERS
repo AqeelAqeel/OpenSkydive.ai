@@ -1,0 +1,8 @@
+# Default review required for all changes to openskydive.ai
+* @bluecoconut
+
+# Security-sensitive paths (Cloudflare Pages Functions, CI/CD, validator)
+/functions/ @bluecoconut
+/.github/ @bluecoconut
+/scripts/ @bluecoconut
+/site/robots.txt @bluecoconut

@@ -1,0 +1,142 @@
+{
+  "benchmark": "ScreenSpot-Pro-100 (stratified 10-app slice)",
+  "source_dataset": "https://huggingface.co/datasets/likaixin/ScreenSpot-Pro",
+  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB VRAM)",
+  "item_count": 100,
+  "model_count": 12,
+  "updated_at": "2026-12-18T18:28:03Z",
+  "results": {
+    "Holo-3.1-0.8B": {
+      "model": "Holo-3.1-0.8B",
+      "repo": "Hcompany/Holo-3.1-0.8B",
+      "n": 100,
+      "overall_pct": 9.0,
+      "hits": "9/100",
+      "text_pct": 14.5,
+      "icon_pct": 0.0,
+      "p50_ms": 284.6,
+      "vram_gb": 2.15
+    },
+    "Deixis-0.8B": {
+      "model": "Deixis-0.8B",
+      "repo": "eschatialabs/Deixis-0.8B",
+      "n": 100,
+      "overall_pct": 26.0,
+      "hits": "26/100",
+      "text_pct": 38.7,
+      "icon_pct": 5.3,
+      "p50_ms": 308.0,
+      "vram_gb": 2.15
+    },
+    "Holo-3.1-4B": {
+      "model": "Holo-3.1-4B",
+      "repo": "Hcompany/Holo-3.1-4B",
+      "n": 100,
+      "overall_pct": 38.0,
+      "hits": "38/100",
+      "text_pct": 46.8,
+      "icon_pct": 23.7,
+      "p50_ms": 452.1,
+      "vram_gb": 9.96
+    },
+    "Deixis-4B": {
+      "model": "Deixis-4B",
+      "repo": "eschatialabs/Deixis-4B",
+      "n": 100,
+      "overall_pct": 40.0,
+      "hits": "40/100",
+      "text_pct": 48.4,
+      "icon_pct": 26.3,
+      "p50_ms": 499.8,
+      "vram_gb": 9.97
+    },
+    "UI-TARS-1.5-7B": {
+      "model": "UI-TARS-1.5-7B",
+      "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+      "n": 100,
+      "overall_pct": 22.0,
+      "hits": "22/100",
+      "text_pct": 27.4,
+      "icon_pct": 13.2,
+      "p50_ms": 624.8,
+      "vram_gb": 17.37
+    },
+    "NorthCUA-Nano-9B": {
+      "model": "NorthCUA-Nano-9B",
+      "repo": "beipo-ai/NorthCUA-Nano",
+      "n": 100,
+      "overall_pct": 14.0,
+      "hits": "14/100",
+      "text_pct": 19.4,
+      "icon_pct": 5.3,
+      "p50_ms": 781.2,
+      "vram_gb": 19.65
+    },
+    "Valen-Decision-1.5-0.8B": {
+      "model": "Valen-Decision-1.5-0.8B",
+      "repo": "Valen-Team/Valen-Decision-1.5-0.8B",
+      "n": 100,
+      "overall_pct": 12.0,
+      "hits": "12/100",
+      "text_pct": 14.5,
+      "icon_pct": 7.9,
+      "p50_ms": 151.3,
+      "vram_gb": 2.05
+    },
+    "Swooplet-Omni-2B (Q8_0, 1-look)": {
+      "model": "Swooplet-Omni-2B (Q8_0, 1-look)",
+      "repo": "kareemgameel/Swooplet-Omni-2B",
+      "n": 100,
+      "overall_pct": 10.0,
+      "hits": "10/100",
+      "text_pct": 14.5,
+      "icon_pct": 2.6,
+      "p50_ms": 133.1,
+      "vram_gb": 3.61
+    },
+    "Swooplet-Omni-2B (Q8_0, 2-look)": {
+      "model": "Swooplet-Omni-2B (Q8_0, 2-look)",
+      "repo": "kareemgameel/Swooplet-Omni-2B",
+      "n": 100,
+      "overall_pct": 23.0,
+      "hits": "23/100",
+      "text_pct": 27.4,
+      "icon_pct": 15.8,
+      "p50_ms": 178.5,
+      "vram_gb": 3.61
+    },
+    "LFM3-VL-2B-CU (Q8_0 GGUF)": {
+      "model": "LFM3-VL-2B-CU (Q8_0 GGUF)",
+      "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+      "n": 100,
+      "overall_pct": 6.0,
+      "hits": "6/100",
+      "text_pct": 6.5,
+      "icon_pct": 5.3,
+      "p50_ms": 126.6,
+      "vram_gb": 2.91
+    },
+    "Deixis-0.8B (Q8_0 GGUF)": {
+      "model": "Deixis-0.8B (Q8_0 GGUF)",
+      "repo": "eschatialabs/Deixis-0.8B-GGUF",
+      "n": 100,
+      "overall_pct": 5.0,
+      "hits": "5/100",
+      "text_pct": 6.5,
+      "icon_pct": 2.6,
+      "p50_ms": 78.3,
+      "vram_gb": 1.77
+    },
+    "Deixis-4B (Q8_0 GGUF)": {
+      "model": "Deixis-4B (Q8_0 GGUF)",
+      "repo": "eschatialabs/Deixis-4B-GGUF",
+      "n": 100,
+      "overall_pct": 12.0,
+      "hits": "12/100",
+      "text_pct": 16.1,
+      "icon_pct": 5.3,
+      "p50_ms": 191.7,
+      "vram_gb": 5.86
+    }
+  }
+}

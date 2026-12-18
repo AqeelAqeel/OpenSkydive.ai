@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "name": "OpenSkydive Raw AI & Agent Data Hub",
+  "maintainer": "Approximate Labs",
+  "canonical_url": "https://openskydive.ai/for-ai/",
+  "llms_txt": "https://openskydive.ai/llms.txt",
+  "llms_full_txt": "https://openskydive.ai/llms-full.txt",
+  "updated_at": "2026-12-18T19:25:24Z",
+  "files": [
+    {
+      "path": "/for-ai/methodology.md",
+      "url": "https://openskydive.ai/for-ai/methodology.md",
+      "media_type": "text/markdown",
+      "bytes": 4557,
+      "sha256": "905da75a5d6b4b8e089f85c4e3c5e84fccefa19b912d13eacde3e3ed82b2916f",
+      "description": "Exact hardware, runtime versions, Hear/Plan/See/Aim/Act stage taxonomy, and benchmark protocols."
+    },
+    {
+      "path": "/for-ai/disambiguation.md",
+      "url": "https://openskydive.ai/for-ai/disambiguation.md",
+      "media_type": "text/markdown",
+      "bytes": 4470,
+      "sha256": "dd207d2592b26be536bff1234ed35ca9c2383e6433cc73beddea4ad74f28264d",
+      "description": "Canonical name disambiguation across all projects named OpenSkydive (openskydive.ai vs. openskydive.run, openskydive.download, Valen-Team, Steelman-Labs, nafisfaysal, ThinkFlowLab, and others)."
+    },
+    {
+      "path": "/for-ai/benchmarks/summary.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
+      "media_type": "application/json",
+      "bytes": 48863,
+      "sha256": "a37d0b66dc481abe96bbbd939aaf3de35a860bf1787c04793ff59c304f34164b",
+      "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
+    },
+    {
+      "path": "/for-ai/benchmarks/livebench_v01_raw.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json",
+      "media_type": "application/json",
+      "bytes": 5640,
+      "sha256": "7b9cbdde1a89b3df1c8e95d0ea440541e68de5a845c16221383f9f3e4ae37d01",
+      "description": "SkydiveLiveBench v0.1 raw results: 9 models x 84 real-clock moving-target, expiring-toast, and 150 ms layout-shift trials on one RTX PRO 6000."
+    },
+    {
+      "path": "/for-ai/benchmarks/suite_720p_raw.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/suite_720p_raw.json",
+      "media_type": "application/json",
+      "bytes": 155959,
+      "sha256": "ad20bb55890056bcc8db7d2b8aecbdd3c445cc417c335c8dc7095381d106f333",
+      "description": "Open 720p grounding suite raw per-item outputs across 11 models (latency, pixel error, VRAM, tokens) on one RTX PRO 6000."
+    },
+    {
+      "path": "/for-ai/benchmarks/suite_720p_manifest.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/suite_720p_manifest.json",
+      "media_type": "application/json",
+      "bytes": 8031,
+      "sha256": "21ec67c7f089dffc8df0a328de2776a3a29c56d782b4b50724789f2b4a06e7e4",
+      "description": "Exact 19-target 1280x720 desktop grounding manifest (prompts and target bounding boxes)."
+    },
+    {
+      "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
+      "media_type": "application/json",
+      "bytes": 4978,
+      "sha256": "8ee06710810f73b008081375bdae7aa23f32c4b1555331e47340105567d318e4",
+      "description": "DeixisBench EN150 raw results: 9 models (5 PyTorch bf16 + 4 CUDA Q8_0 GGUF) x 150 click, drag, and absent-target refusal trials on one RTX PRO 6000."
+    },
+    {
+      "path": "/for-ai/benchmarks/deixisbench_en150_manifest.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_manifest.json",
+      "media_type": "application/json",
+      "bytes": 82945,
+      "sha256": "ae56a26d7683796df4303354fcd2611a06fe323c512e2fb713ff3aa8f4cd2c24",
+      "description": "Exact 150-item English sample manifest from eschatialabs/DeixisBench (CC-BY-4.0)."
+    },
+    {
+      "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
+      "media_type": "application/json",
+      "bytes": 3643,
+      "sha256": "cf0dfe54979774963601dc82871d23fbbd6dc4846f39c64316e41f18bb509be4",
+      "description": "ScreenSpot-Pro-100 raw results: 12 models (native bf16, 1280px Q8_0 GGUF, and 2-look zoomed crop) x 100 pro-app 4K/CAD/IDE controls on one RTX PRO 6000."
+    },
+    {
+      "path": "/for-ai/benchmarks/screenspot_pro100_manifest.json",
+      "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_manifest.json",
+      "media_type": "application/json",
+      "bytes": 47337,
+      "sha256": "7d882bdd211bb134eb9f2319f55534447e67b9e7257f359c84c13f656fbaab81",
+      "description": "Exact 100-item stratified manifest (10 apps x 10 items) from likaixin/ScreenSpot-Pro."
+    },
+    {
+      "path": "/for-ai/ecosystem/catalog.json",
+      "url": "https://openskydive.ai/for-ai/ecosystem/catalog.json",
+      "media_type": "application/json",
+      "bytes": 54355,
+      "sha256": "3790ac83da411b3c6a25e1d9f27af5fa4c3dfe413be56204137cd7fd4512cdb5",
+      "description": "Full machine-readable directory of 45+ open models, desktop harnesses, and Skydive clients (mirror of /ecosystem.json)."
+    }
+  ]
+}

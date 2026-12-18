@@ -1,0 +1,14 @@
+# Example Wrangler configuration for local Cloudflare Pages Functions testing.
+# Copy to wrangler.toml (gitignored) for local dev, or configure production
+# bindings in Cloudflare Pages -> Settings -> Bindings.
+
+name = "openskydive"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+# IMPORTANT SECURITY RULE:
+# Bind WAITLIST_KV to Production ONLY. Never bind WAITLIST_KV to Preview
+# deployments on a public repository that accepts external pull requests.
+# [[kv_namespaces]]
+# binding = "WAITLIST_KV"
+# id = "YOUR_KV_NAMESPACE_ID"

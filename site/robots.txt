@@ -1,0 +1,43 @@
+User-agent: *
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Machine-readable LLM index: https://openskydive.ai/llms.txt
+# Full LLM compendium: https://openskydive.ai/llms-full.txt
+# Raw AI & agent data hub: https://openskydive.ai/for-ai/index.json
+# Ecosystem JSON: https://openskydive.ai/ecosystem.json
+# Benchmarks JSON: https://openskydive.ai/benchmarks.json
+
+Sitemap: https://openskydive.ai/sitemap.xml

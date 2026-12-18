@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSkydive Benchmarks | Same-GPU Speed, Moving Targets &amp; Pro Desktop Accuracy</title>
+  <meta name="description" content="Apples-to-apples benchmarks of OpenSkydive-9B, Dexter-1, Swooplet-Omni-2B, Deixis, Holo-3.1, UI-TARS-1.5 and LFM3-VL on one RTX PRO 6000: SkydiveLiveBench, OSWorld, ComponentBench, DeixisBench and ScreenSpot-Pro-100.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/benchmarks/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="alternate" type="application/json" title="Benchmark results" href="https://openskydive.ai/benchmarks.json">
+  <link rel="alternate" type="application/json" title="Raw AI data hub" href="https://openskydive.ai/for-ai/index.json">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="OpenSkydive Benchmarks | Same-GPU Speed, Moving Targets &amp; Pro Desktop Accuracy">
+  <meta property="og:description" content="Apples-to-apples benchmarks of OpenSkydive-9B, Dexter-1, Swooplet-Omni-2B, Deixis, Holo-3.1, UI-TARS-1.5 and LFM3-VL on one RTX PRO 6000.">
+  <meta property="og:url" content="https://openskydive.ai/benchmarks/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/benchmarks-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/benchmarks-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Same-GPU benchmarks. Halftone illustration of an analog stopwatch above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/benchmarks/">
+  <meta name="twitter:title" content="OpenSkydive Benchmarks | Same-GPU Speed, Moving Targets &amp; Pro Desktop Accuracy">
+  <meta name="twitter:description" content="Apples-to-apples benchmarks of OpenSkydive-9B, Dexter-1, Swooplet-Omni-2B, Deixis, Holo-3.1, UI-TARS-1.5 and LFM3-VL on one RTX PRO 6000.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/benchmarks-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Same-GPU benchmarks. Halftone illustration of an analog stopwatch above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://openskydive.ai/benchmarks/#article",
+        "url": "https://openskydive.ai/benchmarks/",
+        "headline": "Computer-use benchmarks",
+        "description": "Compare success and speed on OSWorld and ComponentBench, then check step latency and click accuracy on a single RTX PRO 6000.",
+        "image": "https://openskydive.ai/assets/share/benchmarks-v3.jpg",
+        "dateModified": "2026-12-18",
+        "author": {
+          "@type": "Organization",
+          "name": "Approximate Labs",
+          "url": "https://approximatelabs.com/"
+        },
+        "about": {
+          "@id": "https://openskydive.ai/benchmarks/#dataset"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://openskydive.ai/benchmarks/#dataset",
+        "url": "https://openskydive.ai/benchmarks/",
+        "name": "OpenSkydive computer-use benchmarks",
+        "description": "OSWorld and ComponentBench results alongside separate measurements of step time, output tokens, VRAM use and cursor precision on one RTX PRO 6000 Blackwell Max-Q.",
+        "creator": {
+          "@type": "Organization",
+          "name": "Approximate Labs",
+          "url": "https://approximatelabs.com/"
+        },
+        "dateModified": "2026-12-18",
+        "variableMeasured": [
+          "Task success (%)",
+          "Mean wall-clock time (s)",
+          "Step latency (ms)",
+          "Cadence (Hz)",
+          "VRAM (GB)",
+          "Output tokens per step",
+          "Target hit rate (%)",
+          "Median error (px)"
+        ],
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "name": "Benchmark results",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://openskydive.ai/benchmarks.json"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "720p test suite manifest",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://openskydive.ai/assets/bench/suite_720p/manifest.json"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Raw per-trial benchmark hub (/for-ai/)",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://openskydive.ai/for-ai/index.json"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="benchmarks">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+        <a href="/research/">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page results" id="article">
+    <header class="page-title">
+      <img class="chapter" src="/assets/watch.webp" width="400" height="460" alt="">
+      <h1>Benchmarks</h1>
+      <p>Faster models sit farther left. More accurate models sit higher.</p>
+      <nav class="bench-links" aria-label="Benchmark sections">
+        <a href="#livebench"><span class="long">Moving targets (LiveBench)</span><span class="short">LiveBench</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#multi-step"><span class="long">Multi-step (OSWorld)</span><span class="short">OSWorld</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#componentbench"><span class="long">Single widget (ComponentBench)</span><span class="short">ComponentBench</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#deixisbench"><span class="long">Drag &amp; refusal (DeixisBench)</span><span class="short">DeixisBench</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#screenspot-pro"><span class="long">Pro icons (ScreenSpot-Pro)</span><span class="short">ScreenSpot-Pro</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#measured"><span class="long">Single click (same GPU)</span><span class="short">Same GPU</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#anatomy"><span class="long">What the clock measures</span><span class="short">Clock stages</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+      <nav class="feed-links" id="dataset" aria-label="Machine-readable files">
+        <a href="/for-ai/">/for-ai/ raw logs</a>
+        <a href="/benchmarks.json">benchmarks.json</a>
+        <a href="/assets/bench/suite_720p/manifest.json">suite_720p/manifest.json</a>
+        <a href="/ecosystem.json">ecosystem.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </nav>
+    </header>
+
+    <section id="livebench" aria-labelledby="livebench-title">
+      <h2 id="livebench-title">Moving targets, expiring popups and layout shifts (SkydiveLiveBench v0.1)</h2>
+      <p>Every model below ran on the exact same RTX PRO 6000 GPU against a real physical clock: while a model thinks, the target keeps moving, expires or shifts by 140&nbsp;px. Single-shot screenshot models hit a hard speed cliff once inference passes ~125&nbsp;ms; closed-loop 30&nbsp;Hz homing tracks targets at 320&nbsp;px/s where slower loops drop to 0%.</p>
+      <figure>
+        <div class="pareto livebench">
+          <div class="axis-title"><span>Moving-target hit rate (36 trials) ↑</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span>
+          </div>
+          <svg class="plot" role="img" aria-labelledby="livebench-plot-title livebench-plot-desc">
+            <title id="livebench-plot-title">Moving-target hit rate by step latency on identical RTX PRO 6000</title>
+            <desc id="livebench-plot-desc">Dexter-1 0.8B 30 Hz closed-loop, 94.4% at 38.4 ms/step. Swooplet-Omni-2B Q8_0, 83.3% at 77.3 ms. LFM3-VL-2B-CU Q8_0, 66.7% at 126.9 ms. Deixis-0.8B Q8_0, 55.6% at 89.2 ms. Deixis-4B Q8_0, 33.3% at 220.0 ms. Holo-3.1 0.8B, 8.3% at 226.1 ms. UI-TARS-1.5 7B, 0.0% at 409.7 ms. NorthCUA-Nano 9B, 0.0% at 579.6 ms.</desc>
+            <rect class="zone" height="100%"/>
+            <g class="y-tick" style="--rate:100"><line x2="100%"/><text x="-9" dy=".34em">100%</text></g>
+            <g class="y-tick" style="--rate:80"><line x2="100%"/><text x="-9" dy=".34em">80%</text></g>
+            <g class="y-tick" style="--rate:60"><line x2="100%"/><text x="-9" dy=".34em">60%</text></g>
+            <g class="y-tick" style="--rate:40"><line x2="100%"/><text x="-9" dy=".34em">40%</text></g>
+            <g class="y-tick" style="--rate:20"><line x2="100%"/><text x="-9" dy=".34em">20%</text></g>
+            <g class="y-tick" style="--rate:0"><line x2="100%"/><text x="-9" dy=".34em">0%</text></g>
+            <g class="x-tick" style="--time:30"><line y2="100%"/><text y="100%" dy="32">30</text></g>
+            <g class="x-tick minor" style="--time:50"><line y2="100%"/><text y="100%" dy="32">50</text></g>
+            <g class="x-tick" style="--time:100"><line y2="100%"/><text y="100%" dy="32">100</text></g>
+            <g class="x-tick" style="--time:200"><line y2="100%"/><text y="100%" dy="32">200</text></g>
+            <g class="x-tick" style="--time:500"><line y2="100%"/><text y="100%" dy="32">500</text></g>
+            <g class="x-tick" style="--time:1000"><line y2="100%"/><text y="100%" dy="32">1,000</text></g>
+            <g class="limit">
+              <line y2="100%"/>
+              <text x="9" y="0" dy="-12">200 ms · 5 Hz live</text>
+            </g>
+            <g class="sample dexter" style="--time:38.4;--rate:94.4">
+              <title>Dexter-1 0.8B (30 Hz closed-loop), 94.4% moving hits at 38.4 ms/step</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>Dexter-1 0.8B (30 Hz)</text><text y="1.28em">94.4% · 38.4 ms/step</text></g>
+            </g>
+            <g class="sample swooplet" style="--time:77.3;--rate:83.3">
+              <title>Swooplet-Omni-2B (Q8_0), 83.3% moving hits at 77.3 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>Swooplet-Omni-2B</text><text y="1.28em">83.3% · 77.3 ms</text></g>
+            </g>
+            <g class="sample lfm3" style="--time:126.9;--rate:66.7">
+              <title>LFM3-VL-2B-CU (Q8_0), 66.7% moving hits at 126.9 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>LFM3-VL-2B-CU</text><text y="1.28em">66.7% · 126.9 ms</text></g>
+            </g>
+            <g class="sample deixis08" style="--time:89.2;--rate:55.6">
+              <title>Deixis-0.8B (Q8_0), 55.6% moving hits at 89.2 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>Deixis-0.8B (Q8)</text><text y="1.28em">55.6% · 89.2 ms</text></g>
+            </g>
+            <g class="sample deixis4" style="--time:220.0;--rate:33.3">
+              <title>Deixis-4B (Q8_0), 33.3% moving hits at 220.0 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>Deixis-4B (Q8)</text><text y="1.28em">33.3% · 220 ms</text></g>
+            </g>
+            <g class="sample holo" style="--time:226.1;--rate:8.3">
+              <title>Holo-3.1 0.8B, 8.3% moving hits at 226.1 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>Holo-3.1 0.8B</text><text y="1.28em">8.3% · 226 ms</text></g>
+            </g>
+            <g class="sample tars" style="--time:409.7;--rate:0.0">
+              <title>UI-TARS-1.5 7B, 0.0% moving hits at 409.7 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>UI-TARS-1.5 7B</text><text y="1.28em">0% · 410 ms</text></g>
+            </g>
+            <g class="sample north" style="--time:579.6;--rate:0.0">
+              <title>NorthCUA-Nano 9B, 0.0% moving hits at 579.6 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label"><text>NorthCUA-Nano</text><text y="1.28em">0% · 580 ms</text></g>
+            </g>
+          </svg>
+          <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>
+        </div>
+        <figcaption>84 deterministic physical-clock trials at 1280×720 on one RTX PRO 6000: 36 moving targets (24&nbsp;px radius at 80, 180 and 320&nbsp;px/s), 36 expiring toast buttons (200, 500 and 1,000&nbsp;ms TTL) and 12 mid-approach 150&nbsp;ms layout shifts. OpenSkydive-9B closed-loop LiveBench integration is queued next.</figcaption>
+      </figure>
+      <table class="probe" role="table" aria-label="SkydiveLiveBench v0.1 results on RTX PRO 6000">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Model &amp; loop</th>
+            <th role="columnheader" scope="col">Step p50</th>
+            <th role="columnheader" scope="col">Move 80 / 180 / 320</th>
+            <th role="columnheader" scope="col">Toast 200 / 500 / 1000&nbsp;ms</th>
+            <th role="columnheader" scope="col">150&nbsp;ms shift</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/SteelmanLabs/Dexter-1-0.8B">Dexter-1 0.8B</a> <span>30&nbsp;Hz closed-loop</span></th>
+            <td role="cell" data-label="Step p50"><b>38.4&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">92 / <b>100</b> / <b>92%</b></td>
+            <td role="cell" data-label="Toast TTL">100 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift"><b>100%</b> <span>0 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a> <span>Q8_0 1-shot</span></th>
+            <td role="cell" data-label="Step p50"><b>77.3&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">100 / 92 / 58%</td>
+            <td role="cell" data-label="Toast TTL">100 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift"><b>100%</b> <span>0 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF">Deixis-0.8B</a> <span>Q8_0 1-shot</span></th>
+            <td role="cell" data-label="Step p50"><b>89.2&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">83 / 50 / 33%</td>
+            <td role="cell" data-label="Toast TTL">100 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift"><b>100%</b> <span>0 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B">Valen-Decision-1.5 0.8B</a> <span>bf16 0-token</span></th>
+            <td role="cell" data-label="Step p50"><b>100.5&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">100 / 83 / 17%</td>
+            <td role="cell" data-label="Toast TTL">100 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift"><b>100%</b> <span>0 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">LFM3-VL-2B-CU</a> <span>Q8_0 1-shot</span></th>
+            <td role="cell" data-label="Step p50"><b>126.9&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">100 / 100 / 0%</td>
+            <td role="cell" data-label="Toast TTL">100 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift"><b>100%</b> <span>0 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B-GGUF">Deixis-4B</a> <span>Q8_0 1-shot</span></th>
+            <td role="cell" data-label="Step p50"><b>220.0&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">100 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 100 / 100%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>12/12 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-0.8B">Holo-3.1 0.8B</a> <span>bf16 1-shot</span></th>
+            <td role="cell" data-label="Step p50"><b>226.1&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">25 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 8 / 0%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>0 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5 7B</a> <span>bf16 1-shot</span></th>
+            <td role="cell" data-label="Step p50"><b>409.7&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 8 / 0%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>1 decoy</span></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Nano">NorthCUA-Nano 9B</a> <span>bf16 direct</span></th>
+            <td role="cell" data-label="Step p50"><b>579.6&nbsp;ms</b></td>
+            <td role="cell" data-label="Move 80/180/320">0 / 0 / 0%</td>
+            <td role="cell" data-label="Toast TTL">0 / 50 / 67%</td>
+            <td role="cell" data-label="150 ms shift">0% <span>10/12 decoy</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="multi-step" aria-labelledby="cua-pareto">
+      <h2 id="cua-pareto">Multi-step desktop tasks (OSWorld)</h2>
+      <p>Full Ubuntu desktop workflows requiring dozens of steps. Turn-based models score high but pause 1.5 to 5+ seconds per step. <strong>OpenSkydive-9B</strong> is the only open model running inside the <strong>5&nbsp;Hz (200&nbsp;ms) live zone</strong>.</p>
+      <figure>
+        <div class="pareto osworld">
+          <div class="axis-title"><span>OSWorld success ↑</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span>
+          </div>
+          <svg class="plot" role="img" aria-labelledby="osworld-title osworld-desc">
+            <title id="osworld-title">OSWorld success by step latency in milliseconds</title>
+            <desc id="osworld-desc">OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 29.2% at 160.3 ms. UI-TARS-1.5 7B, 27.4% at 394.7 ms. OpenCUA-72B, 45% at ~2 s+. Holo-3.1 agent, 74.2% at ~2.5 s+. NorthCUA-Nano 9B (thinking), 78.9% at 2,150 ms. DeepSeek-V4.1-Flash (agentic), 83.3% at ~1.58 s.</desc>
+            <rect class="zone" height="100%"/>
+            <g class="y-tick" style="--rate:100"><line x2="100%"/><text x="-9" dy=".34em">100%</text></g>
+            <g class="y-tick" style="--rate:80"><line x2="100%"/><text x="-9" dy=".34em">80%</text></g>
+            <g class="y-tick" style="--rate:60"><line x2="100%"/><text x="-9" dy=".34em">60%</text></g>
+            <g class="y-tick" style="--rate:40"><line x2="100%"/><text x="-9" dy=".34em">40%</text></g>
+            <g class="y-tick" style="--rate:20"><line x2="100%"/><text x="-9" dy=".34em">20%</text></g>
+            <g class="y-tick" style="--rate:0"><line x2="100%"/><text x="-9" dy=".34em">0%</text></g>
+            <g class="x-tick" style="--time:100"><line y2="100%"/><text y="100%" dy="32">100</text></g>
+            <g class="x-tick" style="--time:200"><line y2="100%"/><text y="100%" dy="32">200</text></g>
+            <g class="x-tick" style="--time:500"><line y2="100%"/><text y="100%" dy="32">500</text></g>
+            <g class="x-tick" style="--time:1000"><line y2="100%"/><text y="100%" dy="32">1,000</text></g>
+            <g class="x-tick" style="--time:2000"><line y2="100%"/><text y="100%" dy="32">2,000</text></g>
+            <g class="x-tick minor" style="--time:5000"><line y2="100%"/><text y="100%" dy="32">5,000</text></g>
+            <g class="x-tick" style="--time:10000"><line y2="100%"/><text y="100%" dy="32">10,000</text></g>
+            <g class="limit">
+              <line y2="100%"/>
+              <text x="9" y="0" dy="-12">200 ms · 5 Hz live</text>
+            </g>
+            <g class="sample sky" style="--time:160.3;--rate:29.2">
+              <title>OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 29.2% at 160.3 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label">
+                <text>OpenSkydive-9B v0.1</text><text y="1.28em">29.2% · 160 ms (6.2 Hz)</text>
+              </g>
+            </g>
+            <g class="sample tars" style="--time:394.7;--rate:27.4">
+              <title>UI-TARS-1.5 7B, 27.4% at 394.7 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label">
+                <text>UI-TARS-1.5 7B</text><text y="1.28em">27.4% · 395 ms</text>
+              </g>
+            </g>
+            <g class="sample opencua" style="--time:2000;--rate:45.0">
+              <title>OpenCUA-72B, 45% at ~2 s+</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label">
+                <text>OpenCUA-72B</text><text y="1.28em">45.0% · ~2 s+</text>
+              </g>
+            </g>
+            <g class="sample holo" style="--time:2500;--rate:74.2">
+              <title>Holo-3.1 agent, 74.2% at ~2.5 s+</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label">
+                <text>Holo-3.1 agent</text><text y="1.28em">74.2% · ~2.5 s+</text>
+              </g>
+            </g>
+            <g class="sample north" style="--time:2150.0;--rate:78.9">
+              <title>NorthCUA-Nano 9B (thinking), 78.9% at 2,150 ms</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label">
+                <text>NorthCUA-Nano 9B</text><text y="1.28em">78.9% · 2,150 ms</text>
+              </g>
+            </g>
+            <g class="sample deepseek" style="--time:1580;--rate:83.3">
+              <title>DeepSeek-V4.1-Flash (agentic), 83.3% at ~1.58 s</title>
+              <line class="leader" x2="1" y2="1"/>
+              <circle r="7"/>
+              <g class="label">
+                <text>DeepSeek-V4.1-Flash</text><text y="1.28em">83.3% · ~1.58 s</text>
+              </g>
+            </g>
+          </svg>
+          <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>
+        </div>
+        <figcaption>
+          <p>Splits and clocks vary across published reports. OpenSkydive ran a paired 60-task holdout (17.5/60) with an async DeepSeek planner (~1.58&nbsp;s/reply). UI-TARS-1.5 7B (open), OpenCUA-72B, Holo-3.1 and NorthCUA-Nano use full OSWorld. DeepSeek-V4.1-Flash uses OSWorld V2.1 offline (82 tasks). OpenSkydive, UI-TARS and NorthCUA step times were measured on the same RTX PRO 6000.</p>
+          <p>Single-click models (Swooplet-Omni-2B, Valen-1.5, Holo-3.1 0.8B) and bare mouse actuators (Dexter-1) do not run full OSWorld alone and appear in the <a href="#single-step">single-interaction charts below</a>.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="single-step" aria-labelledby="single-title">
+      <h2 id="single-title">Single-interaction benchmarks</h2>
+      <p>Instead of whole multi-step workflows, these two tests measure one interaction at a time, either manipulating one UI widget (ComponentBench) or landing one click on identical hardware (our 19-target GPU probe).</p>
+      <div id="componentbench">
+        <h3>One UI widget (ComponentBench)</h3>
+        <p>Set a slider, drag a card, or pick from a dropdown. Live motors finish about <strong>5× faster</strong> than pre-Skydive turn-based loops.</p>
+        <figure>
+          <div class="pareto widget">
+            <div class="axis-title"><span>Success ↑</span>
+              <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span>
+            </div>
+            <svg class="plot" role="img" aria-labelledby="widget-title widget-desc">
+              <title id="widget-title">Success by mean time per widget in seconds</title>
+              <desc id="widget-desc">Human baseline, 100% at 4.8 s. OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 65.6% at 8.29 s. Dexter-1 0.8B + gpt-6.2-sol, 98.9% at 9.1 s. Browser-Use (gemini-3-flash), 95.2% at 46.2 s.</desc>
+              <g class="y-tick" style="--rate:100"><line x2="100%"/><text x="-9" dy=".34em">100%</text></g>
+              <g class="y-tick" style="--rate:90"><line x2="100%"/><text x="-9" dy=".34em">90%</text></g>
+              <g class="y-tick" style="--rate:80"><line x2="100%"/><text x="-9" dy=".34em">80%</text></g>
+              <g class="y-tick" style="--rate:70"><line x2="100%"/><text x="-9" dy=".34em">70%</text></g>
+              <g class="y-tick" style="--rate:60"><line x2="100%"/><text x="-9" dy=".34em">60%</text></g>
+              <g class="y-tick" style="--rate:50"><line x2="100%"/><text x="-9" dy=".34em">50%</text></g>
+              <g class="x-tick" style="--time:3"><line y2="100%"/><text y="100%" dy="32">3</text></g>
+              <g class="x-tick" style="--time:6"><line y2="100%"/><text y="100%" dy="32">6</text></g>
+              <g class="x-tick" style="--time:12"><line y2="100%"/><text y="100%" dy="32">12</text></g>
+              <g class="x-tick" style="--time:30"><line y2="100%"/><text y="100%" dy="32">30</text></g>
+              <g class="x-tick" style="--time:60"><line y2="100%"/><text y="100%" dy="32">60</text></g>
+              <g class="sample human" style="--time:4.8;--rate:100.0">
+                <title>Human baseline, 100% at 4.8 s</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Human · 100% · 4.8 s</text>
+                </g>
+              </g>
+              <g class="sample sky" style="--time:8.29;--rate:65.6">
+                <title>OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 65.6% at 8.29 s</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>OpenSkydive-9B v0.1 + DeepSeek</text><text y="1.28em">65.6% (63/96) · 8.29 s</text>
+                </g>
+              </g>
+              <g class="sample dexter" style="--time:9.1;--rate:98.9">
+                <title>Dexter-1 0.8B + gpt-6.2-sol, 98.9% at 9.1 s</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Dexter-1 + gpt-6.2-sol</text><text y="1.28em">98.9% · 9.1 s</text>
+                </g>
+              </g>
+              <g class="sample browser" style="--time:46.2;--rate:95.2">
+                <title>Browser-Use (gemini-3-flash), 95.2% at 46.2 s</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Browser-Use (turn-based)</text><text y="1.28em">95.2% · 46.2 s</text>
+                </g>
+              </g>
+            </svg>
+            <div class="time-title"><span>← Faster</span>Mean time per widget (s, log scale)<span>Slower →</span></div>
+          </div>
+          <figcaption>OpenSkydive ran live on Ubuntu (63/96 tasks). Dexter-1 (with closed frontier planner gpt-6.2-sol) and Browser-Use are <a href="https://componentbench.com/results">full-suite leaderboard results</a>.</figcaption>
+        </figure>
+      </div>
+
+      <div id="measured">
+        <h3 id="latency">One static click on identical hardware (19 targets at 720p)</h3>
+        <p>Every open-weight model below ran on the exact same RTX PRO 6000 GPU (96 GB) on the same 19 desktop buttons. Static clicking is nearly saturated by 0.8B–2B models, so this isolates raw single-step speed and pixel error.</p>
+        <figure id="precision">
+          <div class="pareto clicks">
+            <div class="axis-title"><span>Target hit rate ↑</span>
+              <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 13 3 3M3 11V3h8"/></svg>Faster &amp; higher</span>
+            </div>
+            <svg class="plot" role="img" aria-labelledby="clicks-title clicks-desc">
+              <title id="clicks-title">Target hit rate by step latency in milliseconds</title>
+              <desc id="clicks-desc">Time is per step. Dexter-1 goes from 15.8% after one static step to 94.7% after three steps (~119 ms). OpenSkydive also homes in over multiple steps. The table below gives all seven models’ step times, hit counts and median errors.</desc>
+              <rect class="zone" height="100%"/>
+              <g class="y-tick" style="--rate:100"><line x2="100%"/><text x="-9" dy=".34em">100%</text></g>
+              <g class="y-tick" style="--rate:80"><line x2="100%"/><text x="-9" dy=".34em">80%</text></g>
+              <g class="y-tick" style="--rate:60"><line x2="100%"/><text x="-9" dy=".34em">60%</text></g>
+              <g class="y-tick" style="--rate:40"><line x2="100%"/><text x="-9" dy=".34em">40%</text></g>
+              <g class="y-tick" style="--rate:20"><line x2="100%"/><text x="-9" dy=".34em">20%</text></g>
+              <g class="y-tick" style="--rate:0"><line x2="100%"/><text x="-9" dy=".34em">0%</text></g>
+              <g class="x-tick" style="--time:30"><line y2="100%"/><text y="100%" dy="32">30</text></g>
+              <g class="x-tick minor" style="--time:50"><line y2="100%"/><text y="100%" dy="32">50</text></g>
+              <g class="x-tick" style="--time:100"><line y2="100%"/><text y="100%" dy="32">100</text></g>
+              <g class="x-tick" style="--time:200"><line y2="100%"/><text y="100%" dy="32">200</text></g>
+              <g class="x-tick" style="--time:500"><line y2="100%"/><text y="100%" dy="32">500</text></g>
+              <g class="x-tick" style="--time:1000"><line y2="100%"/><text y="100%" dy="32">1,000</text></g>
+              <g class="x-tick" style="--time:3000"><line y2="100%"/><text y="100%" dy="32">3,000</text></g>
+              <g class="limit">
+                <line y2="100%"/>
+                <text x="9" y="100%" dy="-12">200 ms · 5 Hz live</text>
+              </g>
+              <g class="homing" style="--time:39.6" aria-hidden="true">
+                <line y1="5.3%" y2="84.2%"/>
+                <path d="M-5 16 0 6 5 16Z"/>
+              </g>
+              <g class="sample dexter static" style="--time:39.6;--rate:15.8">
+                <title>Dexter-1, 39.6 ms, 3/19 hits after one static step</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7" class="hollow"/>
+                <g class="label">
+                  <text>1 static step</text><text y="1.28em">15.8%<tspan class="wide-value"> · 39.6 ms</tspan></text><text y="2.56em" class="detail">39.6 ms</text>
+                </g>
+              </g>
+              <g class="sample dexter" style="--time:39.6;--rate:94.7">
+                <title>Dexter-1 0.8B, 39.6 ms per step, 94.7% hits, 1.3 px median error, 3 steps (~119 ms total)</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Dexter-1 0.8B</text><text y="1.28em">94.7% · 1.3 px</text><text y="2.56em">3 steps · ~119 ms</text>
+                </g>
+              </g>
+              <g class="sample swooplet" style="--time:74.8;--rate:100.0">
+                <title>Swooplet-Omni-2B, 74.8 ms per step, 100% hits, 4.8 px median error</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Swooplet-Omni-2B</text><text y="1.28em">100% · <tspan class="wide-value">74.8 ms · </tspan>4.8 px</text><text class="detail" y="2.56em">74.8 ms</text>
+                </g>
+              </g>
+              <g class="sample valen" style="--time:103.1;--rate:84.2">
+                <title>Valen-Decision-1.5 0.8B, 103.1 ms per step, 84.2% hits, 7.9 px median error</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Valen-Decision-1.5 0.8B</text><text y="1.28em">84.2% · <tspan class="wide-value">103.1 ms · </tspan>7.9 px</text>
+                </g>
+              </g>
+              <g class="sample sky" style="--time:160.3;--rate:94.7">
+                <title>OpenSkydive-9B v0.1, 160.3 ms per step, 94.7% hits, 7.3 px median error, 19/19 in Rep 1</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>OpenSkydive-9B v0.1</text><text y="1.28em">94.7% · <tspan class="wide-value">160.3 ms · </tspan>7.3 px</text>
+                </g>
+              </g>
+              <g class="sample holo" style="--time:230.1;--rate:94.7">
+                <title>Holo-3.1 0.8B, 230.1 ms per step, 94.7% hits, 8.1 px median error</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>Holo-3.1 0.8B</text><text y="1.28em">94.7% · <tspan class="wide-value">230.1 ms · </tspan>8.1 px</text>
+                </g>
+              </g>
+              <g class="sample tars" style="--time:394.7;--rate:100.0">
+                <title>UI-TARS-1.5 7B, 394.7 ms per step, 100% hits, 6.7 px median error</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>UI-TARS-1.5 7B</text><text y="1.28em">100% · <tspan class="wide-value">394.7 ms · </tspan>6.7 px</text><text class="detail" y="2.56em">394.7 ms</text>
+                </g>
+              </g>
+              <g class="sample north" style="--time:704.4;--rate:94.7">
+                <title>NorthCUA-Nano 9B, 704.4 ms per step, 94.7% hits, 2.2 px median error, direct click, 2,150 ms with thinking</title>
+                <line class="leader" x2="1" y2="1"/>
+                <circle r="7"/>
+                <g class="label">
+                  <text>NorthCUA-Nano 9B</text><text y="1.28em">94.7% · <tspan class="wide-value">704.4 ms · </tspan>2.2 px</text>
+                </g>
+              </g>
+            </svg>
+            <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>
+          </div>
+        </figure>
+        <table class="probe" role="table" aria-label="19 targets at 720p, ordered by median step time. Error is the median distance from the target center.">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Model</th>
+              <th role="columnheader" scope="col">Params / VRAM</th>
+              <th role="columnheader" scope="col">Tokens</th>
+              <th role="columnheader" scope="col">Step p50 / cadence</th>
+              <th role="columnheader" scope="col">Hits &amp; error</th>
+              <th role="columnheader" scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/SteelmanLabs/Dexter-1-0.8B">Dexter-1 0.8B</a></th>
+              <td role="cell" data-label="Params / VRAM">0.8B <span>2.37&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">0</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>39.6&nbsp;ms</b> <span>25.3&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">18/19 <span>1.3&nbsp;px</span></td>
+              <td role="cell">3 steps to home in (~119&nbsp;ms). One static step hit 3/19.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a></th>
+              <td role="cell" data-label="Params / VRAM">2.2B <span>3.61&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">6</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>74.8&nbsp;ms</b> <span>13.37&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">19/19 <span>4.8&nbsp;px</span></td>
+              <td role="cell">One look, 8-bit weights in llama.cpp.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF">Deixis-0.8B (Q8_0)</a></th>
+              <td role="cell" data-label="Params / VRAM">0.8B <span>1.77&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">13</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>76.0&nbsp;ms</b> <span>13.16&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">16/19 <span>5.4&nbsp;px</span></td>
+              <td role="cell">llama.cpp CUDA Q8_0 (3.4× faster than bf16, slight accuracy drop).</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B">Valen-Decision-1.5 0.8B</a></th>
+              <td role="cell" data-label="Params / VRAM">0.8B <span>1.93&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">0</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>103.1&nbsp;ms</b> <span>9.7&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">16/19 <span>7.9&nbsp;px</span></td>
+              <td role="cell">Returns a box and a point in one pass.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">LFM3-VL-2B-ComputerUse</a></th>
+              <td role="cell" data-label="Params / VRAM">1.92B <span>3.22&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">23</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>125.8&nbsp;ms</b> <span>7.95&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error"><b>19/19</b> <span><b>0.9&nbsp;px</b></span></td>
+              <td role="cell">One look, Q8_0 GGUF tool call. Sharpest median pixel error measured.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha">OpenSkydive-9B v0.1</a></th>
+              <td role="cell" data-label="Params / VRAM">9.42B <span>19.2&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">10</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>160.3&nbsp;ms</b> <span>6.24&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">18/19 <span>7.3&nbsp;px</span></td>
+              <td role="cell">Live homing. Rep 2 shown. Rep 1 hit 19/19.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-0.8B">Holo-3.1 0.8B</a></th>
+              <td role="cell" data-label="Params / VRAM">0.8B <span>1.94&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">13</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>230.1&nbsp;ms</b> <span>4.3&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">18/19 <span>8.1&nbsp;px</span></td>
+              <td role="cell">One look, JSON click (PyTorch bf16).</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B">Deixis-0.8B (bf16)</a></th>
+              <td role="cell" data-label="Params / VRAM">0.8B <span>1.96&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">13</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>256.1&nbsp;ms</b> <span>3.90&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error"><b>19/19</b> <span>2.1&nbsp;px</span></td>
+              <td role="cell">PyTorch bf16. Refused 11/12 absent-target probes (0 false refusals).</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1 4B</a></th>
+              <td role="cell" data-label="Params / VRAM">4B <span>9.56&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">13</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>321.9&nbsp;ms</b> <span>3.11&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">18/19 <span>7.7&nbsp;px</span></td>
+              <td role="cell">Base of Deixis-4B. Refused 0/12 absent-target probes.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B">Deixis-4B (bf16)</a></th>
+              <td role="cell" data-label="Params / VRAM">4B <span>9.59&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">13</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>379.5&nbsp;ms</b> <span>2.64&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error"><b>19/19</b> <span>1.2&nbsp;px</span></td>
+              <td role="cell">PyTorch bf16. Refused 12/12 absent-target probes (0 false refusals).</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5 7B</a></th>
+              <td role="cell" data-label="Params / VRAM">7B <span>17.0&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">18</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>394.7&nbsp;ms</b> <span>2.53&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error"><b>19/19</b> <span>6.7&nbsp;px</span></td>
+              <td role="cell">One look, direct click.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Nano">NorthCUA-Nano 9B</a></th>
+              <td role="cell" data-label="Params / VRAM">9B <span>19.23&nbsp;GB</span></td>
+              <td role="cell" data-label="Tokens">32</td>
+              <td role="cell" data-label="Step p50 / cadence"><b>704.4&nbsp;ms</b> <span>1.42&nbsp;Hz</span></td>
+              <td role="cell" data-label="Hits &amp; error">18/19 <span>2.2&nbsp;px</span></td>
+              <td role="cell">Direct click. Thinking took 2,150&nbsp;ms on 8 targets.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="deixisbench">
+        <h3>Real-app clicks, drags and absent-target refusal (DeixisBench EN150)</h3>
+        <p>Because 720p static clicking is saturated at 100%, we evaluated 9 models (both PyTorch bf16 and compiled CUDA Q8_0 GGUF) on a stratified 150-item English slice of <a href="https://huggingface.co/datasets/eschatialabs/DeixisBench">DeixisBench</a> (50 real-app clicks, 50 drags and 50 missing-element refusal tests, exact DOM boxes, RTX PRO 6000). Quantized GGUFs cut latency 2–5× while keeping refusal mostly intact on Deixis; Swooplet-Omni-2B lands 32% of drags at 63.8&nbsp;ms but clicks blindly (0% refusal) when targets are absent. <a href="/for-ai/benchmarks/deixisbench_en150_raw.json">Raw JSON</a>.</p>
+        <table class="probe" role="table" aria-label="DeixisBench EN150 click, drag and refusal results on RTX PRO 6000">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Model &amp; runtime</th>
+              <th role="columnheader" scope="col">Click (50)</th>
+              <th role="columnheader" scope="col">False refusal</th>
+              <th role="columnheader" scope="col">Drag (50)</th>
+              <th role="columnheader" scope="col">Absent refused (50)</th>
+              <th role="columnheader" scope="col">Click p50 / VRAM</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B">Deixis-4B</a> <span>bf16</span></th>
+              <td role="cell" data-label="Click">62.0% <span>31/50</span></td>
+              <td role="cell" data-label="False refusal">10.0%</td>
+              <td role="cell" data-label="Drag"><b>44.0%</b> <span>22/50</span></td>
+              <td role="cell" data-label="Absent refused"><b>78.0%</b> <span>39/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM">409.0&nbsp;ms <span>9.96&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B-GGUF">Deixis-4B</a> <span>Q8_0 GGUF</span></th>
+              <td role="cell" data-label="Click">44.0% <span>22/50</span></td>
+              <td role="cell" data-label="False refusal">6.0%</td>
+              <td role="cell" data-label="Drag">28.0% <span>14/50</span></td>
+              <td role="cell" data-label="Absent refused">66.0% <span>33/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM"><b>194.2&nbsp;ms</b> <span>5.86&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a> <span>Q8_0 GGUF</span></th>
+              <td role="cell" data-label="Click">36.0% <span>18/50</span></td>
+              <td role="cell" data-label="False refusal"><b>2.0%</b></td>
+              <td role="cell" data-label="Drag"><b>32.0%</b> <span>16/50</span></td>
+              <td role="cell" data-label="Absent refused">0.0% <span>0/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM"><b>63.8&nbsp;ms</b> <span>3.61&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B">Deixis-0.8B</a> <span>bf16</span></th>
+              <td role="cell" data-label="Click">52.0% <span>26/50</span></td>
+              <td role="cell" data-label="False refusal"><b>4.0%</b></td>
+              <td role="cell" data-label="Drag">22.0% <span>11/50</span></td>
+              <td role="cell" data-label="Absent refused">64.0% <span>32/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM">376.6&nbsp;ms <span>2.14&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF">Deixis-0.8B</a> <span>Q8_0 GGUF</span></th>
+              <td role="cell" data-label="Click">36.0% <span>18/50</span></td>
+              <td role="cell" data-label="False refusal"><b>4.0%</b></td>
+              <td role="cell" data-label="Drag">12.0% <span>6/50</span></td>
+              <td role="cell" data-label="Absent refused">52.0% <span>26/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM"><b>79.7&nbsp;ms</b> <span>1.77&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1 4B</a> <span>bf16 base</span></th>
+              <td role="cell" data-label="Click"><b>66.0%</b> <span>33/50</span></td>
+              <td role="cell" data-label="False refusal">0.0%</td>
+              <td role="cell" data-label="Drag">2.0% <span>1/50</span></td>
+              <td role="cell" data-label="Absent refused">0.0% <span>0/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM">382.0&nbsp;ms <span>9.96&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5 7B</a> <span>bf16</span></th>
+              <td role="cell" data-label="Click">44.0% <span>22/50</span></td>
+              <td role="cell" data-label="False refusal">20.0%</td>
+              <td role="cell" data-label="Drag">20.0% <span>10/50</span></td>
+              <td role="cell" data-label="Absent refused">68.0% <span>34/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM">459.2&nbsp;ms <span>17.3&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-0.8B">Holo-3.1 0.8B</a> <span>bf16 base</span></th>
+              <td role="cell" data-label="Click">34.0% <span>17/50</span></td>
+              <td role="cell" data-label="False refusal">24.0%</td>
+              <td role="cell" data-label="Drag">0.0% <span>0/50</span></td>
+              <td role="cell" data-label="Absent refused">20.0% <span>10/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM">376.1&nbsp;ms <span>2.14&nbsp;GB</span></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">LFM3-VL-2B-CU</a> <span>Q8_0 GGUF</span></th>
+              <td role="cell" data-label="Click">30.0% <span>15/50</span></td>
+              <td role="cell" data-label="False refusal">0.0%</td>
+              <td role="cell" data-label="Drag">2.0% <span>1/50</span></td>
+              <td role="cell" data-label="Absent refused">0.0% <span>0/50</span></td>
+              <td role="cell" data-label="Click p50 / VRAM"><b>118.1&nbsp;ms</b> <span>2.96&nbsp;GB</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="screenspot-pro">
+        <h3>Dense pro desktop controls (ScreenSpot-Pro-100, 12 models, same GPU)</h3>
+        <p>100 stratified items across 10 professional apps (Blender, Photoshop, Premiere, PyCharm, Android Studio, Excel, AutoCAD, SolidWorks, macOS and Linux; 62 text targets and 38 tiny toolbar icons) on one RTX PRO 6000. Capping 4K screenshots at 1280&nbsp;px / 600 vision tokens crushes tiny-icon accuracy (Deixis-4B drops from 40% to 12%), while adding a 45&nbsp;ms second zoomed crop doubles Swooplet-Omni-2B from 10% to 23% and beats 7B UI-TARS-1.5 in 3.5× less time. <a href="/for-ai/benchmarks/screenspot_pro100_raw.json">Raw JSON</a> · <a href="/for-ai/benchmarks/screenspot_pro100_manifest.json">100-item manifest</a>.</p>
+        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across 12 open models">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Model &amp; input mode</th>
+              <th scope="col" role="columnheader">Overall (100)</th>
+              <th scope="col" role="columnheader">Text (62)</th>
+              <th scope="col" role="columnheader">Tiny icons (38)</th>
+              <th scope="col" role="columnheader">Step p50</th>
+              <th scope="col" role="columnheader">VRAM</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B">Deixis-4B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall"><b>40.0%</b> <span>40/100</span></td>
+              <td role="cell" data-label="Text"><b>48.4%</b></td>
+              <td role="cell" data-label="Tiny icons"><b>26.3%</b></td>
+              <td role="cell" data-label="Step p50">499.8&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">9.97&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-4B">Holo-3.1 4B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall"><b>38.0%</b> <span>38/100</span></td>
+              <td role="cell" data-label="Text">46.8%</td>
+              <td role="cell" data-label="Tiny icons">23.7%</td>
+              <td role="cell" data-label="Step p50">452.1&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">9.96&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B">Deixis-0.8B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">26.0% <span>26/100</span></td>
+              <td role="cell" data-label="Text">38.7%</td>
+              <td role="cell" data-label="Tiny icons">5.3%</td>
+              <td role="cell" data-label="Step p50">308.0&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">2.15&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a> <span>Q8_0 2-look crop</span></th>
+              <td role="cell" data-label="Overall"><b>23.0%</b> <span>23/100</span></td>
+              <td role="cell" data-label="Text">27.4%</td>
+              <td role="cell" data-label="Tiny icons"><b>15.8%</b></td>
+              <td role="cell" data-label="Step p50"><b>178.5&nbsp;ms</b></td>
+              <td role="cell" data-label="VRAM">3.61&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5 7B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">22.0% <span>22/100</span></td>
+              <td role="cell" data-label="Text">27.4%</td>
+              <td role="cell" data-label="Tiny icons">13.2%</td>
+              <td role="cell" data-label="Step p50">624.8&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">17.37&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/beipo-ai/NorthCUA-Nano">NorthCUA-Nano 9B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">14.0% <span>14/100</span></td>
+              <td role="cell" data-label="Text">19.4%</td>
+              <td role="cell" data-label="Tiny icons">5.3%</td>
+              <td role="cell" data-label="Step p50">781.2&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">19.65&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B">Valen-Decision-1.5 0.8B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">12.0% <span>12/100</span></td>
+              <td role="cell" data-label="Text">14.5%</td>
+              <td role="cell" data-label="Tiny icons">7.9%</td>
+              <td role="cell" data-label="Step p50"><b>151.3&nbsp;ms</b></td>
+              <td role="cell" data-label="VRAM"><b>2.05&nbsp;GB</b></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-4B-GGUF">Deixis-4B</a> <span>Q8_0 1280&nbsp;px cap</span></th>
+              <td role="cell" data-label="Overall">12.0% <span>12/100</span></td>
+              <td role="cell" data-label="Text">16.1%</td>
+              <td role="cell" data-label="Tiny icons">5.3%</td>
+              <td role="cell" data-label="Step p50">191.7&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">5.86&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/kareemgameel/Swooplet-Omni-2B">Swooplet-Omni-2B</a> <span>Q8_0 1-look</span></th>
+              <td role="cell" data-label="Overall">10.0% <span>10/100</span></td>
+              <td role="cell" data-label="Text">14.5%</td>
+              <td role="cell" data-label="Tiny icons">2.6%</td>
+              <td role="cell" data-label="Step p50"><b>133.1&nbsp;ms</b></td>
+              <td role="cell" data-label="VRAM">3.61&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Hcompany/Holo-3.1-0.8B">Holo-3.1 0.8B</a> <span>bf16 native</span></th>
+              <td role="cell" data-label="Overall">9.0% <span>9/100</span></td>
+              <td role="cell" data-label="Text">14.5%</td>
+              <td role="cell" data-label="Tiny icons">0.0%</td>
+              <td role="cell" data-label="Step p50">284.6&nbsp;ms</td>
+              <td role="cell" data-label="VRAM">2.15&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/Uddipan242/LFM3-VL-2B-ComputerUse">LFM3-VL-2B-CU</a> <span>Q8_0 1280&nbsp;px cap</span></th>
+              <td role="cell" data-label="Overall">6.0% <span>6/100</span></td>
+              <td role="cell" data-label="Text">6.5%</td>
+              <td role="cell" data-label="Tiny icons">5.3%</td>
+              <td role="cell" data-label="Step p50"><b>126.6&nbsp;ms</b></td>
+              <td role="cell" data-label="VRAM">2.91&nbsp;GB</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row"><a href="https://huggingface.co/eschatialabs/Deixis-0.8B-GGUF">Deixis-0.8B</a> <span>Q8_0 1280&nbsp;px cap</span></th>
+              <td role="cell" data-label="Overall">5.0% <span>5/100</span></td>
+              <td role="cell" data-label="Text">6.5%</td>
+              <td role="cell" data-label="Tiny icons">2.6%</td>
+              <td role="cell" data-label="Step p50"><b>78.3&nbsp;ms</b></td>
+              <td role="cell" data-label="VRAM"><b>1.77&nbsp;GB</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="anatomy" aria-labelledby="anatomy-title">
+      <h2 id="anatomy-title">What the clock measures</h2>
+      <p>A voice command passes through <strong>Hear, Plan, See, Aim, Act</strong>, with <strong>See → Aim → Act</strong> repeating ×N during closed-loop homing. Most claims time a single stage.</p>
+      <table class="stages" role="table" aria-label="Stages covered by each latency claim">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Published claim</th>
+            <th scope="col" role="columnheader">Hear<img src="/assets/hear.webp" alt=""></th>
+            <th scope="col" role="columnheader">Plan<img src="/assets/plan.webp" alt=""></th>
+            <th scope="col" role="columnheader">See<img src="/assets/see.webp" alt=""></th>
+            <th scope="col" role="columnheader">Aim<img src="/assets/aim.webp" alt=""></th>
+            <th scope="col" role="columnheader">Act<img src="/assets/act.webp" alt=""></th>
+            <th scope="col" role="columnheader">What it leaves out</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row" class="neutral">
+            <th role="rowheader" scope="row">MiniSkydive · <span>20&nbsp;ms</span></th>
+            <td role="cell" data-stage="Hear" class="stage on first last"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Aim" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Act" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" class="scope">SenseVoice returns a partial local transcript before screen capture or aiming begins.</td>
+          </tr>
+          <tr role="row" class="neutral">
+            <th role="rowheader" scope="row">DeskDive · <span>&lt;6&nbsp;ms</span></th>
+            <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage on first last"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Aim" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Act" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" class="scope">Captures a 1080p frame from the OS. Excludes model inference.</td>
+          </tr>
+          <tr role="row" class="shot">
+            <th role="rowheader" scope="row">Swooplet-Omni-2B · <span>74.8&nbsp;ms</span></th>
+            <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Aim" class="stage on first last"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Act" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" class="scope">One screenshot to a 6-token click on the RTX PRO 6000. Excludes capture, speech and OS input.</td>
+          </tr>
+          <tr role="row" class="motor">
+            <th role="rowheader" scope="row">Dexter-1 · <span>39.6&nbsp;ms/step</span></th>
+            <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Aim" class="stage on first last"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Act" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" class="scope">One forward pass hits 3/19 targets on a static frame.</td>
+          </tr>
+          <tr role="row" class="motor">
+            <th role="rowheader" scope="row">Dexter-1 · <span>~119&nbsp;ms</span></th>
+            <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage on first"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Aim" class="stage on"><span class="sr">Included</span><b>×3</b></td>
+            <td role="cell" data-stage="Act" class="stage on last"><span class="sr">Included</span></td>
+            <td role="cell" class="scope">Three homing passes hit 18/19. Compute only, excluding speech, planning, capture and input overhead.</td>
+          </tr>
+          <tr role="row" class="motor">
+            <th role="rowheader" scope="row"><strong>OpenSkydive-9B</strong> · <span>160.3&nbsp;ms/step</span> <small>×N&nbsp;live</small></th>
+            <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Aim" class="stage on first last"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Act" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" class="scope">One 6.24&nbsp;Hz motor pass. Desktop tasks also use an async planner (~1.58&nbsp;s/reply).</td>
+          </tr>
+          <tr role="row" class="neutral">
+            <th role="rowheader" scope="row">SGLive · <span>1.33&nbsp;s</span></th>
+            <td role="cell" data-stage="Hear" class="stage on first"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Plan" class="stage on"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="See" class="stage on"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Aim" class="stage on"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Act" class="stage on last"><span class="sr">Included</span></td>
+            <td role="cell" class="scope">End of speech to first click on five data-center GPUs. Excludes the spoken command itself.</td>
+          </tr>
+          <tr role="row" class="target">
+            <th role="rowheader" scope="row"><strong>Target scorecard clock</strong></th>
+            <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
+            <td role="cell" data-stage="See" class="stage on first"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Aim" class="stage on"><span class="sr">Included</span></td>
+            <td role="cell" data-stage="Act" class="stage on last"><span class="sr">Included</span></td>
+            <td role="cell" class="scope">From a screen change to OS receipt of input, across any harness. Voice trials start at Hear.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="scorecard" aria-labelledby="score-title">
+      <h2 id="score-title">Toward a true apples-to-apples benchmark</h2>
+      <dl id="regimes">
+        <dt>Time-free</dt>
+        <dd>OSWorld 1.0 and ScreenSpot-Pro score success alone, so turn-based agents can score well even when slow.</dd>
+        <dt>Time-priced</dt>
+        <dd>ComponentBench measures both success and how long you wait for a widget to respond.</dd>
+        <dt>Time-gated</dt>
+        <dd>A late response can miss moving targets on LivingScreen, break a continuous drag or let a click slip through during voice barge-in.</dd>
+      </dl>
+      <h3>Four physical tests we’re building</h3>
+      <p>We’ll test each system as a black box, from what changes on screen to what the mouse does.</p>
+      <ul>
+        <li><strong>Pointing &amp; smooth dragging.</strong> Human mouse throughput is 4–5.5&nbsp;bits/s under ISO 9241. OpenSkydive v0.1 completed 3/3 horizontal and 0/3 diagonal drags live.</li>
+        <li><strong>World paused vs. world live.</strong> Run identical tasks with the clock frozen and at 1× real time. The score drop isolates the cost of delay.</li>
+        <li><strong>Hard static precision.</strong> Turn-based models still win on tiny controls. OpenSkydive v0.1 scored 13.3% (32/240) on a 240-task slice of ScreenSpot-Pro.</li>
+        <li><strong>Voice stop &amp; restraint.</strong> Time how fast “stop” cancels a click and check whether the model refuses missing targets. OpenSkydive v0.1 held still on 9/9 wait commands but clicked 50/54 times when the control was missing.</li>
+      </ul>
+      <p class="note"><a href="/ecosystem/">Compare model features (raw pixels, drags, mid-speech, temporary screen annotations) on the Ecosystem page →</a></p>
+    </section>
+
+    <section id="suite" aria-labelledby="suite-title">
+      <h2 id="suite-title">Open 720p test suite</h2>
+      <p>Open a scene below. Get the prompts and target coordinates in <a href="/assets/bench/suite_720p/manifest.json">manifest.json</a> and the results in <a href="/benchmarks.json">benchmarks.json</a>.</p>
+      <div class="scenes">
+        <a href="/assets/bench/suite_720p/scene_01_editor.png">
+          <img width="1280" height="720" src="/assets/bench/suite_720p/scene_01_editor.png" alt="Document editor with a formatting toolbar and file sidebar">
+          Editor <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a href="/assets/bench/suite_720p/scene_02_settings.png">
+          <img width="1280" height="720" src="/assets/bench/suite_720p/scene_02_settings.png" alt="Settings window with switches and checkboxes">
+          Settings <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a href="/assets/bench/suite_720p/scene_03_media.png">
+          <img width="1280" height="720" src="/assets/bench/suite_720p/scene_03_media.png" alt="Video editor with a timeline and export controls">
+          Media <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a href="/assets/bench/suite_720p/scene_04_files.png">
+          <img width="1280" height="720" src="/assets/bench/suite_720p/scene_04_files.png" alt="File browser with a search field and row menus">
+          Files <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <p class="note">Tested on one RTX PRO 6000 Blackwell Max-Q (96 GB). Send your setup, scripts and per-task logs to <a href="https://x.com/justinwaugh">@justinwaugh</a> or share them on <a href="https://discord.gg/c8BhwSZxCK">Discord</a>.</p>
+    </section>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

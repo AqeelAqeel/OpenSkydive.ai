@@ -1,0 +1,9 @@
+.wrangler/
+.DS_Store
+node_modules/
+*.env
+.env*
+wrangler.toml
+__pycache__/
+*.pyc
+scratch/

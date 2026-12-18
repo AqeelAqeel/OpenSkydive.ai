@@ -1,0 +1,406 @@
+{
+  "width": 1280,
+  "height": 720,
+  "version": "0.1",
+  "targets": [
+    {
+      "id": "t_bold",
+      "scene": "scene_01_editor",
+      "image": "suite_720p/scene_01_editor.png",
+      "prompt": "Click the bold 'B' formatting icon in the top toolbar",
+      "size_bucket": "small",
+      "bbox_px": [
+        1074,
+        9.5,
+        1098,
+        33.5
+      ],
+      "center_px": [
+        1086.0,
+        21.5
+      ],
+      "wh_px": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "t_search",
+      "scene": "scene_01_editor",
+      "image": "suite_720p/scene_01_editor.png",
+      "prompt": "Click the magnifying glass search icon in the top bar",
+      "size_bucket": "small",
+      "bbox_px": [
+        1146,
+        9.5,
+        1170,
+        33.5
+      ],
+      "center_px": [
+        1158.0,
+        21.5
+      ],
+      "wh_px": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "t_publish",
+      "scene": "scene_01_editor",
+      "image": "suite_720p/scene_01_editor.png",
+      "prompt": "Click the blue 'Publish' button in the top right",
+      "size_bucket": "medium",
+      "bbox_px": [
+        1182,
+        6.5,
+        1264,
+        36.5
+      ],
+      "center_px": [
+        1223.0,
+        21.5
+      ],
+      "wh_px": [
+        82,
+        30
+      ]
+    },
+    {
+      "id": "t_benchmarks",
+      "scene": "scene_01_editor",
+      "image": "suite_720p/scene_01_editor.png",
+      "prompt": "Click 'Benchmarks.md' in the left sidebar",
+      "size_bucket": "medium",
+      "bbox_px": [
+        16,
+        150,
+        213,
+        179
+      ],
+      "center_px": [
+        114.5,
+        164.5
+      ],
+      "wh_px": [
+        197,
+        29
+      ]
+    },
+    {
+      "id": "t_reset",
+      "scene": "scene_01_editor",
+      "image": "suite_720p/scene_01_editor.png",
+      "prompt": "Click the red-bordered 'Reset Draft' button",
+      "size_bucket": "medium",
+      "bbox_px": [
+        553,
+        165,
+        663.0,
+        197
+      ],
+      "center_px": [
+        608.0,
+        181.0
+      ],
+      "wh_px": [
+        110.0,
+        32
+      ]
+    },
+    {
+      "id": "t_close_dot",
+      "scene": "scene_02_settings",
+      "image": "suite_720p/scene_02_settings.png",
+      "prompt": "Click the small red window close circle in the top-left corner of the Settings window",
+      "size_bucket": "small",
+      "bbox_px": [
+        195,
+        101,
+        207,
+        113
+      ],
+      "center_px": [
+        201.0,
+        107.0
+      ],
+      "wh_px": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "t_privacy",
+      "scene": "scene_02_settings",
+      "image": "suite_720p/scene_02_settings.png",
+      "prompt": "Click 'Privacy & Safety' in the Settings sidebar",
+      "size_bucket": "medium",
+      "bbox_px": [
+        195,
+        209,
+        386,
+        243
+      ],
+      "center_px": [
+        290.5,
+        226.0
+      ],
+      "wh_px": [
+        191,
+        34
+      ]
+    },
+    {
+      "id": "t_mic_toggle",
+      "scene": "scene_02_settings",
+      "image": "suite_720p/scene_02_settings.png",
+      "prompt": "Click the toggle switch next to 'Local streaming microphone'",
+      "size_bucket": "small",
+      "bbox_px": [
+        1021,
+        176,
+        1065,
+        200
+      ],
+      "center_px": [
+        1043.0,
+        188.0
+      ],
+      "wh_px": [
+        44,
+        24
+      ]
+    },
+    {
+      "id": "t_confirm_chk",
+      "scene": "scene_02_settings",
+      "image": "suite_720p/scene_02_settings.png",
+      "prompt": "Click the checkbox next to 'Confirm destructive actions'",
+      "size_bucket": "small",
+      "bbox_px": [
+        1045,
+        265,
+        1065,
+        285
+      ],
+      "center_px": [
+        1055.0,
+        275.0
+      ],
+      "wh_px": [
+        20,
+        20
+      ]
+    },
+    {
+      "id": "t_save_changes",
+      "scene": "scene_02_settings",
+      "image": "suite_720p/scene_02_settings.png",
+      "prompt": "Click the dark 'Save Changes' button at the bottom right",
+      "size_bucket": "medium",
+      "bbox_px": [
+        927.3,
+        575,
+        1065.0,
+        611
+      ],
+      "center_px": [
+        996.1,
+        593.0
+      ],
+      "wh_px": [
+        137.7,
+        36
+      ]
+    },
+    {
+      "id": "t_color_tab",
+      "scene": "scene_03_media",
+      "image": "suite_720p/scene_03_media.png",
+      "prompt": "Click the 'Color' tab in the top navigation bar",
+      "size_bucket": "medium",
+      "bbox_px": [
+        261.0,
+        10,
+        315.0,
+        37
+      ],
+      "center_px": [
+        288.0,
+        23.5
+      ],
+      "wh_px": [
+        54.0,
+        27
+      ]
+    },
+    {
+      "id": "t_play_btn",
+      "scene": "scene_03_media",
+      "image": "suite_720p/scene_03_media.png",
+      "prompt": "Click the orange round Play button in the video transport bar",
+      "size_bucket": "medium",
+      "bbox_px": [
+        61,
+        629,
+        95,
+        663
+      ],
+      "center_px": [
+        78.0,
+        646.0
+      ],
+      "wh_px": [
+        34,
+        34
+      ]
+    },
+    {
+      "id": "t_scrubber",
+      "scene": "scene_03_media",
+      "image": "suite_720p/scene_03_media.png",
+      "prompt": "Click the white circular timeline scrubber handle on the progress bar",
+      "size_bucket": "small",
+      "bbox_px": [
+        392.4,
+        637,
+        410.4,
+        655
+      ],
+      "center_px": [
+        401.4,
+        646.0
+      ],
+      "wh_px": [
+        18,
+        18
+      ]
+    },
+    {
+      "id": "t_1080p",
+      "scene": "scene_03_media",
+      "image": "suite_720p/scene_03_media.png",
+      "prompt": "Click the '1080p MP4' preset button in the right panel",
+      "size_bucket": "medium",
+      "bbox_px": [
+        1073.5,
+        123,
+        1172.3,
+        152
+      ],
+      "center_px": [
+        1122.9,
+        137.5
+      ],
+      "wh_px": [
+        98.8,
+        29
+      ]
+    },
+    {
+      "id": "t_render_clip",
+      "scene": "scene_03_media",
+      "image": "suite_720p/scene_03_media.png",
+      "prompt": "Click the blue 'Render Clip' button in the bottom right panel",
+      "size_bucket": "medium",
+      "bbox_px": [
+        975,
+        639,
+        1237,
+        677
+      ],
+      "center_px": [
+        1106.0,
+        658.0
+      ],
+      "wh_px": [
+        262,
+        38
+      ]
+    },
+    {
+      "id": "t_file_search",
+      "scene": "scene_04_files",
+      "image": "suite_720p/scene_04_files.png",
+      "prompt": "Click the 'Filter files...' search input box in the top toolbar",
+      "size_bucket": "medium",
+      "bbox_px": [
+        895.5,
+        8.5,
+        1135.5,
+        42.5
+      ],
+      "center_px": [
+        1015.5,
+        25.5
+      ],
+      "wh_px": [
+        240,
+        34
+      ]
+    },
+    {
+      "id": "t_new_folder",
+      "scene": "scene_04_files",
+      "image": "suite_720p/scene_04_files.png",
+      "prompt": "Click the green 'New Folder' button in the top right",
+      "size_bucket": "medium",
+      "bbox_px": [
+        1149.5,
+        8.5,
+        1260.0,
+        42.5
+      ],
+      "center_px": [
+        1204.7,
+        25.5
+      ],
+      "wh_px": [
+        110.5,
+        34
+      ]
+    },
+    {
+      "id": "t_eval_menu",
+      "scene": "scene_04_files",
+      "image": "suite_720p/scene_04_files.png",
+      "prompt": "Click the small '...' actions button on the 'eval_results.json' row",
+      "size_bucket": "small",
+      "bbox_px": [
+        1058.4,
+        151,
+        1080.4,
+        173
+      ],
+      "center_px": [
+        1069.4,
+        162.0
+      ],
+      "wh_px": [
+        22,
+        22
+      ]
+    },
+    {
+      "id": "t_train_py",
+      "scene": "scene_04_files",
+      "image": "suite_720p/scene_04_files.png",
+      "prompt": "Click 'train_motor.py' in the file list",
+      "size_bucket": "medium",
+      "bbox_px": [
+        0,
+        232.5,
+        431.7,
+        279.5
+      ],
+      "center_px": [
+        215.8,
+        256.0
+      ],
+      "wh_px": [
+        431.7,
+        47
+      ]
+    }
+  ]
+}

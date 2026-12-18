@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research notes | OpenSkydive</title>
+  <meta name="description" content="We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://openskydive.ai/research/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSkydive">
+  <meta property="og:title" content="Research notes | OpenSkydive">
+  <meta property="og:description" content="We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent.">
+  <meta property="og:url" content="https://openskydive.ai/research/">
+  <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://openskydive.ai/research/">
+  <meta name="twitter:title" content="Research notes | OpenSkydive">
+  <meta name="twitter:description" content="We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent.">
+  <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
+  <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
+  <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261218g">
+  <script defer src="/assets/site.js?v=20261218g"></script>
+  <script src="/assets/research.js?v=20261218g" defer></script>
+  <link rel="stylesheet" href="/assets/reference.css?v=20261218g">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "OpenSkydive-9B v0.1-pre-alpha weights release",
+        "url": "https://openskydive.ai/research/",
+        "author": {"@type": "Organization", "name": "Approximate Labs"},
+        "dateModified": "2026-12-17",
+        "description": "We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent."
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Cutting click spam on the 9B motor (Dec 16, 2026)",
+        "description": "24-hour precision LoRA training curves and 1x live drag comparison showing first-click hits rising from 0/10 to 9/10 and total clicks falling from 90 to 13.",
+        "thumbnailUrl": "https://openskydive.ai/research/clips/dec16_research_update_poster.jpg",
+        "contentUrl": "https://openskydive.ai/research/clips/dec16_research_update.mp4",
+        "uploadDate": "2026-12-16T04:38:00Z",
+        "duration": "PT30S"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="research">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wide bar">
+    <a class="brand" href="/" aria-label="OpenSkydive home"><span></span>OpenSkydive</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-nav" hidden>Menu<i></i></button>
+    <nav id="main-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/ecosystem/">Ecosystem</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="to-form" href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="page log">
+    <div class="page-title">
+      <img class="chapter" src="/assets/notes.webp" width="400" height="292" alt="">
+      <h1>Research notes</h1>
+      <nav class="log-links" aria-label="Research sections">
+        <a href="#v02-preview">v0.2 progress <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#v01-release">v0.1 weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#update-2026-12-16">Dec 16 update <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#benchmarks">OSWorld benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#foveated">Foveated masking <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#macos">macOS day 0 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#captures">Early recordings <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+    </div>
+    <section id="v02-preview" aria-labelledby="v02-heading">
+      <div class="log-heading">
+        <h2 id="v02-heading">OpenSkydive-9B <span>v0.2</span> training progress</h2>
+        <time datetime="2026-12-18">Dec 18, 2026</time>
+      </div>
+      <p>Before cutting the next weights, we have been fixing the three biggest weaknesses we flagged in v0.1: continuous drags, missing-target refusal and temporary screen annotations. Final evals on our top v0.2 candidates are running now, and new weights will follow soon.</p>
+      <div class="update-notes">
+        <h3>What moved in v0.2 candidates</h3>
+        <ul>
+          <li><strong>Live 1080p pointing &amp; OSWorld.</strong> Live first-click accuracy rose from 72.5% to 93–100% (one checkpoint hit 3/3 perfect runs). Held-out live OSWorld climbed from 29.2% to 33.3% at ~150&nbsp;ms/step.</li>
+          <li><strong>Continuous drag fixed.</strong> CleanDrag jumped from 30.8% to 82.5% with 0% false clicks while idle.</li>
+          <li><strong>Temporary screen annotations &amp; restraint.</strong> v0.2 can now draw temporary highlight boxes and arrows on screen without clicking (95% hit rate, 0% accidental clicks), alongside ~98–100% missing-target refusal, voice-wait and mid-drag abort.</li>
+          <li><strong>Two-look foveated grounding.</strong> OSWorld-G climbed from 50% to 57.5% (63% on present elements) trained entirely on MIT and Apache-2.0 data. We are still working to close a ~4-point gap on tiny 4K CAD icons (ScreenSpot-Pro) where v0.1 sits slightly ahead.</li>
+          <li><strong>Full three-lane runtime.</strong> Local speech, the async planner and the 9B visual motor now pass end-to-end on <a href="https://github.com/approximatelabs/affordance">Affordance</a> with ~20–40&nbsp;ms voice barge-in aborts.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="v01-release" aria-labelledby="v01-heading">
+      <div class="log-heading">
+        <h2 id="v01-heading">OpenSkydive-9B <span>v0.1-pre-alpha</span> weights</h2>
+        <time datetime="2026-12-17">Dec 17, 2026</time>
+      </div>
+      <p>We published our first open checkpoint as a research preview on <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha">HuggingFace</a>. The 47 files include the 9.42B model in safetensors format, an experimental 6.25M-parameter sparse visual router, the 50/50 merge script, training scripts and logs, 4 figures and 5 uncut demos at 1× speed.</p>
+      <p>We fine-tuned all of Lumine-2’s parameters on 8&times; NVIDIA B300 GPUs using 448,000 examples over 3,500 steps. Single-frame grounding on GroundCUA rose from 42.4% to 78.3%, but exact drag accuracy fell from 52.5% to 11.7%. We averaged the weights of our prior LoRA baseline and the full fine-tune in a deterministic 50/50 merge (WiSE-FT). That brought drag accuracy back to 28–31% while keeping GroundCUA at 71.9%.</p>
+      <div class="sources">
+        <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha">Weights on HuggingFace <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/benchmarks/">Compare on Benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha/blob/main/reproduce_wiseft50.py">Reproduce merge script <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha/tree/main/demos">5 uncut recordings (HF) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="update-notes">
+        <h3>What improved</h3>
+        <ul>
+          <li><strong>720p pointer precision.</strong> On our <a href="/benchmarks/#suite">open 19-target suite</a>, the motor hit 19/19 (100%) in Rep 1 and 18/19 (94.7%) in Rep 2. In Rep 2 it hit 6/7 small controls. Median error was 7.3&nbsp;px and motor latency was 160.3&nbsp;ms at p50 with the default Dense&nbsp;K=880.</li>
+          <li><strong>Desktop grounding.</strong> OSWorld-G rose 13.3 points to 34.2% overall (37.1% on grounding alone). The 95% confidence interval for the gain was [+9.1, +17.6] points. GroundCUA rose from 42.4% to 71.9% and reached 83.8% on two-frame tasks.</li>
+          <li><strong>Live agent suites with DeepSeek-V4.1-Flash.</strong> On ComponentBench the agent completed 63/96 tasks (65.6%) in 8.29&nbsp;s on average. It handled 4/4 drag-and-drop tasks in 2.50&nbsp;s, 14/19 dropdowns and 1/4 sliders.
+            <p>Across two paired runs on 60 held-out Ubuntu tasks in OSWorld, the agent scored 18/60 and 17/60, averaging 17.5/60 (29.2%). There were no infrastructure errors. Motor HTTP requests averaged about 140&nbsp;ms on an NVIDIA B300. The 95% confidence interval for the change from our prior LoRA baseline spans zero (−6.7 to +11.7 points), so we treat the small gain as a tie.</p>
+          </li>
+          <li><strong>Live 1080p Ubuntu motor runs.</strong> Across 3 replicates and 51 trials, the motor hit 27/30 targets on the first click (90%, 5.4–6.4&nbsp;px median error). It hovered cleanly 6/6 times (100%) and held still 9/9 times (100%), with zero false clicks and 0.0&nbsp;px drift.</li>
+        </ul>
+      </div>
+      <div class="update-notes" id="sparse-gaze">
+        <h3 id="sparse-heading">Dense default vs. experimental sparse gaze</h3>
+        <p class="fine" id="sparse-note">We varied the number of visual tokens per frame (K) in a separate comparison on <a href="/assets/bench/suite_720p/manifest.json">suite_720p</a> and OSWorld-G. The 720p column shows hits and median error.</p>
+        <table role="table" aria-labelledby="sparse-heading" aria-describedby="sparse-note">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">Mode</th><th role="columnheader" scope="col">Tokens</th><th role="columnheader" scope="col">Motor p50</th><th role="columnheader" scope="col">720p</th><th role="columnheader" scope="col">OSWorld-G</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">Dense K=880 <span>(default)</span></th><td role="cell" data-label="Tokens">1.0×</td><td role="cell" data-label="Motor p50">160.3&nbsp;ms</td><td role="cell" data-label="720p">18/19 <span>(7.3&nbsp;px)</span></td><td role="cell" data-label="OSWorld-G">33.9%</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Sparse K=200 <span>(exp.)</span></th><td role="cell" data-label="Tokens">4.4× fewer</td><td role="cell" data-label="Motor p50">120.0&nbsp;ms</td><td role="cell" data-label="720p">14/19 <span>(20.9&nbsp;px)</span></td><td role="cell" data-label="OSWorld-G">19.7%</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Sparse K=128 <span>(exp.)</span></th><td role="cell" data-label="Tokens">6.9× fewer</td><td role="cell" data-label="Motor p50">115.7&nbsp;ms</td><td role="cell" data-label="720p">13/19 <span>(19.1&nbsp;px)</span></td><td role="cell" data-label="OSWorld-G">16.1%</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Sparse K=64 <span>(exp.)</span></th><td role="cell" data-label="Tokens">13.8× fewer</td><td role="cell" data-label="Motor p50">120.8&nbsp;ms</td><td role="cell" data-label="720p">5/19 <span>(53.1&nbsp;px)</span></td><td role="cell" data-label="OSWorld-G">9.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="update-notes">
+        <h3>What is still broken</h3>
+        <ul>
+          <li><strong>Long and diagonal drags.</strong> Exact drag accuracy on held-out tasks is 28–31%, down from 52.5% on our prior LoRA baseline. In live 1080p tests the motor completed 3/3 horizontal drags and 0/3 diagonal drags. In our next controlled run we’ll resume training from this checkpoint and restore oversampling of drag and release examples.</li>
+          <li><strong>Missing-target refusal.</strong> When the requested control was absent on OSWorld-G, the model clicked anyway 50/54 times (92.6%). It stays still when asked to wait (100%), but rarely recognizes when a requested button is missing.</li>
+          <li><strong>Sparse gaze accuracy drop.</strong> Keeping 200 visual tokens cuts motor latency by 25% but costs 14.2 points on OSWorld-G. Dense K=880 ships as the default.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="update-2026-12-16" aria-labelledby="dec16-heading">
+      <div class="log-heading">
+        <h2 id="dec16-heading">Cutting click spam on the 9B motor</h2>
+        <time datetime="2026-12-16T04:30Z">Dec 16, 2026</time>
+      </div>
+      <p class="summary">The base 9B game motor could move the mouse fast, but it clicked constantly while moving and missed small UI buttons. Over the last day we trained small LoRA adapters on desktop click and drag data while keeping the base weights frozen, and most of that jitter went away.</p>
+      <figure class="update-media">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="clips/dec16_research_update_poster.jpg" aria-label="Dec 16 precision training update video" aria-describedby="dec16-note">
+          <source src="clips/dec16_research_update.mp4" type="video/mp4">
+          <a href="clips/dec16_research_update.mp4">Download the Dec 16 update video</a>
+        </video>
+        <figcaption>Precision curves and a 1× drag comparison <span>30 s</span></figcaption>
+      </figure>
+      <div class="update-notes" id="dec16-note">
+        <h3>What changed in 24 hours</h3>
+        <ul>
+          <li><strong>First clicks.</strong> Our Ubuntu test has 10 targets, including three 18&nbsp;px icons. The base model missed all 10 on the first try. The newest adapter hit 9 on the first click and needed no extra taps on 8.</li>
+          <li><strong>Total clicks.</strong> The adapter finished the same test in 13 clicks, down from 90. The median error was 7.1&nbsp;px.</li>
+          <li><strong>Accidental clicks.</strong> On 400 desktop examples with no screenshots shared with training, accidental clicks while moving fell from 56.6% to 2.9%. An earlier checkpoint reached 2.2%.</li>
+          <li><strong>Click accuracy.</strong> On that same validation set, accuracy rose from 19.2% to 44.8%, peaking at 48.3%.</li>
+        </ul>
+      </div>
+      <figure class="curves">
+        <a href="clips/dec16_precision_curves.png" target="_blank" rel="noopener">
+          <span><img src="clips/dec16_precision_curves.png" width="1600" height="900" loading="lazy" decoding="async" alt="Across 15 live Ubuntu runs, first-click hits rose from 0% to 90% and clean single clicks from 0% to 80%."></span>
+          <span><img src="clips/dec16_precision_curves.png" width="1600" height="900" loading="lazy" decoding="async" alt="Over 72 checkpoints on 400 held-out targets, accuracy rose from 19.2% to 44.8% and accidental clicks fell from 56.6% to 2.9%."></span>
+        </a>
+        <figcaption>Live Ubuntu runs and held-out desktop tests over 24 hours, Dec 15–16. <a href="clips/dec16_precision_curves.png" target="_blank" rel="noopener">View full-size curves</a></figcaption>
+      </figure>
+      <div class="field-copy">
+        <h3>Where dragging still fails</h3>
+        <p>Clean clicking and smooth dragging still require two different adapters. The checkpoint that hits 9 of 10 first clicks still breaks on drags. Our drag-focused checkpoint completes 5 of 6 two-dimensional drags cleanly.</p>
+        <p>We see the same split in live GIMP tests. The model draws a clock 5 out of 5 times, but switches colors in the dialog and adds a red hand only about 1 in 5 times.</p>
+        <p>On 60 Ubuntu OSWorld tasks, these adapters land between 12 and 18.5 tasks at about 148&nbsp;ms per step. Next we’re trying to get both clean clicks and unbroken drags onto a single adapter.</p>
+      </div>
+    </section>
+    <section id="benchmarks" aria-labelledby="bench-heading">
+      <h2 id="bench-heading">OSWorld benchmarks</h2>
+      <p>We paired our local 9B action model with a slower background planner. On the same 60 Ubuntu desktop tasks, accuracy rose from 8.3% to 32.5%. The planner added 14&nbsp;ms per step, bringing the total to 147&nbsp;ms.</p>
+      <figure class="bench-results">
+        <table aria-labelledby="bench-heading">
+          <thead>
+            <tr><th scope="col">Agent</th><th scope="col">Accuracy</th><th scope="col">Per action</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="3">Live test · 60 Ubuntu tasks</th></tr>
+            <tr><th scope="row">OpenSkydive <span>9B with planner</span></th><td><strong>32.5%</strong> <span>19.5/60</span></td><td>147&nbsp;ms</td></tr>
+            <tr><th scope="row">OpenSkydive <span>9B alone</span></th><td>8.3% <span>5/60</span></td><td>133&nbsp;ms</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="3">Separate baseline · 20 tasks</th></tr>
+            <tr><th scope="row">Base Lumine-2 9B <span>No desktop training</span></th><td>0% <span>0/20</span></td><td>66&nbsp;ms</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="3">Published turn-based results · 361 tasks</th></tr>
+            <tr><th scope="row">OpenCUA-72B <span>Open model</span></th><td>45%</td><td>~1–10+&nbsp;s/click</td></tr>
+            <tr><th scope="row">Claude / OpenAI <span>Frontier cloud agents</span></th><td>75–79%</td><td>~1–10+&nbsp;s/click</td></tr>
+          </tbody>
+        </table>
+        <figcaption>With the planner, OpenSkydive scored above zero in all 10 app categories. The three groups cover different sets of tasks. <a href="clips/osworld_table.png" target="_blank" rel="noopener">View original table</a></figcaption>
+      </figure>
+    </section>
+    <section id="foveated" aria-labelledby="fovea-heading">
+      <h2 id="fovea-heading">Dynamic foveated token masking</h2>
+      <div class="field-test">
+        <div class="field-copy" id="fovea-note">
+          <h3>13.75× fewer visual tokens</h3>
+          <p>In live 720p Minecraft, a learned recurrent mask cuts Lumine-2 9B’s step time from 141.1 ms to 103.5 ms by keeping 64 of 880 visual tokens per frame (60 sharp patches around the cursor or crosshair plus 4 coarse peripheral summaries).</p>
+          <p>We are adapting the same dynamic token masking technique to desktop computer-use models so perception stays fast as screen resolution grows.</p>
+        </div>
+        <figure class="mac-recording">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="clips/foveated_token_masking_1x.jpg" aria-label="Dynamic foveated token masking spotlight in live Minecraft" aria-describedby="fovea-note">
+            <source src="clips/foveated_token_masking_1x.mp4" type="video/mp4">
+            <a href="clips/foveated_token_masking_1x.mp4">Download the foveated token masking film</a>
+          </video>
+          <figcaption>Lumine-2 9B · Minecraft at 720p · 1× <span>26 s</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="macos" aria-labelledby="field-note">
+      <h2 id="field-note">Working in public</h2>
+      <div class="field-test">
+        <div class="field-copy" id="macos-note">
+          <h3>Day 0 on macOS Tahoe</h3>
+          <p>We asked OpenSkydive to draw two boxes in Excalidraw and connect them with an arrow. This was a zero-shot test in Safari. We hadn’t trained the motor on macOS.</p>
+          <p>OpenSkydive selects Rectangle and draws the first box within two seconds. Then Excalidraw switches back to the selection tool.</p>
+          <p>The agent presses <kbd>R</kbd> to try again, but leaves a stray line. It never draws the second box or the arrow. We’ll use this baseline to test recovery after a tool resets.</p>
+        </div>
+        <figure class="mac-recording">
+          <video controls playsinline preload="none" width="1600" height="1000" poster="clips/wip_macos_excalidraw_1x.jpg" aria-label="OpenSkydive drawing in Excalidraw on macOS Tahoe" aria-describedby="macos-note">
+            <source src="clips/wip_macos_excalidraw_1x.mp4?v=2" type="video/mp4">
+            <a href="clips/wip_macos_excalidraw_1x.mp4?v=2">Download the macOS recording</a>
+          </video>
+          <figcaption>Excalidraw in Safari · 1× speed <span>16.04 s</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="captures">
+      <h2>Early recordings</h2>
+      <p>Four unedited runs at 1× speed.<span class="playlist-tip"> Select a task to see how the motor handled it.</span></p>
+      <div class="viewer">
+        <div class="playlist" aria-label="Choose a recording" role="group" hidden>
+          <button type="button" aria-controls="precision" aria-pressed="false">Hover and drag<span>16.84 s</span></button>
+          <button type="button" aria-controls="2048" aria-pressed="false">2048, side by side<span>22.05 s</span></button>
+          <button type="button" aria-controls="gimp" aria-pressed="false">Adjusting brightness<span>10.64 s</span></button>
+          <button type="button" aria-controls="gaze" aria-pressed="false">Foveated gaze in Minecraft<span>22.00 s</span></button>
+        </div>
+        <figure id="precision" class="clip">
+          <video controls playsinline preload="none" width="960" height="540" poster="clips/wip_precision_1x.jpg" aria-label="Hover and drag" aria-describedby="precision-note">
+            <source src="clips/wip_precision_1x.mp4" type="video/mp4">
+            <a href="clips/wip_precision_1x.mp4">Download recording</a>
+          </video>
+          <figcaption id="precision-note"><h3>A missed drop</h3>The pointer hovers without a stray click. When the drag trial starts, it reaches the handle and stalls there.</figcaption>
+        </figure>
+        <figure id="2048" class="clip">
+          <img src="clips/wip_2048_1x.jpg" width="1280" height="360" alt="Two 2048 boards at different stages of play.">
+          <figcaption id="2048-note"><h3>Time between moves</h3>The agent on the left waits for a reply after each screenshot. On the right, OpenSkydive keeps moving as tiles appear. The boards start with different tiles. <a href="clips/wip_2048_1x.mp4" download>Download silent recording (MP4)</a></figcaption>
+        </figure>
+        <figure id="gimp" class="clip">
+          <video controls playsinline preload="none" width="960" height="540" poster="clips/wip_gimp_1x.jpg" aria-label="Adjusting brightness" aria-describedby="gimp-note">
+            <source src="clips/wip_gimp_1x.mp4" type="video/mp4">
+            <a href="clips/wip_gimp_1x.mp4">Download recording</a>
+          </video>
+          <figcaption id="gimp-note"><h3>Correcting the exposure</h3>OpenSkydive opens the Colors menu and chooses Brightness-Contrast. The preview washes out before the pointer brings the brightness back down.</figcaption>
+        </figure>
+        <figure id="gaze" class="clip">
+          <video controls playsinline preload="none" width="920" height="506" poster="clips/wip_gaze_1x.jpg" aria-label="Foveated gaze in Minecraft" aria-describedby="gaze-note">
+            <source src="clips/wip_gaze_1x.mp4" type="video/mp4">
+            <a href="clips/wip_gaze_1x.mp4">Download recording</a>
+          </video>
+          <figcaption id="gaze-note"><h3>Where the model looks</h3>The green squares show OpenSkydive’s foveated gaze shifting from the tree trunk to the crafting grid. The motor reads the screen at 5&nbsp;Hz.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <a class="next" href="/#waitlist-form">Join the waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </article>
+</main>
+<footer class="wide foot">
+  <a href="https://approximatelabs.com/" class="lab">Approximate Labs <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/research/">Research</a>
+    <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <a href="/#waitlist-form">Join waitlist <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</footer>
+</body>
+</html>

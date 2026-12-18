@@ -1,0 +1,72 @@
+# openskydive.ai
+
+Public website, open ecosystem directory, same-GPU benchmarks, and raw `/for-ai/` data hub for [OpenSkydive](https://openskydive.ai), maintained by [Approximate Labs](https://approximatelabs.com/).
+
+- **Live site:** https://openskydive.ai
+- **Model code & harness:** https://github.com/approximatelabs/OpenSkydive
+- **Open weights (Hugging Face):** https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha
+- **Community:** https://discord.gg/c8BhwSZxCK
+
+Pull requests for UI improvements, responsive/accessibility fixes, new ecosystem entries, corrections, and reproducible benchmark additions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Repository layout
+
+Static web files live cleanly under `site/` with zero build step; Cloudflare Pages Functions live at `functions/` so Cloudflare deploys only `site/` + `functions/` and never exposes repo metadata publicly.
+
+```text
+site/                       Static web root deployed to Cloudflare Pages
+├── index.html              Landing page (hero, launch film, mission, visitor poll)
+├── how-it-works/           Turn-based vs. live control explainer & stack breakdown
+├── ecosystem/              Filterable directory of 45+ open models, apps & clients
+├── benchmarks/             Same-GPU charts & tables (LiveBench, OSWorld, ComponentBench, DeixisBench, ScreenSpot-Pro-100)
+├── research/               OpenSkydive-9B release logs, training progress & recordings
+├── for-ai/                 Raw JSON outputs, manifests, methodology.md & disambiguation.md
+├── assets/                 Stylesheets (site.css, reference.css), scripts, fonts & artwork
+├── ecosystem.json          Machine-readable ecosystem catalog (v3.0)
+├── benchmarks.json         Machine-readable benchmark results (v3.0)
+├── llms.txt, llms-full.txt Summaries for AI agents & search crawlers
+├── robots.txt, sitemap.xml Crawler configuration
+functions/                  Cloudflare Pages Functions (/api/waitlist, /api/interest)
+scripts/validate.py         Local & CI integrity + privacy checks
+.github/                    CODEOWNERS and PR validation workflow
+wrangler.toml.example       Example local Wrangler config (pages_build_output_dir = "site")
+```
+
+## Local preview
+
+No bundler or Node install is required to work on the UI:
+
+```bash
+python3 -m http.server 8000 --directory site
+# Open http://localhost:8000
+```
+
+Waitlist and visitor-poll POST requests are automatically stubbed on `localhost` so local UI testing never needs Cloudflare KV.
+
+To test Cloudflare Pages Functions (`functions/api/waitlist.js` and `functions/api/interest.js`) locally:
+
+```bash
+npx wrangler pages dev site
+```
+
+## Validation before opening a PR
+
+Run the same checks that run in GitHub Actions CI:
+
+```bash
+python3 scripts/validate.py
+node --check functions/api/waitlist.js
+node --check functions/api/interest.js
+```
+
+## Deployment & PR security (Cloudflare Pages)
+
+- **Build command:** *(none)*
+- **Build output directory:** `site`
+- **Root directory:** `/`
+- **KV binding security:** Bind `WAITLIST_KV` to **Production only** in Cloudflare Pages Settings -> Bindings. Keep `WAITLIST_KV` **unbound on Preview deployments** so untrusted external PRs can preview UI changes without access to production waitlist data.
+- **Branch protection:** Protect `main` with required CI (`Validate PR`) and CODEOWNERS review (especially on `functions/`, `.github/`, and `scripts/`).
+
+## License
+
+Website source code is licensed under [Apache-2.0](LICENSE). Bundled fonts (`DM Sans`, `IBM Plex Mono`) carry their respective OFL licenses in `site/assets/fonts/`.

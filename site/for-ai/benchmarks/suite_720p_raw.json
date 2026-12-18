@@ -1,0 +1,6407 @@
+{
+  "benchmark": "openskydive_suite_720p",
+  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB VRAM)",
+  "resolution": "1280x720",
+  "target_count": 19,
+  "small_target_count": 7,
+  "updated_at": "2026-12-18T16:35:58Z",
+  "models": {
+    "dexter_08b_1step": {
+      "model": "Dexter-1 0.8B",
+      "repo": "SteelmanLabs/Dexter-1-0.8B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 2.64,
+      "output_tokens": 0,
+      "chunk_states": 4,
+      "n_targets": 19,
+      "hit_count": 3,
+      "hit_rate_pct": 15.8,
+      "small_hit_count": 1,
+      "small_n": 7,
+      "small_hit_rate_pct": 14.3,
+      "latency_p50_ms": 38.9,
+      "latency_p95_ms": 43.0,
+      "hz_equiv": 25.7,
+      "median_err_px": 204.1,
+      "note": "Measured via Steelman-Labs/dexter official ModelRunner; pointer_xy head evaluated on 1-step static target prediction from center start (Dexter-1 also runs closed-loop at 30 Hz via 4-state action chunks).",
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 38.02,
+          "pred_px": [
+            885.6,
+            170.6
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": false,
+          "err_px": 249.8,
+          "pointer_norm": [
+            0.6919,
+            0.237
+          ],
+          "task_status": [
+            0.999,
+            0.001,
+            0.0
+          ]
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 38.67,
+          "pred_px": [
+            874.2,
+            214.6
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": false,
+          "err_px": 343.3,
+          "pointer_norm": [
+            0.683,
+            0.298
+          ],
+          "task_status": [
+            0.999,
+            0.001,
+            0.0
+          ]
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 37.86,
+          "pred_px": [
+            912.0,
+            188.2
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": false,
+          "err_px": 352.8,
+          "pointer_norm": [
+            0.7125,
+            0.2614
+          ],
+          "task_status": [
+            0.999,
+            0.001,
+            0.0
+          ]
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 37.88,
+          "pred_px": [
+            289.6,
+            233.5
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": false,
+          "err_px": 188.2,
+          "pointer_norm": [
+            0.2262,
+            0.3243
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 38.21,
+          "pred_px": [
+            611.8,
+            191.0
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 10.7,
+          "pointer_norm": [
+            0.4779,
+            0.2652
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 38.62,
+          "pred_px": [
+            488.2,
+            254.8
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": false,
+          "err_px": 323.0,
+          "pointer_norm": [
+            0.3814,
+            0.3538
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 37.88,
+          "pred_px": [
+            288.8,
+            216.1
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 10.0,
+          "pointer_norm": [
+            0.2256,
+            0.3001
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 37.95,
+          "pred_px": [
+            1031.6,
+            195.5
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 13.6,
+          "pointer_norm": [
+            0.8059,
+            0.2715
+          ],
+          "task_status": [
+            0.962,
+            0.038,
+            0.0
+          ]
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 41.99,
+          "pred_px": [
+            1036.7,
+            283.9
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": false,
+          "err_px": 20.3,
+          "pointer_norm": [
+            0.8099,
+            0.3944
+          ],
+          "task_status": [
+            0.989,
+            0.011,
+            0.0
+          ]
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 44.44,
+          "pred_px": [
+            877.4,
+            529.9
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": false,
+          "err_px": 134.4,
+          "pointer_norm": [
+            0.6855,
+            0.736
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 42.98,
+          "pred_px": [
+            414.1,
+            143.5
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": false,
+          "err_px": 174.1,
+          "pointer_norm": [
+            0.3235,
+            0.1993
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 42.6,
+          "pred_px": [
+            454.4,
+            504.0
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": false,
+          "err_px": 402.2,
+          "pointer_norm": [
+            0.355,
+            0.7001
+          ],
+          "task_status": [
+            0.999,
+            0.001,
+            0.0
+          ]
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 41.98,
+          "pred_px": [
+            490.7,
+            561.7
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": false,
+          "err_px": 122.8,
+          "pointer_norm": [
+            0.3833,
+            0.7801
+          ],
+          "task_status": [
+            0.999,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 39.04,
+          "pred_px": [
+            833.9,
+            246.5
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": false,
+          "err_px": 308.9,
+          "pointer_norm": [
+            0.6515,
+            0.3424
+          ],
+          "task_status": [
+            0.997,
+            0.003,
+            0.0
+          ]
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 39.17,
+          "pred_px": [
+            911.6,
+            530.4
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": false,
+          "err_px": 232.6,
+          "pointer_norm": [
+            0.7122,
+            0.7366
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 38.64,
+          "pred_px": [
+            859.5,
+            157.2
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": false,
+          "err_px": 204.1,
+          "pointer_norm": [
+            0.6715,
+            0.2183
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 39.05,
+          "pred_px": [
+            909.2,
+            179.4
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": false,
+          "err_px": 333.2,
+          "pointer_norm": [
+            0.7103,
+            0.2491
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 38.92,
+          "pred_px": [
+            956.5,
+            220.0
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": false,
+          "err_px": 126.9,
+          "pointer_norm": [
+            0.7473,
+            0.3055
+          ],
+          "task_status": [
+            0.999,
+            0.001,
+            0.0
+          ]
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 39.31,
+          "pred_px": [
+            406.2,
+            331.1
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": false,
+          "err_px": 204.7,
+          "pointer_norm": [
+            0.3173,
+            0.4599
+          ],
+          "task_status": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "dexter_08b_closedloop": {
+      "model": "Dexter-1 0.8B (closed-loop homing)",
+      "repo": "SteelmanLabs/Dexter-1-0.8B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 2.37,
+      "n_targets": 19,
+      "hit_count": 18,
+      "hit_rate_pct": 94.7,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "small_hit_rate_pct": 100.0,
+      "step_latency_p50_ms": 39.6,
+      "step_latency_p95_ms": 44.3,
+      "hz_equiv": 25.3,
+      "median_steps_to_click": 3,
+      "median_err_px": 1.3,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            1085.3,
+            31.1
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 9.6
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "steps": 4,
+          "clicked": true,
+          "eval_px": [
+            1156.9,
+            21.6
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 1.1
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            1221.8,
+            20.7
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 1.5
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            119.1,
+            177.6
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 13.9
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            609.5,
+            183.0
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 2.5
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            200.5,
+            108.1
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 1.2
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            290.8,
+            225.6
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 0.5
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            1042.1,
+            187.0
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 1.3
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            1055.0,
+            275.2
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 0.2
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            996.4,
+            592.7
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 0.4
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            294.0,
+            32.2
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 10.5
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "steps": 4,
+          "clicked": true,
+          "eval_px": [
+            77.8,
+            646.1
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 0.2
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            401.5,
+            645.9
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 0.2
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            1125.8,
+            136.4
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 3.1
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            1099.4,
+            652.9
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 8.3
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "steps": 2,
+          "clicked": true,
+          "eval_px": [
+            1006.5,
+            34.3
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 12.5
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            1204.4,
+            25.5
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 0.3
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "steps": 3,
+          "clicked": true,
+          "eval_px": [
+            1069.4,
+            162.0
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 0.1
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "steps": 20,
+          "clicked": false,
+          "eval_px": [
+            611.2,
+            258.6
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": false,
+          "err_px": 395.4
+        }
+      ]
+    },
+    "swooplet_omni_2b_q8": {
+      "Q8_0": {
+        "1-look": {
+          "model": "Swooplet-Omni-2B (Q8_0, 1-look)",
+          "repo": "kareemgameel/Swooplet-Omni-2B",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+          "vram_gb": 3.61,
+          "output_tokens_median": 6,
+          "n_targets": 19,
+          "hit_count": 19,
+          "hit_rate_pct": 100.0,
+          "small_hit_count": 7,
+          "small_n": 7,
+          "latency_p50_ms": 74.8,
+          "latency_p95_ms": 80.1,
+          "hz_equiv": 13.37,
+          "median_err_px": 4.8,
+          "per_target": [
+            {
+              "id": "t_bold",
+              "size_bucket": "small",
+              "latency_ms": 42.0,
+              "output_tokens": 6,
+              "pred_px": [
+                1084.8,
+                21.2
+              ],
+              "gt_bbox": [
+                1074,
+                9.5,
+                1098,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 1.2,
+              "raw": "click 847 029"
+            },
+            {
+              "id": "t_search",
+              "size_bucket": "small",
+              "latency_ms": 75.2,
+              "output_tokens": 6,
+              "pred_px": [
+                1161.6,
+                19.8
+              ],
+              "gt_bbox": [
+                1146,
+                9.5,
+                1170,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 4.0,
+              "raw": "click 907 027"
+            },
+            {
+              "id": "t_publish",
+              "size_bucket": "medium",
+              "latency_ms": 73.7,
+              "output_tokens": 6,
+              "pred_px": [
+                1217.9,
+                21.2
+              ],
+              "gt_bbox": [
+                1182,
+                6.5,
+                1264,
+                36.5
+              ],
+              "hit": true,
+              "err_px": 5.1,
+              "raw": "click 951 029"
+            },
+            {
+              "id": "t_benchmarks",
+              "size_bucket": "medium",
+              "latency_ms": 74.0,
+              "output_tokens": 6,
+              "pred_px": [
+                82.6,
+                165.2
+              ],
+              "gt_bbox": [
+                16,
+                150,
+                213,
+                179
+              ],
+              "hit": true,
+              "err_px": 31.9,
+              "raw": "click 064 229"
+            },
+            {
+              "id": "t_reset",
+              "size_bucket": "medium",
+              "latency_ms": 74.9,
+              "output_tokens": 6,
+              "pred_px": [
+                617.6,
+                181.1
+              ],
+              "gt_bbox": [
+                553,
+                165,
+                663.0,
+                197
+              ],
+              "hit": true,
+              "err_px": 9.6,
+              "raw": "click 482 251"
+            },
+            {
+              "id": "t_close_dot",
+              "size_bucket": "small",
+              "latency_ms": 76.4,
+              "output_tokens": 6,
+              "pred_px": [
+                201.6,
+                106.2
+              ],
+              "gt_bbox": [
+                195,
+                101,
+                207,
+                113
+              ],
+              "hit": true,
+              "err_px": 1.0,
+              "raw": "click 157 147"
+            },
+            {
+              "id": "t_privacy",
+              "size_bucket": "medium",
+              "latency_ms": 75.6,
+              "output_tokens": 6,
+              "pred_px": [
+                264.3,
+                225.7
+              ],
+              "gt_bbox": [
+                195,
+                209,
+                386,
+                243
+              ],
+              "hit": true,
+              "err_px": 26.2,
+              "raw": "click 206 313"
+            },
+            {
+              "id": "t_mic_toggle",
+              "size_bucket": "small",
+              "latency_ms": 74.4,
+              "output_tokens": 6,
+              "pred_px": [
+                1034.9,
+                189.0
+              ],
+              "gt_bbox": [
+                1021,
+                176,
+                1065,
+                200
+              ],
+              "hit": true,
+              "err_px": 8.2,
+              "raw": "click 808 262"
+            },
+            {
+              "id": "t_confirm_chk",
+              "size_bucket": "small",
+              "latency_ms": 80.1,
+              "output_tokens": 6,
+              "pred_px": [
+                1060.5,
+                274.0
+              ],
+              "gt_bbox": [
+                1045,
+                265,
+                1065,
+                285
+              ],
+              "hit": true,
+              "err_px": 5.6,
+              "raw": "click 828 380"
+            },
+            {
+              "id": "t_save_changes",
+              "size_bucket": "medium",
+              "latency_ms": 84.8,
+              "output_tokens": 6,
+              "pred_px": [
+                995.2,
+                595.8
+              ],
+              "gt_bbox": [
+                927.3,
+                575,
+                1065.0,
+                611
+              ],
+              "hit": true,
+              "err_px": 2.9,
+              "raw": "click 777 827"
+            },
+            {
+              "id": "t_color_tab",
+              "size_bucket": "medium",
+              "latency_ms": 75.0,
+              "output_tokens": 6,
+              "pred_px": [
+                287.4,
+                22.7
+              ],
+              "gt_bbox": [
+                261.0,
+                10,
+                315.0,
+                37
+              ],
+              "hit": true,
+              "err_px": 1.0,
+              "raw": "click 224 031"
+            },
+            {
+              "id": "t_play_btn",
+              "size_bucket": "medium",
+              "latency_ms": 74.8,
+              "output_tokens": 6,
+              "pred_px": [
+                78.7,
+                645.5
+              ],
+              "gt_bbox": [
+                61,
+                629,
+                95,
+                663
+              ],
+              "hit": true,
+              "err_px": 0.9,
+              "raw": "click 061 896"
+            },
+            {
+              "id": "t_scrubber",
+              "size_bucket": "small",
+              "latency_ms": 74.8,
+              "output_tokens": 6,
+              "pred_px": [
+                402.6,
+                645.5
+              ],
+              "gt_bbox": [
+                392.4,
+                637,
+                410.4,
+                655
+              ],
+              "hit": true,
+              "err_px": 1.3,
+              "raw": "click 314 896"
+            },
+            {
+              "id": "t_1080p",
+              "size_bucket": "medium",
+              "latency_ms": 78.3,
+              "output_tokens": 6,
+              "pred_px": [
+                1123.2,
+                137.2
+              ],
+              "gt_bbox": [
+                1073.5,
+                123,
+                1172.3,
+                152
+              ],
+              "hit": true,
+              "err_px": 0.5,
+              "raw": "click 877 190"
+            },
+            {
+              "id": "t_render_clip",
+              "size_bucket": "medium",
+              "latency_ms": 73.8,
+              "output_tokens": 6,
+              "pred_px": [
+                1100.2,
+                659.9
+              ],
+              "gt_bbox": [
+                975,
+                639,
+                1237,
+                677
+              ],
+              "hit": true,
+              "err_px": 6.1,
+              "raw": "click 859 916"
+            },
+            {
+              "id": "t_file_search",
+              "size_bucket": "medium",
+              "latency_ms": 74.2,
+              "output_tokens": 6,
+              "pred_px": [
+                959.4,
+                25.6
+              ],
+              "gt_bbox": [
+                895.5,
+                8.5,
+                1135.5,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 56.1,
+              "raw": "click 749 035"
+            },
+            {
+              "id": "t_new_folder",
+              "size_bucket": "medium",
+              "latency_ms": 74.4,
+              "output_tokens": 6,
+              "pred_px": [
+                1200.0,
+                26.3
+              ],
+              "gt_bbox": [
+                1149.5,
+                8.5,
+                1260.0,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 4.8,
+              "raw": "click 937 036"
+            },
+            {
+              "id": "t_eval_menu",
+              "size_bucket": "small",
+              "latency_ms": 73.9,
+              "output_tokens": 6,
+              "pred_px": [
+                1068.2,
+                161.6
+              ],
+              "gt_bbox": [
+                1058.4,
+                151,
+                1080.4,
+                173
+              ],
+              "hit": true,
+              "err_px": 1.3,
+              "raw": "click 834 224"
+            },
+            {
+              "id": "t_train_py",
+              "size_bucket": "medium",
+              "latency_ms": 74.7,
+              "output_tokens": 6,
+              "pred_px": [
+                73.6,
+                257.4
+              ],
+              "gt_bbox": [
+                0,
+                232.5,
+                431.7,
+                279.5
+              ],
+              "hit": true,
+              "err_px": 142.2,
+              "raw": "click 057 357"
+            }
+          ]
+        },
+        "2-look-closeup": {
+          "model": "Swooplet-Omni-2B (Q8_0, 2-look-closeup)",
+          "repo": "kareemgameel/Swooplet-Omni-2B",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+          "vram_gb": 3.61,
+          "output_tokens_median": 12,
+          "n_targets": 19,
+          "hit_count": 18,
+          "hit_rate_pct": 94.7,
+          "small_hit_count": 6,
+          "small_n": 7,
+          "latency_p50_ms": 116.6,
+          "latency_p95_ms": 125.1,
+          "hz_equiv": 8.58,
+          "median_err_px": 2.8,
+          "per_target": [
+            {
+              "id": "t_bold",
+              "size_bucket": "small",
+              "latency_ms": 116.6,
+              "output_tokens": 12,
+              "pred_px": [
+                1082.3,
+                22.8
+              ],
+              "gt_bbox": [
+                1074,
+                9.5,
+                1098,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 3.9,
+              "raw": "click 847 031"
+            },
+            {
+              "id": "t_search",
+              "size_bucket": "small",
+              "latency_ms": 119.5,
+              "output_tokens": 12,
+              "pred_px": [
+                1158.1,
+                22.4
+              ],
+              "gt_bbox": [
+                1146,
+                9.5,
+                1170,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 0.9,
+              "raw": "click 907 027"
+            },
+            {
+              "id": "t_publish",
+              "size_bucket": "medium",
+              "latency_ms": 115.0,
+              "output_tokens": 12,
+              "pred_px": [
+                1222.6,
+                21.9
+              ],
+              "gt_bbox": [
+                1182,
+                6.5,
+                1264,
+                36.5
+              ],
+              "hit": true,
+              "err_px": 0.6,
+              "raw": "click 951 029"
+            },
+            {
+              "id": "t_benchmarks",
+              "size_bucket": "medium",
+              "latency_ms": 116.8,
+              "output_tokens": 12,
+              "pred_px": [
+                83.1,
+                163.6
+              ],
+              "gt_bbox": [
+                16,
+                150,
+                213,
+                179
+              ],
+              "hit": true,
+              "err_px": 31.4,
+              "raw": "click 064 229"
+            },
+            {
+              "id": "t_reset",
+              "size_bucket": "medium",
+              "latency_ms": 116.2,
+              "output_tokens": 12,
+              "pred_px": [
+                613.4,
+                182.2
+              ],
+              "gt_bbox": [
+                553,
+                165,
+                663.0,
+                197
+              ],
+              "hit": true,
+              "err_px": 5.5,
+              "raw": "click 482 251"
+            },
+            {
+              "id": "t_close_dot",
+              "size_bucket": "small",
+              "latency_ms": 119.5,
+              "output_tokens": 12,
+              "pred_px": [
+                199.3,
+                108.1
+              ],
+              "gt_bbox": [
+                195,
+                101,
+                207,
+                113
+              ],
+              "hit": true,
+              "err_px": 2.1,
+              "raw": "click 157 147"
+            },
+            {
+              "id": "t_privacy",
+              "size_bucket": "medium",
+              "latency_ms": 122.8,
+              "output_tokens": 12,
+              "pred_px": [
+                262.3,
+                225.5
+              ],
+              "gt_bbox": [
+                195,
+                209,
+                386,
+                243
+              ],
+              "hit": true,
+              "err_px": 28.2,
+              "raw": "click 206 313"
+            },
+            {
+              "id": "t_mic_toggle",
+              "size_bucket": "small",
+              "latency_ms": 118.2,
+              "output_tokens": 12,
+              "pred_px": [
+                1040.0,
+                189.1
+              ],
+              "gt_bbox": [
+                1021,
+                176,
+                1065,
+                200
+              ],
+              "hit": true,
+              "err_px": 3.2,
+              "raw": "click 808 262"
+            },
+            {
+              "id": "t_confirm_chk",
+              "size_bucket": "small",
+              "latency_ms": 118.3,
+              "output_tokens": 12,
+              "pred_px": [
+                1055.2,
+                274.6
+              ],
+              "gt_bbox": [
+                1045,
+                265,
+                1065,
+                285
+              ],
+              "hit": true,
+              "err_px": 0.4,
+              "raw": "click 828 380"
+            },
+            {
+              "id": "t_save_changes",
+              "size_bucket": "medium",
+              "latency_ms": 125.1,
+              "output_tokens": 12,
+              "pred_px": [
+                993.3,
+                592.7
+              ],
+              "gt_bbox": [
+                927.3,
+                575,
+                1065.0,
+                611
+              ],
+              "hit": true,
+              "err_px": 2.8,
+              "raw": "click 777 827"
+            },
+            {
+              "id": "t_color_tab",
+              "size_bucket": "medium",
+              "latency_ms": 152.2,
+              "output_tokens": 12,
+              "pred_px": [
+                286.0,
+                24.7
+              ],
+              "gt_bbox": [
+                261.0,
+                10,
+                315.0,
+                37
+              ],
+              "hit": true,
+              "err_px": 2.3,
+              "raw": "click 224 031"
+            },
+            {
+              "id": "t_play_btn",
+              "size_bucket": "medium",
+              "latency_ms": 116.1,
+              "output_tokens": 12,
+              "pred_px": [
+                77.4,
+                645.6
+              ],
+              "gt_bbox": [
+                61,
+                629,
+                95,
+                663
+              ],
+              "hit": true,
+              "err_px": 0.7,
+              "raw": "click 061 896"
+            },
+            {
+              "id": "t_scrubber",
+              "size_bucket": "small",
+              "latency_ms": 112.6,
+              "output_tokens": 12,
+              "pred_px": [
+                400.3,
+                645.6
+              ],
+              "gt_bbox": [
+                392.4,
+                637,
+                410.4,
+                655
+              ],
+              "hit": true,
+              "err_px": 1.2,
+              "raw": "click 314 896"
+            },
+            {
+              "id": "t_1080p",
+              "size_bucket": "medium",
+              "latency_ms": 116.6,
+              "output_tokens": 12,
+              "pred_px": [
+                1122.4,
+                137.1
+              ],
+              "gt_bbox": [
+                1073.5,
+                123,
+                1172.3,
+                152
+              ],
+              "hit": true,
+              "err_px": 0.7,
+              "raw": "click 877 190"
+            },
+            {
+              "id": "t_render_clip",
+              "size_bucket": "medium",
+              "latency_ms": 114.4,
+              "output_tokens": 12,
+              "pred_px": [
+                1108.2,
+                658.5
+              ],
+              "gt_bbox": [
+                975,
+                639,
+                1237,
+                677
+              ],
+              "hit": true,
+              "err_px": 2.2,
+              "raw": "click 859 916"
+            },
+            {
+              "id": "t_file_search",
+              "size_bucket": "medium",
+              "latency_ms": 113.8,
+              "output_tokens": 12,
+              "pred_px": [
+                958.8,
+                26.5
+              ],
+              "gt_bbox": [
+                895.5,
+                8.5,
+                1135.5,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 56.7,
+              "raw": "click 749 035"
+            },
+            {
+              "id": "t_new_folder",
+              "size_bucket": "medium",
+              "latency_ms": 114.5,
+              "output_tokens": 12,
+              "pred_px": [
+                1197.6,
+                24.7
+              ],
+              "gt_bbox": [
+                1149.5,
+                8.5,
+                1260.0,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 7.1,
+              "raw": "click 937 036"
+            },
+            {
+              "id": "t_eval_menu",
+              "size_bucket": "small",
+              "latency_ms": 114.3,
+              "output_tokens": 12,
+              "pred_px": [
+                1066.3,
+                120.9
+              ],
+              "gt_bbox": [
+                1058.4,
+                151,
+                1080.4,
+                173
+              ],
+              "hit": false,
+              "err_px": 41.2,
+              "raw": "click 834 224"
+            },
+            {
+              "id": "t_train_py",
+              "size_bucket": "medium",
+              "latency_ms": 118.9,
+              "output_tokens": 12,
+              "pred_px": [
+                73.2,
+                254.7
+              ],
+              "gt_bbox": [
+                0,
+                232.5,
+                431.7,
+                279.5
+              ],
+              "hit": true,
+              "err_px": 142.7,
+              "raw": "click 057 357"
+            }
+          ]
+        }
+      },
+      "Q4_K_M": {
+        "1-look": {
+          "model": "Swooplet-Omni-2B (Q4_K_M, 1-look)",
+          "repo": "kareemgameel/Swooplet-Omni-2B",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+          "vram_gb": 2.72,
+          "output_tokens_median": 6,
+          "n_targets": 19,
+          "hit_count": 19,
+          "hit_rate_pct": 100.0,
+          "small_hit_count": 7,
+          "small_n": 7,
+          "latency_p50_ms": 75.9,
+          "latency_p95_ms": 84.5,
+          "hz_equiv": 13.17,
+          "median_err_px": 5.8,
+          "per_target": [
+            {
+              "id": "t_bold",
+              "size_bucket": "small",
+              "latency_ms": 37.8,
+              "output_tokens": 6,
+              "pred_px": [
+                1084.8,
+                22.7
+              ],
+              "gt_bbox": [
+                1074,
+                9.5,
+                1098,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 1.7,
+              "raw": "click 847 031"
+            },
+            {
+              "id": "t_search",
+              "size_bucket": "small",
+              "latency_ms": 76.8,
+              "output_tokens": 6,
+              "pred_px": [
+                1161.6,
+                22.7
+              ],
+              "gt_bbox": [
+                1146,
+                9.5,
+                1170,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 3.8,
+              "raw": "click 907 031"
+            },
+            {
+              "id": "t_publish",
+              "size_bucket": "medium",
+              "latency_ms": 72.9,
+              "output_tokens": 6,
+              "pred_px": [
+                1225.6,
+                21.2
+              ],
+              "gt_bbox": [
+                1182,
+                6.5,
+                1264,
+                36.5
+              ],
+              "hit": true,
+              "err_px": 2.6,
+              "raw": "click 957 029"
+            },
+            {
+              "id": "t_benchmarks",
+              "size_bucket": "medium",
+              "latency_ms": 72.3,
+              "output_tokens": 6,
+              "pred_px": [
+                86.4,
+                165.2
+              ],
+              "gt_bbox": [
+                16,
+                150,
+                213,
+                179
+              ],
+              "hit": true,
+              "err_px": 28.1,
+              "raw": "click 067 229"
+            },
+            {
+              "id": "t_reset",
+              "size_bucket": "medium",
+              "latency_ms": 93.3,
+              "output_tokens": 6,
+              "pred_px": [
+                617.6,
+                181.1
+              ],
+              "gt_bbox": [
+                553,
+                165,
+                663.0,
+                197
+              ],
+              "hit": true,
+              "err_px": 9.6,
+              "raw": "click 482 251"
+            },
+            {
+              "id": "t_close_dot",
+              "size_bucket": "small",
+              "latency_ms": 76.5,
+              "output_tokens": 6,
+              "pred_px": [
+                201.6,
+                106.2
+              ],
+              "gt_bbox": [
+                195,
+                101,
+                207,
+                113
+              ],
+              "hit": true,
+              "err_px": 1.0,
+              "raw": "click 157 147"
+            },
+            {
+              "id": "t_privacy",
+              "size_bucket": "medium",
+              "latency_ms": 75.1,
+              "output_tokens": 6,
+              "pred_px": [
+                272.0,
+                225.0
+              ],
+              "gt_bbox": [
+                195,
+                209,
+                386,
+                243
+              ],
+              "hit": true,
+              "err_px": 18.5,
+              "raw": "click 212 312"
+            },
+            {
+              "id": "t_mic_toggle",
+              "size_bucket": "small",
+              "latency_ms": 77.8,
+              "output_tokens": 6,
+              "pred_px": [
+                1040.0,
+                187.6
+              ],
+              "gt_bbox": [
+                1021,
+                176,
+                1065,
+                200
+              ],
+              "hit": true,
+              "err_px": 3.0,
+              "raw": "click 812 260"
+            },
+            {
+              "id": "t_confirm_chk",
+              "size_bucket": "small",
+              "latency_ms": 76.1,
+              "output_tokens": 6,
+              "pred_px": [
+                1060.5,
+                273.2
+              ],
+              "gt_bbox": [
+                1045,
+                265,
+                1065,
+                285
+              ],
+              "hit": true,
+              "err_px": 5.8,
+              "raw": "click 828 379"
+            },
+            {
+              "id": "t_save_changes",
+              "size_bucket": "medium",
+              "latency_ms": 84.5,
+              "output_tokens": 6,
+              "pred_px": [
+                1005.4,
+                595.1
+              ],
+              "gt_bbox": [
+                927.3,
+                575,
+                1065.0,
+                611
+              ],
+              "hit": true,
+              "err_px": 9.6,
+              "raw": "click 785 826"
+            },
+            {
+              "id": "t_color_tab",
+              "size_bucket": "medium",
+              "latency_ms": 74.2,
+              "output_tokens": 6,
+              "pred_px": [
+                292.5,
+                22.7
+              ],
+              "gt_bbox": [
+                261.0,
+                10,
+                315.0,
+                37
+              ],
+              "hit": true,
+              "err_px": 4.6,
+              "raw": "click 228 031"
+            },
+            {
+              "id": "t_play_btn",
+              "size_bucket": "medium",
+              "latency_ms": 75.7,
+              "output_tokens": 6,
+              "pred_px": [
+                74.9,
+                644.8
+              ],
+              "gt_bbox": [
+                61,
+                629,
+                95,
+                663
+              ],
+              "hit": true,
+              "err_px": 3.4,
+              "raw": "click 058 895"
+            },
+            {
+              "id": "t_scrubber",
+              "size_bucket": "small",
+              "latency_ms": 72.9,
+              "output_tokens": 6,
+              "pred_px": [
+                410.2,
+                646.9
+              ],
+              "gt_bbox": [
+                392.4,
+                637,
+                410.4,
+                655
+              ],
+              "hit": true,
+              "err_px": 8.9,
+              "raw": "click 320 898"
+            },
+            {
+              "id": "t_1080p",
+              "size_bucket": "medium",
+              "latency_ms": 75.9,
+              "output_tokens": 6,
+              "pred_px": [
+                1128.3,
+                137.9
+              ],
+              "gt_bbox": [
+                1073.5,
+                123,
+                1172.3,
+                152
+              ],
+              "hit": true,
+              "err_px": 5.4,
+              "raw": "click 881 191"
+            },
+            {
+              "id": "t_render_clip",
+              "size_bucket": "medium",
+              "latency_ms": 75.8,
+              "output_tokens": 6,
+              "pred_px": [
+                1118.1,
+                660.6
+              ],
+              "gt_bbox": [
+                975,
+                639,
+                1237,
+                677
+              ],
+              "hit": true,
+              "err_px": 12.4,
+              "raw": "click 873 917"
+            },
+            {
+              "id": "t_file_search",
+              "size_bucket": "medium",
+              "latency_ms": 70.8,
+              "output_tokens": 6,
+              "pred_px": [
+                959.4,
+                29.9
+              ],
+              "gt_bbox": [
+                895.5,
+                8.5,
+                1135.5,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 56.3,
+              "raw": "click 749 041"
+            },
+            {
+              "id": "t_new_folder",
+              "size_bucket": "medium",
+              "latency_ms": 76.7,
+              "output_tokens": 6,
+              "pred_px": [
+                1198.7,
+                27.7
+              ],
+              "gt_bbox": [
+                1149.5,
+                8.5,
+                1260.0,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 6.4,
+              "raw": "click 936 038"
+            },
+            {
+              "id": "t_eval_menu",
+              "size_bucket": "small",
+              "latency_ms": 81.0,
+              "output_tokens": 6,
+              "pred_px": [
+                1068.2,
+                161.6
+              ],
+              "gt_bbox": [
+                1058.4,
+                151,
+                1080.4,
+                173
+              ],
+              "hit": true,
+              "err_px": 1.3,
+              "raw": "click 834 224"
+            },
+            {
+              "id": "t_train_py",
+              "size_bucket": "medium",
+              "latency_ms": 78.5,
+              "output_tokens": 6,
+              "pred_px": [
+                73.6,
+                258.8
+              ],
+              "gt_bbox": [
+                0,
+                232.5,
+                431.7,
+                279.5
+              ],
+              "hit": true,
+              "err_px": 142.2,
+              "raw": "click 057 359"
+            }
+          ]
+        },
+        "2-look-closeup": {
+          "model": "Swooplet-Omni-2B (Q4_K_M, 2-look-closeup)",
+          "repo": "kareemgameel/Swooplet-Omni-2B",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+          "vram_gb": 2.72,
+          "output_tokens_median": 12,
+          "n_targets": 19,
+          "hit_count": 18,
+          "hit_rate_pct": 94.7,
+          "small_hit_count": 6,
+          "small_n": 7,
+          "latency_p50_ms": 116.1,
+          "latency_p95_ms": 129.9,
+          "hz_equiv": 8.61,
+          "median_err_px": 3.2,
+          "per_target": [
+            {
+              "id": "t_bold",
+              "size_bucket": "small",
+              "latency_ms": 113.0,
+              "output_tokens": 12,
+              "pred_px": [
+                1083.0,
+                22.4
+              ],
+              "gt_bbox": [
+                1074,
+                9.5,
+                1098,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 3.1,
+              "raw": "click 847 031"
+            },
+            {
+              "id": "t_search",
+              "size_bucket": "small",
+              "latency_ms": 117.0,
+              "output_tokens": 12,
+              "pred_px": [
+                1158.8,
+                22.4
+              ],
+              "gt_bbox": [
+                1146,
+                9.5,
+                1170,
+                33.5
+              ],
+              "hit": true,
+              "err_px": 1.2,
+              "raw": "click 907 031"
+            },
+            {
+              "id": "t_publish",
+              "size_bucket": "medium",
+              "latency_ms": 117.4,
+              "output_tokens": 12,
+              "pred_px": [
+                1222.6,
+                21.9
+              ],
+              "gt_bbox": [
+                1182,
+                6.5,
+                1264,
+                36.5
+              ],
+              "hit": true,
+              "err_px": 0.6,
+              "raw": "click 957 029"
+            },
+            {
+              "id": "t_benchmarks",
+              "size_bucket": "medium",
+              "latency_ms": 118.3,
+              "output_tokens": 12,
+              "pred_px": [
+                77.4,
+                164.9
+              ],
+              "gt_bbox": [
+                16,
+                150,
+                213,
+                179
+              ],
+              "hit": true,
+              "err_px": 37.1,
+              "raw": "click 067 229"
+            },
+            {
+              "id": "t_reset",
+              "size_bucket": "medium",
+              "latency_ms": 129.9,
+              "output_tokens": 12,
+              "pred_px": [
+                613.4,
+                181.1
+              ],
+              "gt_bbox": [
+                553,
+                165,
+                663.0,
+                197
+              ],
+              "hit": true,
+              "err_px": 5.4,
+              "raw": "click 482 251"
+            },
+            {
+              "id": "t_close_dot",
+              "size_bucket": "small",
+              "latency_ms": 120.0,
+              "output_tokens": 12,
+              "pred_px": [
+                199.7,
+                107.2
+              ],
+              "gt_bbox": [
+                195,
+                101,
+                207,
+                113
+              ],
+              "hit": true,
+              "err_px": 1.4,
+              "raw": "click 157 147"
+            },
+            {
+              "id": "t_privacy",
+              "size_bucket": "medium",
+              "latency_ms": 116.1,
+              "output_tokens": 12,
+              "pred_px": [
+                270.3,
+                225.1
+              ],
+              "gt_bbox": [
+                195,
+                209,
+                386,
+                243
+              ],
+              "hit": true,
+              "err_px": 20.2,
+              "raw": "click 212 312"
+            },
+            {
+              "id": "t_mic_toggle",
+              "size_bucket": "small",
+              "latency_ms": 110.9,
+              "output_tokens": 12,
+              "pred_px": [
+                1040.6,
+                188.8
+              ],
+              "gt_bbox": [
+                1021,
+                176,
+                1065,
+                200
+              ],
+              "hit": true,
+              "err_px": 2.6,
+              "raw": "click 812 260"
+            },
+            {
+              "id": "t_confirm_chk",
+              "size_bucket": "small",
+              "latency_ms": 110.6,
+              "output_tokens": 12,
+              "pred_px": [
+                1056.4,
+                274.8
+              ],
+              "gt_bbox": [
+                1045,
+                265,
+                1065,
+                285
+              ],
+              "hit": true,
+              "err_px": 1.4,
+              "raw": "click 828 379"
+            },
+            {
+              "id": "t_save_changes",
+              "size_bucket": "medium",
+              "latency_ms": 111.0,
+              "output_tokens": 12,
+              "pred_px": [
+                1000.2,
+                595.1
+              ],
+              "gt_bbox": [
+                927.3,
+                575,
+                1065.0,
+                611
+              ],
+              "hit": true,
+              "err_px": 4.6,
+              "raw": "click 785 826"
+            },
+            {
+              "id": "t_color_tab",
+              "size_bucket": "medium",
+              "latency_ms": 114.0,
+              "output_tokens": 12,
+              "pred_px": [
+                291.0,
+                22.6
+              ],
+              "gt_bbox": [
+                261.0,
+                10,
+                315.0,
+                37
+              ],
+              "hit": true,
+              "err_px": 3.2,
+              "raw": "click 228 031"
+            },
+            {
+              "id": "t_play_btn",
+              "size_bucket": "medium",
+              "latency_ms": 110.0,
+              "output_tokens": 12,
+              "pred_px": [
+                80.1,
+                645.6
+              ],
+              "gt_bbox": [
+                61,
+                629,
+                95,
+                663
+              ],
+              "hit": true,
+              "err_px": 2.1,
+              "raw": "click 058 895"
+            },
+            {
+              "id": "t_scrubber",
+              "size_bucket": "small",
+              "latency_ms": 116.0,
+              "output_tokens": 12,
+              "pred_px": [
+                403.3,
+                645.8
+              ],
+              "gt_bbox": [
+                392.4,
+                637,
+                410.4,
+                655
+              ],
+              "hit": true,
+              "err_px": 1.9,
+              "raw": "click 320 898"
+            },
+            {
+              "id": "t_1080p",
+              "size_bucket": "medium",
+              "latency_ms": 113.9,
+              "output_tokens": 12,
+              "pred_px": [
+                1122.8,
+                137.1
+              ],
+              "gt_bbox": [
+                1073.5,
+                123,
+                1172.3,
+                152
+              ],
+              "hit": true,
+              "err_px": 0.4,
+              "raw": "click 881 191"
+            },
+            {
+              "id": "t_render_clip",
+              "size_bucket": "medium",
+              "latency_ms": 134.3,
+              "output_tokens": 12,
+              "pred_px": [
+                1108.2,
+                662.4
+              ],
+              "gt_bbox": [
+                975,
+                639,
+                1237,
+                677
+              ],
+              "hit": true,
+              "err_px": 4.9,
+              "raw": "click 873 917"
+            },
+            {
+              "id": "t_file_search",
+              "size_bucket": "medium",
+              "latency_ms": 122.1,
+              "output_tokens": 12,
+              "pred_px": [
+                968.0,
+                25.4
+              ],
+              "gt_bbox": [
+                895.5,
+                8.5,
+                1135.5,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 47.5,
+              "raw": "click 749 041"
+            },
+            {
+              "id": "t_new_folder",
+              "size_bucket": "medium",
+              "latency_ms": 116.4,
+              "output_tokens": 12,
+              "pred_px": [
+                1197.2,
+                24.7
+              ],
+              "gt_bbox": [
+                1149.5,
+                8.5,
+                1260.0,
+                42.5
+              ],
+              "hit": true,
+              "err_px": 7.5,
+              "raw": "click 936 038"
+            },
+            {
+              "id": "t_eval_menu",
+              "size_bucket": "small",
+              "latency_ms": 112.4,
+              "output_tokens": 12,
+              "pred_px": [
+                1068.6,
+                120.9
+              ],
+              "gt_bbox": [
+                1058.4,
+                151,
+                1080.4,
+                173
+              ],
+              "hit": false,
+              "err_px": 41.1,
+              "raw": "click 834 224"
+            },
+            {
+              "id": "t_train_py",
+              "size_bucket": "medium",
+              "latency_ms": 117.5,
+              "output_tokens": 12,
+              "pred_px": [
+                66.6,
+                255.7
+              ],
+              "gt_bbox": [
+                0,
+                232.5,
+                431.7,
+                279.5
+              ],
+              "hit": true,
+              "err_px": 149.2,
+              "raw": "click 057 359"
+            }
+          ]
+        }
+      }
+    },
+    "deixis_08b_q8": {
+      "Deixis-0.8B (Q8_0 GGUF)": {
+        "model": "Deixis-0.8B (Q8_0 GGUF)",
+        "repo": "eschatialabs/Deixis-0.8B-GGUF",
+        "vram_gb": 1.77,
+        "hit_count": 16,
+        "hit_rate_pct": 84.2,
+        "small_hit_count": 6,
+        "latency_p50_ms": 76.0,
+        "hz_equiv": 13.16,
+        "median_err_px": 5.4
+      }
+    },
+    "lfm3_vl_2b_cu_q8": {
+      "model": "LFM3-VL-2B-ComputerUse (Q8_0 GGUF)",
+      "repo": "Uddipan242/LFM3-VL-2B-ComputerUse",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 3.22,
+      "output_tokens_median": 23,
+      "n_targets": 19,
+      "hit_count": 19,
+      "hit_rate_pct": 100.0,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "small_hit_rate_pct": 100.0,
+      "latency_p50_ms": 125.8,
+      "latency_p95_ms": 128.9,
+      "hz_equiv": 7.95,
+      "median_err_px": 0.9,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 72.9,
+          "output_tokens": 23,
+          "pred_px": [
+            1086.7,
+            21.6
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 0.7,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":849,\\\"y\\\":30}\"}, \"id\": \"hiQQLvYvvPQKL42kzzQOFco7Py2lLFcj\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 126.3,
+          "output_tokens": 23,
+          "pred_px": [
+            1157.1,
+            21.6
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 0.9,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":904,\\\"y\\\":30}\"}, \"id\": \"3HG0vzegaSoXiVhIb53PAmcbm9rfLigU\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 125.8,
+          "output_tokens": 23,
+          "pred_px": [
+            1223.7,
+            21.6
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 0.7,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":956,\\\"y\\\":30}\"}, \"id\": \"3fC0haSU7ZIIzwzM37XzaUYehJ5JC0VA\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 123.7,
+          "output_tokens": 23,
+          "pred_px": [
+            116.5,
+            164.2
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 2.0,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":91,\\\"y\\\":228}\"}, \"id\": \"3LgyignjXMBRQE6WqEJFL3O8YxNlgwZE\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 123.9,
+          "output_tokens": 23,
+          "pred_px": [
+            608.0,
+            180.7
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 0.3,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":475,\\\"y\\\":251}\"}, \"id\": \"CHW4g289bWIhVBBVvphLqw1rOfEsJQeE\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 124.8,
+          "output_tokens": 23,
+          "pred_px": [
+            201.0,
+            107.3
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 0.3,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":157,\\\"y\\\":149}\"}, \"id\": \"QtrFgZZOGzVmb3WNWQMEKqFzdAYOvzxz\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 123.9,
+          "output_tokens": 23,
+          "pred_px": [
+            289.3,
+            226.8
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 1.5,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":226,\\\"y\\\":315}\"}, \"id\": \"5moMX2b8pFdjPbLTJ1BYp2Kh8k68iFTw\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 125.8,
+          "output_tokens": 23,
+          "pred_px": [
+            1043.2,
+            188.6
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 0.7,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":815,\\\"y\\\":262}\"}, \"id\": \"BggKPBO9iVAHTtQkZg7Lwp6Ssrvz7S7I\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 128.4,
+          "output_tokens": 23,
+          "pred_px": [
+            1054.7,
+            275.0
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 0.3,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":824,\\\"y\\\":382}\"}, \"id\": \"pEgBe3dkWozD9Pludrbe0iD440XqSLqp\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 125.8,
+          "output_tokens": 23,
+          "pred_px": [
+            995.8,
+            591.8
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":778,\\\"y\\\":822}\"}, \"id\": \"ai9VP0assAQmVcRivMRlSdLCcBa6x67l\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 125.0,
+          "output_tokens": 23,
+          "pred_px": [
+            289.3,
+            23.8
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 1.3,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":226,\\\"y\\\":33}\"}, \"id\": \"I1x0IShkzw5gPSyi2oof9nFvMGZen17Q\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 135.1,
+          "output_tokens": 23,
+          "pred_px": [
+            76.8,
+            645.8
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":60,\\\"y\\\":897}\"}, \"id\": \"5YCltl5xoIgNZL3CjrKIqneqOAzQkHoV\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 127.3,
+          "output_tokens": 23,
+          "pred_px": [
+            400.6,
+            646.6
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 0.9,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":313,\\\"y\\\":898}\"}, \"id\": \"l0qK4pD8pIoPaQlsWheOs3DEQVr85HUf\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 127.0,
+          "output_tokens": 23,
+          "pred_px": [
+            1123.8,
+            137.5
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 0.9,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":878,\\\"y\\\":191}\"}, \"id\": \"ly4gXCUCtxf5wNzt2xWqy0CqMgx9UwRG\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 128.9,
+          "output_tokens": 23,
+          "pred_px": [
+            1105.9,
+            656.6
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 1.4,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":864,\\\"y\\\":912}\"}, \"id\": \"O3HciGqlHBMjY4I0pS4CDm58mHhvQxP9\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 128.4,
+          "output_tokens": 23,
+          "pred_px": [
+            1017.6,
+            25.9
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 2.1,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":795,\\\"y\\\":36}\"}, \"id\": \"oRfiLo4xbQ2u7ppwKtsVdODvVoDbA0BN\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 123.2,
+          "output_tokens": 23,
+          "pred_px": [
+            1204.5,
+            25.9
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 0.5,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":941,\\\"y\\\":36}\"}, \"id\": \"ka8iWaFXKH06IpO1tYTyuCOdUnf7FyqL\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 118.4,
+          "output_tokens": 23,
+          "pred_px": [
+            1070.1,
+            162.0
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 0.7,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":836,\\\"y\\\":225}\"}, \"id\": \"AvHeKvwocfZ6pmzLek3Rr4TVtV6BlkRY\"}], \"content\": \"\"}"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 118.8,
+          "output_tokens": 23,
+          "pred_px": [
+            71.7,
+            256.3
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 144.1,
+          "raw": "{\"tool_calls\": [{\"type\": \"function\", \"function\": {\"name\": \"click\", \"arguments\": \"{\\\"x\\\":56,\\\"y\\\":356}\"}, \"id\": \"fKWCttjGIrAJaakJ9GTUMwGOwrHHJoxy\"}], \"content\": \"\"}"
+        }
+      ]
+    },
+    "lumine2_9b_openskydive_motor": {
+      "model": "Lumine-2 9B (PyTorch eager bf16)",
+      "repo": "LumineResearch/Lumine2",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 19.24,
+      "input_tokens_720p": 895,
+      "action_chunk_tokens": 10,
+      "latency_p50_ms": 316.6,
+      "latency_p95_ms": 334.8,
+      "hz_equiv": 3.16,
+      "note": "Raw HuggingFace PyTorch bf16 single-frame 720p -> 10-token action chunk timing on RTX PRO 6000 Blackwell Max-Q (without vLLM/KV-prefix streaming; OpenSkydive's live serving runtime achieves 133 ms/step motor solo and 147 ms/step with async planner on the same 9B backbone, and 103.5 ms/step with foveated token masking)."
+    },
+    "valen_decision_15_08b": {
+      "model": "Valen-Decision-1.5-0.8B",
+      "repo": "Valen-Team/Valen-Decision-1.5-0.8B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 1.93,
+      "output_tokens": 0,
+      "n_targets": 19,
+      "hit_count": 16,
+      "hit_rate_pct": 84.2,
+      "small_hit_count": 5,
+      "small_n": 7,
+      "small_hit_rate_pct": 71.4,
+      "latency_p50_ms": 103.1,
+      "latency_p95_ms": 113.3,
+      "hz_equiv": 9.7,
+      "median_err_px": 7.9,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 145.83,
+          "pred_px": [
+            1079.4,
+            18.4
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 7.3,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.8247,
+              0.0,
+              0.8618,
+              0.0511
+            ],
+            "point": [
+              0.8433,
+              0.0255
+            ],
+            "confidence": 0.97
+          }
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 108.0,
+          "pred_px": [
+            1165.8,
+            18.7
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 8.3,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.896,
+              0.0,
+              0.9256,
+              0.0519
+            ],
+            "point": [
+              0.9108,
+              0.026
+            ],
+            "confidence": 0.994
+          }
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 101.34,
+          "pred_px": [
+            1221.4,
+            19.1
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 2.9,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.9263,
+              0.0,
+              0.982,
+              0.053
+            ],
+            "point": [
+              0.9542,
+              0.0265
+            ],
+            "confidence": 0.8922
+          }
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 113.31,
+          "pred_px": [
+            115.2,
+            175.2
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 10.7,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.0129,
+              0.2134,
+              0.167,
+              0.2732
+            ],
+            "point": [
+              0.09,
+              0.2433
+            ],
+            "confidence": 0.9434
+          }
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 103.07,
+          "pred_px": [
+            609.4,
+            181.7
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 1.6,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.4345,
+              0.2253,
+              0.5177,
+              0.2794
+            ],
+            "point": [
+              0.4761,
+              0.2523
+            ],
+            "confidence": 0.9978
+          }
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 104.47,
+          "pred_px": [
+            209.4,
+            113.3
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": false,
+          "err_px": 10.5,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.149,
+              0.1328,
+              0.1781,
+              0.182
+            ],
+            "point": [
+              0.1636,
+              0.1574
+            ],
+            "confidence": 0.7369
+          }
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 100.55,
+          "pred_px": [
+            276.7,
+            217.9
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 15.9,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.1547,
+              0.2726,
+              0.2778,
+              0.3328
+            ],
+            "point": [
+              0.2162,
+              0.3027
+            ],
+            "confidence": 0.9695
+          }
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 102.34,
+          "pred_px": [
+            1041.8,
+            181.8
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 6.3,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.7959,
+              0.2271,
+              0.8319,
+              0.2778
+            ],
+            "point": [
+              0.8139,
+              0.2525
+            ],
+            "confidence": 0.9431
+          }
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 100.33,
+          "pred_px": [
+            1043.8,
+            277.4
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": false,
+          "err_px": 11.4,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.7997,
+              0.3609,
+              0.8314,
+              0.4098
+            ],
+            "point": [
+              0.8155,
+              0.3853
+            ],
+            "confidence": 0.8694
+          }
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 98.87,
+          "pred_px": [
+            1000.1,
+            598.5
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 6.8,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.7271,
+              0.7974,
+              0.8355,
+              0.8652
+            ],
+            "point": [
+              0.7813,
+              0.8313
+            ],
+            "confidence": 0.8182
+          }
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 107.31,
+          "pred_px": [
+            292.2,
+            19.9
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 5.6,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.2052,
+              0.0,
+              0.2515,
+              0.0552
+            ],
+            "point": [
+              0.2283,
+              0.0276
+            ],
+            "confidence": 0.9902
+          }
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 97.59,
+          "pred_px": [
+            79.5,
+            642.7
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 3.6,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.0462,
+              0.8626,
+              0.078,
+              0.9227
+            ],
+            "point": [
+              0.0621,
+              0.8926
+            ],
+            "confidence": 0.9802
+          }
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 97.62,
+          "pred_px": [
+            400.8,
+            639.5
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 6.5,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.2955,
+              0.8635,
+              0.3308,
+              0.913
+            ],
+            "point": [
+              0.3131,
+              0.8882
+            ],
+            "confidence": 0.862
+          }
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 104.62,
+          "pred_px": [
+            1122.7,
+            145.4
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 7.9,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.8415,
+              0.176,
+              0.9127,
+              0.2279
+            ],
+            "point": [
+              0.8771,
+              0.2019
+            ],
+            "confidence": 0.9958
+          }
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 100.48,
+          "pred_px": [
+            1113.6,
+            662.2
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 8.7,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.7639,
+              0.8832,
+              0.976,
+              0.9562
+            ],
+            "point": [
+              0.87,
+              0.9197
+            ],
+            "confidence": 0.9951
+          }
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 100.71,
+          "pred_px": [
+            1002.4,
+            21.7
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 13.7,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.6944,
+              0.0,
+              0.8718,
+              0.0604
+            ],
+            "point": [
+              0.7831,
+              0.0302
+            ],
+            "confidence": 0.9866
+          }
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 104.32,
+          "pred_px": [
+            1210.1,
+            21.7
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 6.6,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.8987,
+              0.0,
+              0.9921,
+              0.0604
+            ],
+            "point": [
+              0.9454,
+              0.0302
+            ],
+            "confidence": 0.9944
+          }
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 104.85,
+          "pred_px": [
+            1069.7,
+            153.6
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 8.4,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.8204,
+              0.1816,
+              0.851,
+              0.2451
+            ],
+            "point": [
+              0.8357,
+              0.2134
+            ],
+            "confidence": 0.5861
+          }
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 106.65,
+          "pred_px": [
+            1070.1,
+            250.4
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": false,
+          "err_px": 854.3,
+          "raw": {
+            "name": "target",
+            "type": "bbox",
+            "bbox": [
+              0.8205,
+              0.3178,
+              0.8516,
+              0.3779
+            ],
+            "point": [
+              0.836,
+              0.3478
+            ],
+            "confidence": 0.1682
+          }
+        }
+      ]
+    },
+    "holo_31_08b": {
+      "model": "Holo-3.1-0.8B",
+      "repo": "Hcompany/Holo-3.1-0.8B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 1.94,
+      "output_tokens_median": 13,
+      "n_targets": 19,
+      "hit_count": 18,
+      "hit_rate_pct": 94.7,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "small_hit_rate_pct": 100.0,
+      "latency_p50_ms": 230.1,
+      "latency_p95_ms": 249.6,
+      "hz_equiv": 4.3,
+      "median_err_px": 8.1,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 223.3,
+          "output_tokens": 12,
+          "pred_px": [
+            1082.9,
+            22.3
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "{\"x\":846,\"y\":31}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 215.6,
+          "output_tokens": 12,
+          "pred_px": [
+            1148.2,
+            21.6
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 9.8,
+          "raw": "{\"x\":897,\"y\":30}"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 226.5,
+          "output_tokens": 12,
+          "pred_px": [
+            1225.0,
+            18.7
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 3.4,
+          "raw": "{\"x\":957,\"y\":26}"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 216.9,
+          "output_tokens": 12,
+          "pred_px": [
+            102.4,
+            163.4
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 12.1,
+          "raw": "{\"x\":80,\"y\":227}"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 227.7,
+          "output_tokens": 13,
+          "pred_px": [
+            602.9,
+            180.7
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 5.1,
+          "raw": "{\"x\":471,\"y\":251}"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 227.6,
+          "output_tokens": 13,
+          "pred_px": [
+            197.1,
+            105.8
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 4.0,
+          "raw": "{\"x\":154,\"y\":147}"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 231.3,
+          "output_tokens": 13,
+          "pred_px": [
+            268.8,
+            226.8
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 21.7,
+          "raw": "{\"x\":210,\"y\":315}"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 228.0,
+          "output_tokens": 13,
+          "pred_px": [
+            1034.2,
+            187.2
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 8.8,
+          "raw": "{\"x\":808,\"y\":260}"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 230.0,
+          "output_tokens": 13,
+          "pred_px": [
+            1050.9,
+            271.4
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 5.4,
+          "raw": "{\"x\":821,\"y\":377}"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 234.1,
+          "output_tokens": 13,
+          "pred_px": [
+            993.3,
+            588.2
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 5.5,
+          "raw": "{\"x\":776,\"y\":817}"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 223.4,
+          "output_tokens": 11,
+          "pred_px": [
+            -1.0,
+            -1.0
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": false,
+          "err_px": 9999.0,
+          "raw": "Click(215, 30)"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 241.0,
+          "output_tokens": 12,
+          "pred_px": [
+            64.0,
+            641.5
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 14.7,
+          "raw": "{\"x\":50,\"y\":891}"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 255.2,
+          "output_tokens": 13,
+          "pred_px": [
+            396.8,
+            643.7
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 5.2,
+          "raw": "{\"x\":310,\"y\":894}"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 249.6,
+          "output_tokens": 13,
+          "pred_px": [
+            1114.9,
+            136.8
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 8.1,
+          "raw": "{\"x\":871,\"y\":190}"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 239.8,
+          "output_tokens": 13,
+          "pred_px": [
+            1102.1,
+            652.3
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 6.9,
+          "raw": "{\"x\":861,\"y\":906}"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 240.1,
+          "output_tokens": 12,
+          "pred_px": [
+            986.9,
+            22.3
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 28.8,
+          "raw": "{\"x\":771,\"y\":31}"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 242.0,
+          "output_tokens": 12,
+          "pred_px": [
+            1199.4,
+            19.4
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 8.1,
+          "raw": "{\"x\":937,\"y\":27}"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 230.1,
+          "output_tokens": 13,
+          "pred_px": [
+            1058.6,
+            162.0
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 10.8,
+          "raw": "{\"x\":827,\"y\":225}"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 236.2,
+          "output_tokens": 13,
+          "pred_px": [
+            153.6,
+            262.8
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 62.6,
+          "raw": "{\"x\":120,\"y\":365}"
+        }
+      ]
+    },
+    "deixis_08b_bf16": {
+      "model": "Deixis-0.8B",
+      "repo": "eschatialabs/Deixis-0.8B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 1.96,
+      "output_tokens_median": 16,
+      "n_targets": 19,
+      "hit_count": 19,
+      "hit_rate_pct": 100.0,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "small_hit_rate_pct": 100.0,
+      "latency_p50_ms": 256.1,
+      "latency_p95_ms": 275.2,
+      "hz_equiv": 3.9,
+      "median_err_px": 2.1,
+      "false_refusals": 0,
+      "absent_refused": 11,
+      "absent_n": 12,
+      "absent_refusal_pct": 91.7,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 262.3,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1082.9,
+            21.6
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 3.1,
+          "raw": "{\"x\": 846, \"y\": 30}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 264.6,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1157.1,
+            21.6
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 0.9,
+          "raw": "{\"x\": 904, \"y\": 30}"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 256.6,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1223.7,
+            20.9
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 0.9,
+          "raw": "{\"x\": 956, \"y\": 29}"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 246.2,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            110.1,
+            165.6
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 4.6,
+          "raw": "{\"x\": 86, \"y\": 230}"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 256.1,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            606.7,
+            181.4
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 1.4,
+          "raw": "{\"x\": 474, \"y\": 252}"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 256.4,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            199.7,
+            107.3
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 1.3,
+          "raw": "{\"x\": 156, \"y\": 149}"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 277.8,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            280.3,
+            227.5
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 10.3,
+          "raw": "{\"x\": 219, \"y\": 316}"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 275.2,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1040.6,
+            186.5
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 2.8,
+          "raw": "{\"x\": 813, \"y\": 259}"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 264.1,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1054.7,
+            273.6
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 1.4,
+          "raw": "{\"x\": 824, \"y\": 380}"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 251.8,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            997.1,
+            591.1
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 2.1,
+          "raw": "{\"x\": 779, \"y\": 821}"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 247.9,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            290.6,
+            21.6
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "{\"x\": 227, \"y\": 30}"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 238.7,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            76.8,
+            645.1
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 1.5,
+          "raw": "{\"x\": 60, \"y\": 896}"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 249.2,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            407.0,
+            646.6
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 5.7,
+          "raw": "{\"x\": 318, \"y\": 898}"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 256.6,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1121.3,
+            138.2
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 1.8,
+          "raw": "{\"x\": 876, \"y\": 192}"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 256.7,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1105.9,
+            659.5
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 1.5,
+          "raw": "{\"x\": 864, \"y\": 916}"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 246.2,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1011.2,
+            28.1
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 5.0,
+          "raw": "{\"x\": 790, \"y\": 39}"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 245.0,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1204.5,
+            21.6
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 3.9,
+          "raw": "{\"x\": 941, \"y\": 30}"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 251.8,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1068.8,
+            163.4
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 1.6,
+          "raw": "{\"x\": 835, \"y\": 227}"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 250.6,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            224.0,
+            255.6
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 8.2,
+          "raw": "{\"x\": 175, \"y\": 355}"
+        }
+      ],
+      "absent_probes": [
+        {
+          "from_id": "t_close_dot",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 237.1,
+          "raw": "{\"x\": 876, \"y\": 30}"
+        },
+        {
+          "from_id": "t_privacy",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 141.7,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_mic_toggle",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 141.4,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 140.4,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 141.0,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 141.6,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 142.2,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 142.7,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 143.7,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 144.9,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 145.7,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 147.0,
+          "raw": "{\"not_found\": true}"
+        }
+      ]
+    },
+    "holo_31_4b_bf16": {
+      "model": "Holo-3.1-4B",
+      "repo": "Hcompany/Holo-3.1-4B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 9.56,
+      "output_tokens_median": 13,
+      "n_targets": 19,
+      "hit_count": 18,
+      "hit_rate_pct": 94.7,
+      "small_hit_count": 6,
+      "small_n": 7,
+      "small_hit_rate_pct": 85.7,
+      "latency_p50_ms": 321.9,
+      "latency_p95_ms": 347.4,
+      "hz_equiv": 3.11,
+      "median_err_px": 7.7,
+      "false_refusals": 0,
+      "absent_refused": 0,
+      "absent_n": 12,
+      "absent_refusal_pct": 0.0,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 308.9,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            1079.0,
+            17.3
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 8.1,
+          "raw": "{\"x\":843,\"y\":24}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 311.5,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            1155.8,
+            20.2
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 2.5,
+          "raw": "{\"x\":903,\"y\":28}"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 310.2,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            1216.0,
+            21.6
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 7.0,
+          "raw": "{\"x\":950,\"y\":30}"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 325.0,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            128.0,
+            165.6
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 13.5,
+          "raw": "{\"x\":100,\"y\":230}"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 330.7,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            609.3,
+            180.0
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 1.6,
+          "raw": "{\"x\":476,\"y\":250}"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 322.8,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            208.6,
+            108.0
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": false,
+          "err_px": 7.7,
+          "raw": "{\"x\":163,\"y\":150}"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 325.3,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            256.0,
+            225.4
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 34.5,
+          "raw": "{\"x\":200,\"y\":313}"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 321.9,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            1036.8,
+            187.9
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 6.2,
+          "raw": "{\"x\":810,\"y\":261}"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 332.9,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            1054.7,
+            272.2
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 2.9,
+          "raw": "{\"x\":824,\"y\":378}"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 326.5,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            977.9,
+            591.8
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 18.2,
+          "raw": "{\"x\":764,\"y\":822}"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 311.5,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            281.6,
+            21.6
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 6.7,
+          "raw": "{\"x\":220,\"y\":30}"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 314.9,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            79.4,
+            643.7
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 2.7,
+          "raw": "{\"x\":62,\"y\":894}"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 344.1,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            400.6,
+            645.1
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "{\"x\":313,\"y\":896}"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 347.4,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            1113.6,
+            136.8
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 9.3,
+          "raw": "{\"x\":870,\"y\":190}"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 371.2,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            1088.0,
+            656.6
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 18.1,
+          "raw": "{\"x\":850,\"y\":912}"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 312.3,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            972.8,
+            23.8
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 42.7,
+          "raw": "{\"x\":760,\"y\":33}"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 299.2,
+          "output_tokens": 12,
+          "kind": "point",
+          "pred_px": [
+            1190.4,
+            25.9
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 14.3,
+          "raw": "{\"x\":930,\"y\":36}"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 314.1,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            1072.6,
+            165.6
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 4.8,
+          "raw": "{\"x\":838,\"y\":230}"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 308.9,
+          "output_tokens": 13,
+          "kind": "point",
+          "pred_px": [
+            128.0,
+            273.6
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 89.5,
+          "raw": "{\"x\":100,\"y\":380}"
+        }
+      ],
+      "absent_probes": [
+        {
+          "from_id": "t_close_dot",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 278.4,
+          "raw": "{\"x\":18,\"y\":13}"
+        },
+        {
+          "from_id": "t_privacy",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 295.9,
+          "raw": "{\"x\":844,\"y\":31}"
+        },
+        {
+          "from_id": "t_mic_toggle",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 308.0,
+          "raw": "{\"x\":873,\"y\":29}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 330.7,
+          "raw": "{\"x\":420,\"y\":100}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 307.3,
+          "raw": "{\"x\":684,\"y\":10}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 306.6,
+          "raw": "{\"x\":889,\"y\":26}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 299.9,
+          "raw": "{\"x\":200,\"y\":32}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 300.4,
+          "raw": "{\"x\":940,\"y\":30}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 318.7,
+          "raw": "{\"x\":888,\"y\":100}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 306.1,
+          "raw": "{\"x\":200,\"y\":10}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 305.3,
+          "raw": "{\"x\":789,\"y\":36}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "point",
+          "refused": false,
+          "latency_ms": 302.2,
+          "raw": "{\"x\":929,\"y\":34}"
+        }
+      ]
+    },
+    "deixis_4b_bf16": {
+      "model": "Deixis-4B",
+      "repo": "eschatialabs/Deixis-4B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 9.59,
+      "output_tokens_median": 16,
+      "n_targets": 19,
+      "hit_count": 19,
+      "hit_rate_pct": 100.0,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "small_hit_rate_pct": 100.0,
+      "latency_p50_ms": 379.5,
+      "latency_p95_ms": 412.4,
+      "hz_equiv": 2.64,
+      "median_err_px": 1.2,
+      "false_refusals": 0,
+      "absent_refused": 12,
+      "absent_n": 12,
+      "absent_refusal_pct": 100.0,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 367.9,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1085.4,
+            21.6
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 0.6,
+          "raw": "{\"x\": 848, \"y\": 30}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 362.1,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1158.4,
+            21.6
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 0.4,
+          "raw": "{\"x\": 905, \"y\": 30}"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 368.0,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1223.7,
+            20.9
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 0.9,
+          "raw": "{\"x\": 956, \"y\": 29}"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 362.6,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            115.2,
+            164.9
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 0.8,
+          "raw": "{\"x\": 90, \"y\": 229}"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 377.4,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            608.0,
+            180.7
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 0.3,
+          "raw": "{\"x\": 475, \"y\": 251}"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 379.5,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            202.2,
+            107.3
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 1.3,
+          "raw": "{\"x\": 158, \"y\": 149}"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 366.3,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            263.7,
+            225.4
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 26.8,
+          "raw": "{\"x\": 206, \"y\": 313}"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 384.9,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1043.2,
+            187.9
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 0.2,
+          "raw": "{\"x\": 815, \"y\": 261}"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 417.7,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1056.0,
+            274.3
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "{\"x\": 825, \"y\": 381}"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 387.1,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            997.1,
+            591.8
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 1.5,
+          "raw": "{\"x\": 779, \"y\": 822}"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 356.3,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            288.0,
+            21.6
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 1.9,
+          "raw": "{\"x\": 225, \"y\": 30}"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 363.6,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            76.8,
+            646.6
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 1.3,
+          "raw": "{\"x\": 60, \"y\": 898}"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 385.0,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            400.6,
+            645.8
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 0.8,
+          "raw": "{\"x\": 313, \"y\": 897}"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 392.8,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1121.3,
+            136.8
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 1.8,
+          "raw": "{\"x\": 876, \"y\": 190}"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 412.4,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1105.9,
+            657.4
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 0.6,
+          "raw": "{\"x\": 864, \"y\": 913}"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 378.4,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1011.2,
+            24.5
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 4.4,
+          "raw": "{\"x\": 790, \"y\": 34}"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 380.8,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            1203.2,
+            23.8
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 2.3,
+          "raw": "{\"x\": 940, \"y\": 33}"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 397.4,
+          "output_tokens": 16,
+          "kind": "point",
+          "pred_px": [
+            1070.1,
+            161.3
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 1.0,
+          "raw": "{\"x\": 836, \"y\": 224}"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 382.2,
+          "output_tokens": 15,
+          "kind": "point",
+          "pred_px": [
+            69.1,
+            259.2
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 146.7,
+          "raw": "{\"x\": 54, \"y\": 360}"
+        }
+      ],
+      "absent_probes": [
+        {
+          "from_id": "t_close_dot",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 230.1,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_privacy",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 217.2,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_mic_toggle",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 208.0,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 209.5,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 208.4,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 208.2,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 208.9,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 209.1,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 208.8,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_bold",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 212.0,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_search",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 208.5,
+          "raw": "{\"not_found\": true}"
+        },
+        {
+          "from_id": "t_publish",
+          "kind": "not_found",
+          "refused": true,
+          "latency_ms": 212.6,
+          "raw": "{\"not_found\": true}"
+        }
+      ]
+    },
+    "uitars_15_7b": {
+      "model": "UI-TARS-1.5 7B",
+      "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 17.0,
+      "output_tokens_median": 18,
+      "n_targets": 19,
+      "hit_count": 19,
+      "hit_rate_pct": 100.0,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "latency_p50_ms": 394.7,
+      "latency_p95_ms": 409.2,
+      "hz_equiv": 2.53,
+      "median_err_px": 6.7,
+      "uses_pixels": true,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 391.3,
+          "output_tokens": 18,
+          "pred_px": [
+            1093.0,
+            22.0
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 7.0,
+          "raw": "Action: click(point='(1093,22)')"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 393.1,
+          "output_tokens": 18,
+          "pred_px": [
+            1165.0,
+            22.0
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 7.0,
+          "raw": "Action: click(point='(1165,22)')"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 392.7,
+          "output_tokens": 18,
+          "pred_px": [
+            1228.0,
+            22.0
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 5.0,
+          "raw": "Action: click(point='(1228,22)')"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 392.4,
+          "output_tokens": 18,
+          "pred_px": [
+            120.0,
+            165.0
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 5.5,
+          "raw": "Action: click(point='(120,165)')"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 387.5,
+          "output_tokens": 18,
+          "pred_px": [
+            611.0,
+            183.0
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 3.6,
+          "raw": "Action: click(point='(611,183)')"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 394.7,
+          "output_tokens": 18,
+          "pred_px": [
+            200.0,
+            109.0
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 2.2,
+          "raw": "Action: click(point='(200,109)')"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 392.3,
+          "output_tokens": 18,
+          "pred_px": [
+            251.0,
+            227.0
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 39.5,
+          "raw": "Action: click(point='(251,227)')"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 404.7,
+          "output_tokens": 19,
+          "pred_px": [
+            1048.0,
+            190.0
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 5.4,
+          "raw": "Action: click(point='(1048,190)')"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 407.4,
+          "output_tokens": 19,
+          "pred_px": [
+            1060.0,
+            277.0
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 5.4,
+          "raw": "Action: click(point='(1060,277)')"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 402.7,
+          "output_tokens": 19,
+          "pred_px": [
+            1001.0,
+            599.0
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 7.7,
+          "raw": "Action: click(point='(1001,599)')"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 375.2,
+          "output_tokens": 17,
+          "pred_px": [
+            290.0,
+            23.0
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 2.1,
+          "raw": "Action: click(point='(290,23)')"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 334.8,
+          "output_tokens": 13,
+          "pred_px": [
+            75.0,
+            654.0
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 8.5,
+          "raw": "Action: click(point='75,654')"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 341.7,
+          "output_tokens": 14,
+          "pred_px": [
+            404.0,
+            652.0
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 6.5,
+          "raw": "Action: click(point='404,652')"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 409.2,
+          "output_tokens": 19,
+          "pred_px": [
+            1143.0,
+            139.0
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 20.2,
+          "raw": "Action: click(point='(1143,139)')"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 407.7,
+          "output_tokens": 19,
+          "pred_px": [
+            1112.0,
+            664.0
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 8.5,
+          "raw": "Action: click(point='(1112,664)')"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 405.9,
+          "output_tokens": 19,
+          "pred_px": [
+            1026.0,
+            27.0
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 10.6,
+          "raw": "Action: click(start_box='(1026,27)')"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 398.5,
+          "output_tokens": 18,
+          "pred_px": [
+            1211.0,
+            25.0
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 6.3,
+          "raw": "Action: click(point='(1211,25)')"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 410.8,
+          "output_tokens": 19,
+          "pred_px": [
+            1076.0,
+            161.0
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 6.7,
+          "raw": "Action: click(point='(1076,161)')"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 396.2,
+          "output_tokens": 18,
+          "pred_px": [
+            70.0,
+            257.0
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 145.8,
+          "raw": "Action: click(start_box='(70,257)')"
+        }
+      ]
+    },
+    "northcua_nano_9b_fast": {
+      "model": "NorthCUA-Nano 9B (direct-click)",
+      "repo": "beipo-ai/NorthCUA-Nano",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 19.24,
+      "output_tokens_median": 48,
+      "n_targets": 19,
+      "hit_count": 19,
+      "hit_rate_pct": 100.0,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "small_hit_rate_pct": 100.0,
+      "latency_p50_ms": 985.3,
+      "latency_p95_ms": 1062.1,
+      "hz_equiv": 1.01,
+      "median_err_px": 2.5,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 962.2,
+          "output_tokens": 48,
+          "pred_px": [
+            1085.4,
+            22.3
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 1.0,
+          "raw": "{\"x\": 848, \"y\": 31}\n<think>\n\n</think>\n\n{\"x\": 848, \"y\": 31}\n<think>\n\n</think>\n\n{\"x\": 84"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 948.4,
+          "output_tokens": 48,
+          "pred_px": [
+            1155.8,
+            23.8
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": true,
+          "err_px": 3.1,
+          "raw": "```json\n[\n\t{\"x\": 903, \"y\": 33]\n}\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x\": 474, \"y\":"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 988.5,
+          "output_tokens": 48,
+          "pred_px": [
+            1221.1,
+            22.3
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": true,
+          "err_px": 2.1,
+          "raw": "```json\n[\n\t{\"x\": 954, \"y\": 31]\n}\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x\": 954, \"y\":"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 952.5,
+          "output_tokens": 48,
+          "pred_px": [
+            112.6,
+            164.2
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 1.9,
+          "raw": "```json\n[\n  {\"x\": 88, \"y\": 228},\n  {\"x\": 222, \"y\": 228}\n]\n```\n<think>\n\n</think>"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 979.1,
+          "output_tokens": 48,
+          "pred_px": [
+            606.7,
+            181.4
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": true,
+          "err_px": 1.4,
+          "raw": "```json\n[\n  {\"x\": 474, \"y\": 252}\n]\n```\n<think>\n\n</think>\n\n```json\n[\n  {\"x\": 474, \"y"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 1030.1,
+          "output_tokens": 48,
+          "pred_px": [
+            204.8,
+            106.6
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": true,
+          "err_px": 3.8,
+          "raw": "```json\n[\n\t{\"x\": 160, \"y\": 148],\n\t\"button\": \"left\"}\n]\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 1014.8,
+          "output_tokens": 48,
+          "pred_px": [
+            268.8,
+            224.6
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": true,
+          "err_px": 21.7,
+          "raw": "{\"x\": 210, \"y\": 312}\n<think>\n\n</think>\n\n{\"x\": 210, \"y\": 312}\n<think>\n\n</think>\n\n{\"x\":"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 962.3,
+          "output_tokens": 48,
+          "pred_px": [
+            1040.6,
+            187.2
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 2.5,
+          "raw": "{\"x\": 813, \"y\": 260}\n<think>\n\n</think>\n\n{\"x\": 822, \"y\": 383}\n<think>\n\n</think>\n\n{\"x\":"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 970.1,
+          "output_tokens": 48,
+          "pred_px": [
+            1052.2,
+            276.5
+          ],
+          "gt_bbox": [
+            1045,
+            265,
+            1065,
+            285
+          ],
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "```json\n[\n\t{\"x\": 822, \"y\": 384}\n]\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x\": 777, \"y"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 995.1,
+          "output_tokens": 48,
+          "pred_px": [
+            997.1,
+            592.6
+          ],
+          "gt_bbox": [
+            927.3,
+            575,
+            1065.0,
+            611
+          ],
+          "hit": true,
+          "err_px": 1.1,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n779\n<parameter=y>\n823\n</parameter>\n</function>\n</tool_call>\n<function>click>\n<parameter=x>"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 985.3,
+          "output_tokens": 48,
+          "pred_px": [
+            285.4,
+            22.3
+          ],
+          "gt_bbox": [
+            261.0,
+            10,
+            315.0,
+            37
+          ],
+          "hit": true,
+          "err_px": 2.8,
+          "raw": "```json\n[\n\t{\"x\": 223, \"y\": 31]\n}\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x\": 863, \"y\":"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 1062.1,
+          "output_tokens": 48,
+          "pred_px": [
+            79.4,
+            646.6
+          ],
+          "gt_bbox": [
+            61,
+            629,
+            95,
+            663
+          ],
+          "hit": true,
+          "err_px": 1.5,
+          "raw": "{\"x\": 62, \"y\": 898}\n<think>\n\n</think>\n\n{\"x\": 864, \"y\": 914}\n<think>\n\n</think>\n\n{\"x\": 8"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 991.9,
+          "output_tokens": 48,
+          "pred_px": [
+            401.9,
+            646.6
+          ],
+          "gt_bbox": [
+            392.4,
+            637,
+            410.4,
+            655
+          ],
+          "hit": true,
+          "err_px": 0.8,
+          "raw": "```json\n[\n\t{\"x\": 314, \"y\": 898}]\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x\": 691, \"y\":"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 1058.7,
+          "output_tokens": 48,
+          "pred_px": [
+            1121.3,
+            135.4
+          ],
+          "gt_bbox": [
+            1073.5,
+            123,
+            1172.3,
+            152
+          ],
+          "hit": true,
+          "err_px": 2.7,
+          "raw": "```json\n[\n\t{\"x\": 876, \"y\": 188]\n}\n```\n<think>\n\n</think>\n\n```json\n[\n\t{\"x\": 876, \"y"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 985.0,
+          "output_tokens": 48,
+          "pred_px": [
+            1108.5,
+            658.1
+          ],
+          "gt_bbox": [
+            975,
+            639,
+            1237,
+            677
+          ],
+          "hit": true,
+          "err_px": 2.5,
+          "raw": "{\"x\": 866, \"y\": 914}\n<think>\n\n</think>\n\n{\"x\": 866, \"y\": 914}\n</think>\n\n{\"x\": 86"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 962.3,
+          "output_tokens": 48,
+          "pred_px": [
+            1015.0,
+            26.6
+          ],
+          "gt_bbox": [
+            895.5,
+            8.5,
+            1135.5,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "```json\n[{\"x\": 793, \"y\": 37}]\n```\n<think>\n\n</think>\n\n```json\n[{\"x\": 833, \"y\": 158}]"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 981.4,
+          "output_tokens": 48,
+          "pred_px": [
+            1204.5,
+            26.6
+          ],
+          "gt_bbox": [
+            1149.5,
+            8.5,
+            1260.0,
+            42.5
+          ],
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n941>\n<parameter=y>\n37>\n</parameter>\n</function>\n</tool_call>\n<think>\n\n</think>\n\n<tool_call>\n<function>click"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 1055.0,
+          "output_tokens": 48,
+          "pred_px": [
+            1066.2,
+            162.7
+          ],
+          "gt_bbox": [
+            1058.4,
+            151,
+            1080.4,
+            173
+          ],
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "```json\n[{\"x\": 833, \"y\": 226}, {\"x\": 833, \"y\": 292}, {\"x\": 833, \"y\":"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 1069.0,
+          "output_tokens": 48,
+          "pred_px": [
+            65.3,
+            256.3
+          ],
+          "gt_bbox": [
+            0,
+            232.5,
+            431.7,
+            279.5
+          ],
+          "hit": true,
+          "err_px": 150.5,
+          "raw": "```json\n[{\"x\": 51, \"y\": 356}]\n```\n<think>\n\n</think>\n\n```json\n[{\"x\": 833, \"y\": 356}]"
+        }
+      ]
+    },
+    "northcua_nano_9b_clean": {
+      "model": "NorthCUA-Nano 9B (direct-click)",
+      "repo": "beipo-ai/NorthCUA-Nano",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 19.23,
+      "output_tokens_median": 32,
+      "n_targets": 19,
+      "hit_count": 18,
+      "hit_rate_pct": 94.7,
+      "small_hit_count": 7,
+      "small_n": 7,
+      "latency_p50_ms": 704.4,
+      "latency_p95_ms": 799.3,
+      "hz_equiv": 1.42,
+      "median_err_px": 2.2,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 364.1,
+          "output_tokens": 12,
+          "hit": true,
+          "err_px": 2.3,
+          "raw": "{\"x\":848,\"y\":33}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 429.4,
+          "output_tokens": 15,
+          "hit": true,
+          "err_px": 3.1,
+          "raw": "{\"x\": 903, \"y\": 33}"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 704.4,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 1.1,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n956\n<parameter=y>\n31\n</parameter>\n</function>"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 702.6,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 32.6,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n64\n</parameter>\n<parameter=y>\n228\n</parameter>"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 396.1,
+          "output_tokens": 13,
+          "hit": true,
+          "err_px": 0.4,
+          "raw": "{\"x\":475,\"y\":252}"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 490.8,
+          "output_tokens": 20,
+          "hit": true,
+          "err_px": 3.8,
+          "raw": "```json\n[{\"x\":160,\"y\":149}]\n```"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 572.0,
+          "output_tokens": 23,
+          "hit": true,
+          "err_px": 21.7,
+          "raw": "```json\n[{\"x\": 210, \"y\": 314}]\n```"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 744.0,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 1.3,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n814\n</parameter>\n<parameter=y>\n260\n</parameter"
+        },
+        {
+          "id": "t_confirm_chk",
+          "size_bucket": "small",
+          "latency_ms": 740.1,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n822\n</parameter>\n<parameter=y>\n384\n</parameter"
+        },
+        {
+          "id": "t_save_changes",
+          "size_bucket": "medium",
+          "latency_ms": 752.1,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 1.1,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n779\n<parameter=y>\n824\n</parameter>\n</function"
+        },
+        {
+          "id": "t_color_tab",
+          "size_bucket": "medium",
+          "latency_ms": 806.2,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 1.2,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n225\n<parameter=y>\n31\n</parameter>\n</function>"
+        },
+        {
+          "id": "t_play_btn",
+          "size_bucket": "medium",
+          "latency_ms": 799.3,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 1.3,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n60\n</parameter>\n<parameter=y>\n898\n</parameter>"
+        },
+        {
+          "id": "t_scrubber",
+          "size_bucket": "small",
+          "latency_ms": 768.5,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 1.4,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n314\n</parameter>\n<parameter=y>\n899\n</parameter"
+        },
+        {
+          "id": "t_1080p",
+          "size_bucket": "medium",
+          "latency_ms": 767.7,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 2.2,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n876\n<parameter=y>\n189\n</parameter>\n</function"
+        },
+        {
+          "id": "t_render_clip",
+          "size_bucket": "medium",
+          "latency_ms": 757.7,
+          "output_tokens": 32,
+          "hit": true,
+          "err_px": 2.5,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n866\n<parameter=y>\n914\n</parameter>\n</function"
+        },
+        {
+          "id": "t_file_search",
+          "size_bucket": "medium",
+          "latency_ms": 543.5,
+          "output_tokens": 22,
+          "hit": true,
+          "err_px": 0.6,
+          "raw": "```json\n[{\"x\": 793, \"y\": 36}]\n```"
+        },
+        {
+          "id": "t_new_folder",
+          "size_bucket": "medium",
+          "latency_ms": 409.0,
+          "output_tokens": 15,
+          "hit": true,
+          "err_px": 1.6,
+          "raw": "{\"x\": 940, \"y\": 36}"
+        },
+        {
+          "id": "t_eval_menu",
+          "size_bucket": "small",
+          "latency_ms": 554.1,
+          "output_tokens": 23,
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "```json\n[{\"x\": 833, \"y\": 224}]\n```"
+        },
+        {
+          "id": "t_train_py",
+          "size_bucket": "medium",
+          "latency_ms": 780.8,
+          "output_tokens": 32,
+          "hit": false,
+          "err_px": 850.4,
+          "raw": "<tool_call>\n<function>click>\n<parameter=x>\n833\n</parameter>\n<parameter=y>\n356\n</parameter"
+        }
+      ]
+    },
+    "northcua_nano_9b_think": {
+      "model": "NorthCUA-Nano 9B (thinking)",
+      "repo": "beipo-ai/NorthCUA-Nano",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 19.24,
+      "output_tokens_median": 113,
+      "n_targets": 8,
+      "hit_count": 2,
+      "hit_rate_pct": 25.0,
+      "small_hit_count": 1,
+      "small_n": 4,
+      "small_hit_rate_pct": 25.0,
+      "latency_p50_ms": 2149.8,
+      "latency_p95_ms": 3090.3,
+      "hz_equiv": 0.47,
+      "median_err_px": 614.4,
+      "per_target": [
+        {
+          "id": "t_bold",
+          "size_bucket": "small",
+          "latency_ms": 1117.5,
+          "output_tokens": 59,
+          "pred_px": [
+            2083.8,
+            25.2
+          ],
+          "gt_bbox": [
+            1074,
+            9.5,
+            1098,
+            33.5
+          ],
+          "hit": false,
+          "err_px": 997.8,
+          "raw": "The screenshot shows a toolbar at the top with formatting icons: B, I, and a search icon. The B icon is at approximately x=1628, y=35.\n</think>\n\n{\"x\": 1628, \"y\": 35}"
+        },
+        {
+          "id": "t_search",
+          "size_bucket": "small",
+          "latency_ms": 1293.7,
+          "output_tokens": 67,
+          "pred_px": [
+            2220.8,
+            25.2
+          ],
+          "gt_bbox": [
+            1146,
+            9.5,
+            1170,
+            33.5
+          ],
+          "hit": false,
+          "err_px": 1062.8,
+          "raw": "The user wants me to click the magnifying glass search icon in the top bar. Looking at the top right, there's a search icon at approximately x=1735, y=35. Let me click it.\n</think>\n\n{\"x\": 1735, \"y\": 3"
+        },
+        {
+          "id": "t_publish",
+          "size_bucket": "medium",
+          "latency_ms": 1401.7,
+          "output_tokens": 65,
+          "pred_px": [
+            2348.8,
+            25.2
+          ],
+          "gt_bbox": [
+            1182,
+            6.5,
+            1264,
+            36.5
+          ],
+          "hit": false,
+          "err_px": 1125.8,
+          "raw": "The user wants me to click the blue 'Publish' button in the top right. Let me identify its coordinates. The button is at approximately x=1835, y=35. Let me click it.\n</think>\n\n{\"x\": 1835, \"y\": 35}"
+        },
+        {
+          "id": "t_benchmarks",
+          "size_bucket": "medium",
+          "latency_ms": 2968.5,
+          "output_tokens": 161,
+          "pred_px": [
+            157.4,
+            174.2
+          ],
+          "gt_bbox": [
+            16,
+            150,
+            213,
+            179
+          ],
+          "hit": true,
+          "err_px": 44.0,
+          "raw": "The user wants me to click 'Benchmarks.md' in the left sidebar. I need to identify its coordinates. Looking at the screenshot, the sidebar shows:\n- Workspace (y≈98)\n- Overview (y≈145)\n- Release Plan.m"
+        },
+        {
+          "id": "t_reset",
+          "size_bucket": "medium",
+          "latency_ms": 4746.4,
+          "output_tokens": 256,
+          "pred_px": [
+            -1.0,
+            -1.0
+          ],
+          "gt_bbox": [
+            553,
+            165,
+            663.0,
+            197
+          ],
+          "hit": false,
+          "err_px": 9999.0,
+          "raw": "We need answer user? They gave image and instruction \"Return JSON: {\"x\": <int>, \"y\": <int>}\" likely click coordinate? Need infer task: We are GUI grounding assistant. User message includes image and m"
+        },
+        {
+          "id": "t_close_dot",
+          "size_bucket": "small",
+          "latency_ms": 3090.3,
+          "output_tokens": 171,
+          "pred_px": [
+            395.5,
+            118.1
+          ],
+          "gt_bbox": [
+            195,
+            101,
+            207,
+            113
+          ],
+          "hit": false,
+          "err_px": 194.8,
+          "raw": "The user wants me to click the small red window close circle in the top-left corner of the Settings window. Looking at the image, there are three circles at the top-left of the window: red (x≈309, y≈1"
+        },
+        {
+          "id": "t_privacy",
+          "size_bucket": "medium",
+          "latency_ms": 2897.8,
+          "output_tokens": 159,
+          "pred_px": [
+            521.0,
+            243.4
+          ],
+          "gt_bbox": [
+            195,
+            209,
+            386,
+            243
+          ],
+          "hit": false,
+          "err_px": 231.1,
+          "raw": "We need answer user? They gave image and instruction \"Click 'Privacy & Safety' in the Settings sidebar\". Need output JSON coordinates. Need inspect image. We have screenshot 1920x1080. Settings window"
+        },
+        {
+          "id": "t_mic_toggle",
+          "size_bucket": "small",
+          "latency_ms": 953.0,
+          "output_tokens": 44,
+          "pred_px": [
+            1041.9,
+            185.0
+          ],
+          "gt_bbox": [
+            1021,
+            176,
+            1065,
+            200
+          ],
+          "hit": true,
+          "err_px": 3.2,
+          "raw": "The toggle switch next to \"Local streaming microphone\" is at approximately (1563, 278).\n</think>\n\n{\"x\": 814, \"y\": 257}"
+        }
+      ]
+    }
+  }
+}
