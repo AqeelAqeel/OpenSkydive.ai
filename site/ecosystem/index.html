@@ -498,6 +498,17 @@
             <p class="caveat">Running locally removes the network trip. The default loop still waits for a decision on each screenshot, often <span class="rate">1–5&nbsp;s</span> per click. A continuous motor can adjust the cursor while the model thinks.</p>
           </article>
 
+          <article id="gliderun" data-cat="runtimes" data-weights="false" data-os="macos windows linux">
+            <div class="project-heading">
+              <h3>Gliderun</h3>
+              <span class="project-type">Voice app (bring your own AI)</span>
+            </div>
+            <div class="attribution">ml-rust <span>Apache 2.0</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>Gliderun takes voice or text on macOS, Windows and Linux. It can transcribe speech locally with Whisper and use Smart Turn v3 to wait through a pause. AXP-CU combines screenshots, OCR and accessibility data to find controls. You can switch between local and hosted models without changing approval rules.</p>
+            <div class="sources"><a href="https://github.com/ml-rust/gliderun">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <p class="caveat">You supply the planning model. Gliderun acts in turns, so it cannot continuously steer the pointer from live video.</p>
+          </article>
+
           <div class="group-label" id="runners">Low-latency capture and actuation runtimes</div>
 
           <article id="deskdive" data-cat="runtimes" data-weights="false" data-os="linux macos windows">

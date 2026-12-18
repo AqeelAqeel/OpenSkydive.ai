@@ -441,6 +441,31 @@
       "mode": "turn-based"
     },
     {
+      "id": "gliderun",
+      "name": "Gliderun",
+      "layer": "harness",
+      "category": "runtimes",
+      "creator": "ml-rust",
+      "license": "Apache-2.0",
+      "open_weights": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "date": "2026-12-18",
+      "summary": "Gliderun takes voice or text on macOS, Windows and Linux. It can transcribe speech locally with Whisper and use Smart Turn v3 to wait through a pause. AXP-CU combines screenshots, OCR and accessibility data to find controls. You can switch between local and hosted models without changing approval rules.",
+      "caveat": "You supply the planning model. Gliderun acts in turns, so it cannot continuously steer the pointer from live video.",
+      "links": {
+        "github": "https://github.com/ml-rust/gliderun"
+      },
+      "ships_weights": false,
+      "open_model": false,
+      "downloadable": true,
+      "mode": "turn-based",
+      "github_stars": 3
+    },
+    {
       "id": "deskdive",
       "name": "DeskDive",
       "layer": "harness",
