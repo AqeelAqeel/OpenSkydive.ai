@@ -658,6 +658,42 @@
       "text_pct": 51.6,
       "icon_pct": 18.4,
       "p50_ms": 866.3
+    },
+    "Holo-3.1-0.8B (Q8_0 GGUF)": {
+      "model": "Holo-3.1-0.8B (Q8_0 GGUF)",
+      "repo": "mradermacher/Holo-3.1-0.8B-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 1.93,
+      "overall_pct": 27.0,
+      "hits": "27/100",
+      "text_pct": 37.1,
+      "icon_pct": 10.5,
+      "p50_ms": 187.0
+    },
+    "GUI-Owl-1.5-2B (Q8_0 GGUF)": {
+      "model": "GUI-Owl-1.5-2B (Q8_0 GGUF)",
+      "repo": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 4.14,
+      "overall_pct": 29.0,
+      "hits": "29/100",
+      "text_pct": 35.5,
+      "icon_pct": 18.4,
+      "p50_ms": 417.1
+    },
+    "GUI-Owl-1.5-4B (Q8_0 GGUF)": {
+      "model": "GUI-Owl-1.5-4B (Q8_0 GGUF)",
+      "repo": "mradermacher/GUI-Owl-1.5-4B-Instruct-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 6.73,
+      "overall_pct": 40.0,
+      "hits": "40/100",
+      "text_pct": 45.2,
+      "icon_pct": 31.6,
+      "p50_ms": 568.0
     }
   }
 }
