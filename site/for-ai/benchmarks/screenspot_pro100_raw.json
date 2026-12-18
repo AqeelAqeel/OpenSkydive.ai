@@ -562,6 +562,42 @@
       "text_pct": 54.8,
       "icon_pct": 23.7,
       "p50_ms": 1979.7
+    },
+    "Holo2-4B (Q8_0 GGUF)": {
+      "model": "Holo2-4B (Q8_0 GGUF)",
+      "repo": "mradermacher/Holo2-4B-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 6.73,
+      "overall_pct": 42.0,
+      "hits": "42/100",
+      "text_pct": 51.6,
+      "icon_pct": 26.3,
+      "p50_ms": 545.9
+    },
+    "Holo-3.1-4B (Q8_0 GGUF)": {
+      "model": "Holo-3.1-4B (Q8_0 GGUF)",
+      "repo": "mradermacher/Holo-3.1-4B-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 5.96,
+      "overall_pct": 43.0,
+      "hits": "43/100",
+      "text_pct": 59.7,
+      "icon_pct": 15.8,
+      "p50_ms": 452.6
+    },
+    "Holo-3.1-9B (Q8_0 GGUF)": {
+      "model": "Holo-3.1-9B (Q8_0 GGUF)",
+      "repo": "mradermacher/Holo-3.1-9B-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 9.96,
+      "overall_pct": 56.0,
+      "hits": "56/100",
+      "text_pct": 64.5,
+      "icon_pct": 42.1,
+      "p50_ms": 625.2
     }
   }
 }
