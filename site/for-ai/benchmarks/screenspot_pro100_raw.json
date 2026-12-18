@@ -440,6 +440,18 @@
       "icon_pct": 2.6,
       "p50_ms": 402.7,
       "p95_ms": 420.2
+    },
+    "MAI-UI-8B (1080p)": {
+      "model": "MAI-UI-8B (1080p)",
+      "repo": "Tongyi-MAI/MAI-UI-8B",
+      "runtime": "PyTorch SDPA bf16",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 18.09,
+      "overall_pct": 41.0,
+      "hits": "41/100",
+      "text_pct": 54.8,
+      "icon_pct": 18.4,
+      "p50_ms": 8439.5
     }
   }
 }

@@ -1805,6 +1805,38 @@
         "absent_refused": "45/50",
         "click_p50_ms": 395.9,
         "all_p50_ms": 365.2
+      },
+      "Deixis-4B-Games": {
+        "model": "Deixis-4B-Games",
+        "repo": "eschatialabs/Deixis-4B-Games",
+        "runtime": "PyTorch SDPA bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 9.94,
+        "click_acc_pct": 66.0,
+        "click_hits": "33/50",
+        "false_refusal_pct": 8.0,
+        "drag_acc_pct": 46.0,
+        "drag_hits": "23/50",
+        "absent_refusal_pct": 78.0,
+        "absent_refused": "39/50",
+        "click_p50_ms": 420.6,
+        "all_p50_ms": 430.0
+      },
+      "Deixis-0.8B-Games": {
+        "model": "Deixis-0.8B-Games",
+        "repo": "eschatialabs/Deixis-0.8B-Games",
+        "runtime": "PyTorch SDPA bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 2.13,
+        "click_acc_pct": 48.0,
+        "click_hits": "24/50",
+        "false_refusal_pct": 8.0,
+        "drag_acc_pct": 16.0,
+        "drag_hits": "8/50",
+        "absent_refusal_pct": 78.0,
+        "absent_refused": "39/50",
+        "click_p50_ms": 423.1,
+        "all_p50_ms": 443.7
       }
     }
   },
@@ -2251,6 +2283,18 @@
         "icon_pct": 2.6,
         "p50_ms": 402.7,
         "p95_ms": 420.2
+      },
+      "MAI-UI-8B (1080p)": {
+        "model": "MAI-UI-8B (1080p)",
+        "repo": "Tongyi-MAI/MAI-UI-8B",
+        "runtime": "PyTorch SDPA bf16",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "vram_gb": 18.09,
+        "overall_pct": 41.0,
+        "hits": "41/100",
+        "text_pct": 54.8,
+        "icon_pct": 18.4,
+        "p50_ms": 8439.5
       }
     }
   },

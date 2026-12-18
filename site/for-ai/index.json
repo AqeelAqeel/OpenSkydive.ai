@@ -27,8 +27,8 @@
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 79775,
-      "sha256": "da00a954189ba80e9762ae6bda01a73293828720a23d9ba8f83657ebf3d4bc47",
+      "bytes": 81258,
+      "sha256": "39a92a460c4cb3f0fa6a542cdb2aba43f0d1bcfe54e6987eda501661f668f449",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
     },
     {
@@ -59,8 +59,8 @@
       "path": "/for-ai/benchmarks/deixisbench_en150_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/deixisbench_en150_raw.json",
       "media_type": "application/json",
-      "bytes": 7375,
-      "sha256": "986a4c81302c463b408169e5ea63767e735b6a9150daf29aa1364433e458f108",
+      "bytes": 8406,
+      "sha256": "d17e9306ba34dd0e6ce22a4a9613436fc0ff46445595bf5e6213b9c87e1ee114",
       "description": "DeixisBench EN150 raw results: 9 models (5 PyTorch bf16 + 4 CUDA Q8_0 GGUF) x 150 click, drag, and absent-target refusal trials on one RTX PRO 6000."
     },
     {
@@ -75,8 +75,8 @@
       "path": "/for-ai/benchmarks/screenspot_pro100_raw.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/screenspot_pro100_raw.json",
       "media_type": "application/json",
-      "bytes": 12250,
-      "sha256": "04f65eb6345ba40c0ab937553ee10187d54ddfabcc22425503e704b79fe16ef0",
+      "bytes": 12614,
+      "sha256": "984f4051b33db7ab2ee09f7c8986b3393d08b9a557c71344fdb2137713b04b6b",
       "description": "ScreenSpot-Pro-100 raw results: 21 models (native bf16, 1280px Q8_0 GGUF, and 2-look zoomed crop) x 100 pro-app 4K/CAD/IDE controls on one RTX PRO 6000."
     },
     {
