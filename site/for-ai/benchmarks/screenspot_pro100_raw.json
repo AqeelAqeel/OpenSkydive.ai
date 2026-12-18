@@ -634,6 +634,30 @@
       "text_pct": 48.4,
       "icon_pct": 26.3,
       "p50_ms": 533.5
+    },
+    "GUI-Owl-1.5-8B (Q8_0 GGUF)": {
+      "model": "GUI-Owl-1.5-8B (Q8_0 GGUF)",
+      "repo": "mradermacher/GUI-Owl-1.5-8B-Instruct-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 10.66,
+      "overall_pct": 42.0,
+      "hits": "42/100",
+      "text_pct": 50.0,
+      "icon_pct": 28.9,
+      "p50_ms": 855.1
+    },
+    "MAI-UI-8B (Q8_0 GGUF)": {
+      "model": "MAI-UI-8B (Q8_0 GGUF)",
+      "repo": "mradermacher/MAI-UI-8B-GGUF",
+      "runtime": "llama.cpp CUDA GGUF",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 10.66,
+      "overall_pct": 39.0,
+      "hits": "39/100",
+      "text_pct": 51.6,
+      "icon_pct": 18.4,
+      "p50_ms": 866.3
     }
   }
 }
