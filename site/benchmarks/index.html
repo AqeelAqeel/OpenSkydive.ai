@@ -353,7 +353,7 @@
           </div>
           <svg class="plot" role="img" aria-labelledby="osworld-title osworld-desc">
             <title id="osworld-title">OSWorld success by step latency in milliseconds</title>
-            <desc id="osworld-desc">OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 29.2% at 160.3 ms. UI-TARS-1.5 7B, 27.4% at 394.7 ms. OpenCUA-72B, 45% at ~2 s+. Holo-3.1 agent, 74.2% at ~2.5 s+. NorthCUA-Nano 9B (thinking), 78.9% at 2,150 ms. DeepSeek-V4.1-Flash (agentic), 83.3% at ~1.58 s.</desc>
+            <desc id="osworld-desc">OpenSkydive-9B v0.2 (Frontier 3-Lane), 40.0% at 125.4 ms (33.3% plain at 149.5 ms; v0.1 was 29.2% at 160.3 ms). UI-TARS-1.5 7B, 27.4% at 394.7 ms. OpenCUA-72B, 45% at ~2 s+. Holo-3.1 agent, 74.2% at ~2.5 s+. NorthCUA-Nano 9B (thinking), 78.9% at 2,150 ms. DeepSeek-V4.1-Flash (agentic), 83.3% at ~1.58 s.</desc>
             <rect class="zone" height="100%"/>
             <g class="y-tick" style="--rate:100"><line x2="100%"/><text x="-9" dy=".34em">100%</text></g>
             <g class="y-tick" style="--rate:80"><line x2="100%"/><text x="-9" dy=".34em">80%</text></g>
@@ -372,12 +372,12 @@
               <line y2="100%"/>
               <text x="9" y="0" dy="-12">200 ms · 5 Hz live</text>
             </g>
-            <g class="sample sky" style="--time:160.3;--rate:29.2">
-              <title>OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 29.2% at 160.3 ms</title>
+            <g class="sample sky" style="--time:125.4;--rate:40.0">
+              <title>OpenSkydive-9B v0.2 (Frontier 3-Lane), 40.0% (24/60) at 125.4 ms; 33.3% same-harness plain at 149.5 ms</title>
               <line class="leader" x2="1" y2="1"/>
               <circle r="7"/>
               <g class="label">
-                <text>OpenSkydive-9B v0.1</text><text y="1.28em">29.2% · 160 ms (6.2 Hz)</text>
+                <text>OpenSkydive-9B v0.2</text><text y="1.28em">40.0% · 125 ms (8.0 Hz)</text>
               </g>
             </g>
             <g class="sample tars" style="--time:394.7;--rate:27.4">
@@ -424,7 +424,7 @@
           <div class="time-title"><span>← Faster</span>Step latency (ms, log scale)<span>Slower →</span></div>
         </div>
         <figcaption>
-          <p>Splits and clocks vary across published reports. OpenSkydive ran a paired 60-task holdout (17.5/60) with an async DeepSeek planner (~1.58&nbsp;s/reply). UI-TARS-1.5 7B (open), OpenCUA-72B, Holo-3.1 and NorthCUA-Nano use full OSWorld. DeepSeek-V4.1-Flash uses OSWorld V2.1 offline (82 tasks). OpenSkydive, UI-TARS and NorthCUA step times were measured on the same RTX PRO 6000.</p>
+          <p>Splits and clocks vary across published reports. OpenSkydive-9B v0.2 ran a sealed 60-task holdout across all 10 domains (0 infra errors): <strong>40.0% (24/60)</strong> at 125.4&nbsp;ms with the Frontier 3-Lane Stack and <strong>33.3% (20/60)</strong> at 149.5&nbsp;ms on the same plain planner where v0.1 averaged 29.2% (17.5/60). UI-TARS-1.5 7B (open), OpenCUA-72B, Holo-3.1 and NorthCUA-Nano use full OSWorld. DeepSeek-V4.1-Flash uses OSWorld V2.1 offline (82 tasks).</p>
           <p>Single-click models (Swooplet-Omni-2B, Valen-1.5, Holo-3.1 0.8B) and bare mouse actuators (Dexter-1) do not run full OSWorld alone and appear in the <a href="#single-step">single-interaction charts below</a>.</p>
         </figcaption>
       </figure>
@@ -443,7 +443,7 @@
             </div>
             <svg class="plot" role="img" aria-labelledby="widget-title widget-desc">
               <title id="widget-title">Success by mean time per widget in seconds</title>
-              <desc id="widget-desc">Human baseline, 100% at 4.8 s. OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 65.6% at 8.29 s. Dexter-1 0.8B + gpt-6.2-sol, 98.9% at 9.1 s. Browser-Use (gemini-3-flash), 95.2% at 46.2 s.</desc>
+              <desc id="widget-desc">Human baseline, 100% at 4.8 s. OpenSkydive-9B v0.2 + DeepSeek-V4.1-Flash, 76.0% (73/96) at 5.46 s median (up from v0.1 65.6% at 15.47 s median). Dexter-1 0.8B + gpt-6.2-sol, 98.9% at 9.1 s. Browser-Use (gemini-3-flash), 95.2% at 46.2 s.</desc>
               <g class="y-tick" style="--rate:100"><line x2="100%"/><text x="-9" dy=".34em">100%</text></g>
               <g class="y-tick" style="--rate:90"><line x2="100%"/><text x="-9" dy=".34em">90%</text></g>
               <g class="y-tick" style="--rate:80"><line x2="100%"/><text x="-9" dy=".34em">80%</text></g>
@@ -463,12 +463,12 @@
                   <text>Human · 100% · 4.8 s</text>
                 </g>
               </g>
-              <g class="sample sky" style="--time:8.29;--rate:65.6">
-                <title>OpenSkydive-9B v0.1 + DeepSeek-V4.1-Flash, 65.6% at 8.29 s</title>
+              <g class="sample sky" style="--time:5.46;--rate:76.0">
+                <title>OpenSkydive-9B v0.2 + DeepSeek-V4.1-Flash, 76.0% (73/96) at 5.46 s median</title>
                 <line class="leader" x2="1" y2="1"/>
                 <circle r="7"/>
                 <g class="label">
-                  <text>OpenSkydive-9B v0.1 + DeepSeek</text><text y="1.28em">65.6% (63/96) · 8.29 s</text>
+                  <text>OpenSkydive-9B v0.2 + DeepSeek</text><text y="1.28em">76.0% (73/96) · 5.46 s med</text>
                 </g>
               </g>
               <g class="sample dexter" style="--time:9.1;--rate:98.9">
@@ -992,13 +992,13 @@
             <td role="cell" class="scope">Three homing passes hit 18/19. Compute only, excluding speech, planning, capture and input overhead.</td>
           </tr>
           <tr role="row" class="motor">
-            <th role="rowheader" scope="row"><strong>OpenSkydive-9B</strong> · <span>160.3&nbsp;ms/step</span> <small>×N&nbsp;live</small></th>
+            <th role="rowheader" scope="row"><strong>OpenSkydive-9B v0.2</strong> · <span>111.7–129.6&nbsp;ms</span> <small>×N&nbsp;live</small></th>
             <td role="cell" data-stage="Hear" class="stage"><span class="sr">Excluded</span></td>
             <td role="cell" data-stage="Plan" class="stage"><span class="sr">Excluded</span></td>
             <td role="cell" data-stage="See" class="stage"><span class="sr">Excluded</span></td>
             <td role="cell" data-stage="Aim" class="stage on first last"><span class="sr">Included</span></td>
             <td role="cell" data-stage="Act" class="stage"><span class="sr">Excluded</span></td>
-            <td role="cell" class="scope">One 6.24&nbsp;Hz motor pass. Desktop tasks also use an async planner (~1.58&nbsp;s/reply).</td>
+            <td role="cell" class="scope">One Dense K=880 motor pass (9.0&nbsp;Hz action-only, 7.7&nbsp;Hz reasoning). Desktop tasks also run an async planner in parallel.</td>
           </tr>
           <tr role="row" class="neutral">
             <th role="rowheader" scope="row">SGLive · <span>1.33&nbsp;s</span></th>

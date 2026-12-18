@@ -4,7 +4,7 @@ Public website, open ecosystem directory, same-GPU benchmarks, and raw `/for-ai/
 
 - **Live site:** https://openskydive.ai
 - **Model code & harness:** https://github.com/approximatelabs/OpenSkydive
-- **Open weights (Hugging Face):** https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha
+- **Open weights (Hugging Face):** https://huggingface.co/approximatelabs/OpenSkydive-9B-preview
 - **Community:** https://discord.gg/c8BhwSZxCK
 
 Pull requests for UI improvements, responsive/accessibility fixes, new ecosystem entries, corrections, and reproducible benchmark additions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

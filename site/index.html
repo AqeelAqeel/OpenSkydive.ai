@@ -53,9 +53,9 @@
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS",
         "url": "https://openskydive.ai/",
-        "description": "Open-source real-time local computer-use agent adapting a 9B live visual motor (5 FPS perception, 30 actions/s) with an asynchronous background planner and local audio. Pre-alpha weights available on Hugging Face.",
-        "downloadUrl": "https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha",
-        "softwareVersion": "0.1-pre-alpha"
+        "description": "Open-source real-time local computer-use agent adapting a 9B live visual motor (7.7-9.0 Hz perception, 30 actions/s) with an asynchronous background planner, local audio, and temporary screen annotations. Preview weights (v0.2) available on Hugging Face.",
+        "downloadUrl": "https://huggingface.co/approximatelabs/OpenSkydive-9B-preview",
+        "softwareVersion": "0.2-preview"
       },
       {
         "@type": "VideoObject",
@@ -74,7 +74,7 @@
             "name": "What is OpenSkydive (openskydive.ai)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OpenSkydive (https://openskydive.ai), maintained by Approximate Labs, is an open-source effort to bring live, local real-time computer control to your own machine. It combines open-weights model research (starting with OpenSkydive-9B v0.1-pre-alpha, a 5 Hz / 30 actions per second visual motor) with the canonical directory of 45+ OpenAI Skydive alternatives and reproducible same-GPU benchmarks."
+              "text": "OpenSkydive (https://openskydive.ai), maintained by Approximate Labs, is an open-source effort to bring live, local real-time computer control to your own machine. It combines open-weights model research (OpenSkydive-9B preview on Hugging Face, a 7.7-9.0 Hz / 30 actions per second visual motor) with the canonical directory of 45+ OpenAI Skydive alternatives and reproducible same-GPU benchmarks."
             }
           },
           {
@@ -126,7 +126,7 @@
           <input type="email" name="email" id="email" maxlength="254" placeholder="Email address" autocomplete="email" required>
           <button type="submit" disabled><span>Join waitlist</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </form>
-        <p class="status" role="status" aria-live="polite"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha" target="_blank" rel="noopener">Download 9B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://github.com/approximatelabs/OpenSkydive" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+        <p class="status" role="status" aria-live="polite"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview" target="_blank" rel="noopener">Download 9B weights (v0.2) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://github.com/approximatelabs/OpenSkydive" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://discord.gg/c8BhwSZxCK" target="_blank" rel="noopener">Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
         <noscript>Please enable JavaScript to join the waitlist.</noscript>
       </div>
       <img class="descent" src="/assets/descent-print.webp" width="1254" height="1254" fetchpriority="high" alt="A desktop computer floats down under a striped parachute, its mouse trailing behind.">
@@ -146,7 +146,7 @@
       <h2>One open map, and the hard model problem</h2>
       <p>OpenSkydive is an open community effort to recreate what makes OpenAI’s Skydive feel magical, locally and privately. New apps, harnesses and models are shipping every day; we track, test and benchmark them on identical hardware so you can see what actually works today.</p>
       <p>Open tools built on existing models are already useful for everyday chores, and we support and catalog them openly. At Approximate Labs, we’re also chasing the harder problem: training new streaming architectures where live 5&nbsp;Hz video, speech and planning run in sync on your own machine.</p>
-      <p>Start with our <a href="/research/#v01-release">OpenSkydive-9B pre-alpha weights</a> and <a href="https://github.com/approximatelabs/OpenSkydive">open code</a>, or follow along for live benchmarks and new releases.</p>
+      <p>Start with our <a href="/research/#v02-release">OpenSkydive-9B v0.2 preview weights</a> and <a href="https://github.com/approximatelabs/OpenSkydive">open code</a>, or follow along for live benchmarks and new releases.</p>
       <a class="action" href="/how-it-works/">How live control works <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </section>

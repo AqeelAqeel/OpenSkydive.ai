@@ -158,7 +158,7 @@
       "summary": "Full-parameter 9.42B post-training of Lumine-2 merged 50/50 via WiSE-FT (Dense K=880 default + experimental 6.25M sparse visual router, scripts, logs, and 5 uncut 1x demos). Hits 19/19 (Rep 1) and 18/19 (Rep 2, 7.3 px, 160.3 ms p50) on suite_720p, 34.2% OSWorld-G, 65.6% live ComponentBench, and 29.2% paired OSWorld holdout-60 with DeepSeek-V4.1-Flash.",
       "caveat": "Early supervised research preview; long/diagonal drag calibration (28-31% exact), target-absent refusal (50/54 false clicks), and sparse-gaze accuracy drops remain unresolved.",
       "links": {
-        "weights": "https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha",
+        "weights": "https://huggingface.co/approximatelabs/OpenSkydive-9B-preview",
         "website": "https://openskydive.ai/",
         "research": "https://openskydive.ai/research/#v01-release",
         "benchmarks": "https://openskydive.ai/benchmarks/",

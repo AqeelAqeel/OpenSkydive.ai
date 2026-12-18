@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research notes | OpenSkydive</title>
-  <meta name="description" content="We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent.">
+  <meta name="description" content="OpenSkydive-9B v0.2 preview weights are live on Hugging Face (approximatelabs/OpenSkydive-9B-preview): 40.0% OSWorld Holdout-60, 76.0% ComponentBench, 81.7% continuous drag, 92.5% screen annotations and 99% absent-target refusal.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://openskydive.ai/research/">
   <link rel="alternate" type="text/plain" title="LLMs summary" href="https://openskydive.ai/llms.txt">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenSkydive">
   <meta property="og:title" content="Research notes | OpenSkydive">
-  <meta property="og:description" content="We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent.">
+  <meta property="og:description" content="OpenSkydive-9B v0.2 preview weights are live on Hugging Face (approximatelabs/OpenSkydive-9B-preview): 40.0% OSWorld Holdout-60, 76.0% ComponentBench, 81.7% continuous drag and 92.5% screen annotations.">
   <meta property="og:url" content="https://openskydive.ai/research/">
   <meta property="og:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
   <meta property="og:image:secure_url" content="https://openskydive.ai/assets/share/research-v3.jpg">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://openskydive.ai/research/">
   <meta name="twitter:title" content="Research notes | OpenSkydive">
-  <meta name="twitter:description" content="We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent.">
+  <meta name="twitter:description" content="OpenSkydive-9B v0.2 preview weights are live on Hugging Face (approximatelabs/OpenSkydive-9B-preview): 40.0% OSWorld Holdout-60, 76.0% ComponentBench, 81.7% continuous drag and 92.5% screen annotations.">
   <meta name="twitter:image" content="https://openskydive.ai/assets/share/research-v3.jpg">
   <meta name="twitter:image:alt" content="OpenSkydive: Research notes. Halftone illustration of a lab notebook and pencil above engraved mountains.">
   <link rel="preload" as="font" href="/assets/fonts/dm-sans-latin-standard-normal.woff2" type="font/woff2" crossorigin>
@@ -39,11 +39,11 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "OpenSkydive-9B v0.1-pre-alpha weights release",
+        "headline": "OpenSkydive-9B v0.2 preview weights release",
         "url": "https://openskydive.ai/research/",
         "author": {"@type": "Organization", "name": "Approximate Labs"},
-        "dateModified": "2026-12-17",
-        "description": "We released the OpenSkydive-9B v0.1-pre-alpha weights. The merged model finds more desktop controls but still misses long drags and clicks when targets are absent."
+        "dateModified": "2026-12-18",
+        "description": "OpenSkydive-9B v0.2 preview weights are live at approximatelabs/OpenSkydive-9B-preview with major gains in continuous drag, screen annotations, absent-target refusal, ComponentBench and OSWorld Holdout-60."
       },
       {
         "@type": "VideoObject",
@@ -80,8 +80,8 @@
       <img class="chapter" src="/assets/notes.webp" width="400" height="292" alt="">
       <h1>Research notes</h1>
       <nav class="log-links" aria-label="Research sections">
-        <a href="#v02-preview">v0.2 progress <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-        <a href="#v01-release">v0.1 weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#v02-release">v0.2 weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        <a href="#v01-release">v0.1 baseline <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#update-2026-12-16">Dec 16 update <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#benchmarks">OSWorld benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         <a href="#foveated">Foveated masking <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -89,20 +89,28 @@
         <a href="#captures">Early recordings <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
       </nav>
     </div>
-    <section id="v02-preview" aria-labelledby="v02-heading">
+    <section id="v02-release" aria-labelledby="v02-heading">
       <div class="log-heading">
-        <h2 id="v02-heading">OpenSkydive-9B <span>v0.2</span> training progress</h2>
+        <h2 id="v02-heading">OpenSkydive-9B <span>v0.2</span> preview weights</h2>
         <time datetime="2026-12-18">Dec 18, 2026</time>
       </div>
-      <p>Before cutting the next weights, we have been fixing the three biggest weaknesses we flagged in v0.1: continuous drags, missing-target refusal and temporary screen annotations. Final evals on our top v0.2 candidates are running now, and new weights will follow soon.</p>
+      <p><strong>OpenSkydive-9B v0.2</strong> is now live on our canonical pre-release Hugging Face repo, <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview"><code>approximatelabs/OpenSkydive-9B-preview</code></a> (<code>main</code> tracks the latest cut; pin <code>revision="pre-v0.2"</code> for immutable reproducibility; the frozen v0.1 baseline remains at <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha"><code>OpenSkydive-9B-v0.1-pre-alpha</code></a>).</p>
+      <p>v0.2 directly fixes the four headline failure modes we disclosed in v0.1 (continuous drag, temporary screen annotations, missing-target refusal and mid-drag voice abort) using 100% commercial-safe CC-BY-4.0 and MIT post-training data with zero OSWorld training leaks. Default Dense K=880 serving runs at <strong>111.7&nbsp;ms p50 (9.0&nbsp;Hz)</strong> in action-only mode and <strong>129.6&nbsp;ms p50 (7.7&nbsp;Hz)</strong> with reasoning on an RTX PRO 6000.</p>
+      <div class="sources">
+        <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview">v0.2 weights (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/approximatelabs/OpenSkydive">Harness &amp; Mac app (GitHub) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview/tree/main/demos">4 uncut 1× demos (HF) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/benchmarks/">Compare on Benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
       <div class="update-notes">
-        <h3>What moved in v0.2 candidates</h3>
+        <h3>Verified jump from v0.1 to v0.2</h3>
         <ul>
-          <li><strong>Live 1080p pointing &amp; OSWorld.</strong> Live first-click accuracy rose from 72.5% to 93–100% (one checkpoint hit 3/3 perfect runs). Held-out live OSWorld climbed from 29.2% to 33.3% at ~150&nbsp;ms/step.</li>
-          <li><strong>Continuous drag fixed.</strong> CleanDrag jumped from 30.8% to 82.5% with 0% false clicks while idle.</li>
-          <li><strong>Temporary screen annotations &amp; restraint.</strong> v0.2 can now draw temporary highlight boxes and arrows on screen without clicking (95% hit rate, 0% accidental clicks), alongside ~98–100% missing-target refusal, voice-wait and mid-drag abort.</li>
-          <li><strong>Two-look foveated grounding.</strong> OSWorld-G climbed from 50% to 57.5% (63% on present elements) trained entirely on MIT and Apache-2.0 data. We are still working to close a ~4-point gap on tiny 4K CAD icons (ScreenSpot-Pro) where v0.1 sits slightly ahead.</li>
-          <li><strong>Full three-lane runtime.</strong> Local speech, the async planner and the 9B visual motor now pass end-to-end on <a href="https://github.com/approximatelabs/affordance">Affordance</a> with ~20–40&nbsp;ms voice barge-in aborts.</li>
+          <li><strong>Sealed live OSWorld Holdout-60 (0 infra errors).</strong> Same-harness plain planner rose from 29.2% to <strong>33.3% (20/60)</strong> at 149.5&nbsp;ms; with the Frontier 3-Lane Stack it reached <strong>40.0% (24/60)</strong> at 125.4&nbsp;ms, solving tasks across all 10 Ubuntu domains.</li>
+          <li><strong>Live ComponentBench v1_96.</strong> Jumped from 65.6% (63/96, 15.47&nbsp;s median) to <strong>76.0% (73/96, 5.46&nbsp;s median)</strong>, 2.83× faster at the median.</li>
+          <li><strong>Continuous drag fixed.</strong> CleanDrag jumped from 30.8% to <strong>81.7%</strong> exact (100% on GIMP canvas &amp; timeline scrubbers), and live 1080p unbroken diagonal drags jumped from 0/3 to <strong>3/3 (100%)</strong>.</li>
+          <li><strong>Temporary screen annotations (tutor mode) &amp; restraint.</strong> Live <code>[ANNOTATE:]</code> box highlights went from 0% to <strong>92.5% hit with 0% accidental clicks</strong>; target-absent refusal rose from 26.0% to <strong>98–100%</strong>; voice-wait compliance hit <strong>100%</strong>; mid-drag voice abort rose from 20.0% to <strong>88–90%</strong>.</li>
+          <li><strong>Live 1080p pointing &amp; OSWorld-G.</strong> Live first-click hit rate rose from 72.5% to <strong>93.3%</strong> (90%, 100%, 90% across 3 replicates). OSWorld-G rose from 34.2% to <strong>39.9%</strong> Dense and from 50.0% to <strong>55.0%</strong> with 2-look fovea.</li>
+          <li><strong>Honest trade-off on tiny 4K CAD icons.</strong> Full 1,581-item ScreenSpot-Pro (2-look) slipped from 45.8% in v0.1 to <strong>40.4%</strong> mean in v0.2 (-5.4 pts), which we are targeting next alongside multi-step planning.</li>
         </ul>
       </div>
     </section>

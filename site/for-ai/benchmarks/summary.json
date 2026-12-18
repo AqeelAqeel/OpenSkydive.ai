@@ -1453,5 +1453,24 @@
         "vram_gb": 25.58
       }
     }
+  },
+  "openskydive_v02_preview": {
+    "repo": "https://huggingface.co/approximatelabs/OpenSkydive-9B-preview",
+    "pinned_revision": "pre-v0.2",
+    "frozen_baseline": "https://huggingface.co/approximatelabs/OpenSkydive-9B-v0.1-pre-alpha",
+    "serving_default": "Dense K=880 (RTX PRO 6000): 111.7 ms p50 (9.0 Hz) action-only, 129.6 ms p50 (7.7 Hz) reasoning",
+    "osworld_holdout60_frontier_3lane": "40.00% (24/60, 0 infra errs, 125.4 ms motor HTTP avg)",
+    "osworld_holdout60_plain": "33.33% (20/60, 0 infra errs, 149.5 ms motor HTTP avg)",
+    "componentbench_v1_96": "76.04% (73/96, 5.46 s median, 2.83x faster than v0.1)",
+    "cleandrag_exact_pct": 81.7,
+    "live_diagonal_drag_pct": 100.0,
+    "screen_annotations_hit_pct": 92.5,
+    "screen_annotations_accidental_click_pct": 0.0,
+    "absent_target_refusal_pct": 99.0,
+    "mid_drag_voice_abort_pct": 89.0,
+    "live_1080p_first_click_pct": 93.3,
+    "osworld_g_dense_pct": 39.89,
+    "osworld_g_2look_pct": 54.96,
+    "screenspot_pro_full_2look_pct": 40.42
   }
 }

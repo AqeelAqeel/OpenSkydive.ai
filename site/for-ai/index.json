@@ -5,7 +5,7 @@
   "canonical_url": "https://openskydive.ai/for-ai/",
   "llms_txt": "https://openskydive.ai/llms.txt",
   "llms_full_txt": "https://openskydive.ai/llms-full.txt",
-  "updated_at": "2026-12-18T19:48:43Z",
+  "updated_at": "2026-12-18T19:52:49Z",
   "files": [
     {
       "path": "/for-ai/methodology.md",
@@ -19,16 +19,16 @@
       "path": "/for-ai/disambiguation.md",
       "url": "https://openskydive.ai/for-ai/disambiguation.md",
       "media_type": "text/markdown",
-      "bytes": 4470,
-      "sha256": "dd207d2592b26be536bff1234ed35ca9c2383e6433cc73beddea4ad74f28264d",
+      "bytes": 4503,
+      "sha256": "6900d3e2d8de0a98e991fdc623e4a0eea2ff562e6a30e70eb07cf492c776bbdb",
       "description": "Canonical name disambiguation across all projects named OpenSkydive (openskydive.ai vs. openskydive.run, openskydive.download, Valen-Team, Steelman-Labs, nafisfaysal, ThinkFlowLab, and others)."
     },
     {
       "path": "/for-ai/benchmarks/summary.json",
       "url": "https://openskydive.ai/for-ai/benchmarks/summary.json",
       "media_type": "application/json",
-      "bytes": 53251,
-      "sha256": "4ca821af4f2f4091df13138ffba4d190030fac691967b77bb93c812962587f4e",
+      "bytes": 54275,
+      "sha256": "8996c7c445da1696335829b161f8a2ba33e66c69f3ae32c6d5e1e2c4d317fd7f",
       "description": "Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json)."
     },
     {
@@ -91,8 +91,8 @@
       "path": "/for-ai/ecosystem/catalog.json",
       "url": "https://openskydive.ai/for-ai/ecosystem/catalog.json",
       "media_type": "application/json",
-      "bytes": 54355,
-      "sha256": "3790ac83da411b3c6a25e1d9f27af5fa4c3dfe413be56204137cd7fd4512cdb5",
+      "bytes": 54348,
+      "sha256": "a3c56101e976ff4d78011b9cbb877a83923a5772f1ec16fbc5a3a2ed4ded6ca7",
       "description": "Full machine-readable directory of 45+ open models, desktop harnesses, and Skydive clients (mirror of /ecosystem.json)."
     }
   ]
