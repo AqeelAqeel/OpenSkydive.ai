@@ -1,3 +1,60 @@
+// Hardware fit: the tier header over "Choosing a project" sticks while you read
+// the rows below it. Pick a tier to light up that column on every row.
+(() => {
+  const guide = document.getElementById('which-to-pick');
+  const bar = guide && guide.querySelector('.fit-bar');
+  if (!bar) return;
+
+  const toggle = bar.querySelector('.fit-toggle');
+  const tierButtons = [...bar.querySelectorAll('[data-tier]')];
+  const cells = [...guide.querySelectorAll('.fit li[data-tier]')];
+  const status = bar.querySelector('#fit-status');
+
+  function setOpen(open) {
+    bar.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Hide specs' : 'Show specs';
+  }
+  const wide = window.matchMedia('(min-width: 700px)');
+  toggle.hidden = false;
+  setOpen(wide.matches);
+  toggle.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
+
+  function pick(tier) {
+    if (tier) guide.dataset.tier = tier;
+    else delete guide.dataset.tier;
+    for (const b of tierButtons) b.setAttribute('aria-pressed', String(b.dataset.tier === tier));
+    for (const li of cells) li.classList.toggle('on', li.dataset.tier === tier);
+    const name = tier && bar.querySelector(`[data-tier="${tier}"] b`).textContent;
+    status.textContent = name ? `Showing fit for ${name}. Press again to clear.` : 'Showing all tiers.';
+  }
+  for (const b of tierButtons) {
+    b.addEventListener('click', () => pick(guide.dataset.tier === b.dataset.tier ? null : b.dataset.tier));
+  }
+
+  // Shadow once the bar is pinned to the top of the viewport.
+  if ('IntersectionObserver' in window) {
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    bar.before(sentinel);
+    new IntersectionObserver(([entry]) => {
+      bar.classList.toggle('stuck', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+    }).observe(sentinel);
+  }
+
+  // Arriving from "Choose a project": open the specs and draw the eye to the bar.
+  function arrive() {
+    if (location.hash !== '#which-to-pick') return;
+    if (wide.matches) setOpen(true);
+    bar.classList.remove('flash');
+    void bar.offsetWidth;
+    bar.classList.add('flash');
+  }
+  window.addEventListener('hashchange', arrive);
+  document.querySelectorAll('a[href="#which-to-pick"]').forEach(a => a.addEventListener('click', () => setTimeout(arrive)));
+  arrive();
+})();
+
 (() => {
   const bar = document.querySelector('.dir-controls');
   if (!bar) return;
