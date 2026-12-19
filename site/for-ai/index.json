@@ -91,8 +91,8 @@
       "path": "/for-ai/ecosystem/catalog.json",
       "url": "https://openskydive.ai/for-ai/ecosystem/catalog.json",
       "media_type": "application/json",
-      "bytes": 56973,
-      "sha256": "8fcb9367c05d689be95dceaa5a934073728cfebdb79798d1d5c6d5d8bf7668b4",
+      "bytes": 59662,
+      "sha256": "244d0366abd064387cde9e23cb3959a8ffcf5d94481d4e9694f3c4184654659d",
       "description": "Full machine-readable directory of 45+ open models, desktop harnesses, and Skydive clients (mirror of /ecosystem.json)."
     }
   ]

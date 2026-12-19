@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "site": "https://openskydive.ai/ecosystem/",
-  "updated": "2026-12-18T21:14:00Z",
+  "updated": "2026-12-19",
   "maintainer": "Approximate Labs",
   "description": "Literal directory of the open real-time computer-use ecosystem, separating continuous live-control stacks from pre-Skydive turn-based screenshot apps, bare model weights, OS building blocks, and clients for OpenAI's closed Skydive.",
   "projects": [
@@ -453,7 +453,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 3186,
+      "github_stars": 3393,
       "control_loop": "Building block: <6 ms capture (loop matches model)",
       "trained_weights": "None",
       "app_runner": "17 MB Rust runtime + MCP",
@@ -481,7 +481,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 140
+      "github_stars": 147
     },
     {
       "id": "steelman-valen-clients",
@@ -531,7 +531,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 213,
+      "github_stars": 220,
       "control_loop": "Pre-Skydive turn-based (BYO vision API)",
       "trained_weights": "None",
       "app_runner": "macOS app",
@@ -587,7 +587,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "predictive",
-      "github_stars": 91,
+      "github_stars": 130,
       "control_loop": "Pre-Skydive turn-based (BYO vision API)",
       "trained_weights": "None",
       "app_runner": "macOS app",
@@ -868,7 +868,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "remote-closed",
-      "github_stars": 230,
+      "github_stars": 237,
       "caveat": "Unrelated to walidboulanouar/freefall. Drives OpenAI's closed Skydive model using your ChatGPT account; not an open model.",
       "control_loop": "Closed OpenAI stream (WebRTC H.264/Opus + SCTP)",
       "trained_weights": "None (OpenAI closed model)",
@@ -970,7 +970,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 30225,
+      "github_stars": 30943,
       "summary": "Most-starred open-source Skydive-style voice and screen app (v0.3.0 for Apple Silicon Mac, Windows MSI and Linux AppImage preview). Streams voice and screen, supports fast decision model + planner splits, and connects to OpenAI, Anthropic, Gemini, OpenRouter or local models.",
       "caveat": "Ships zero trained action weights. Speed and precision come entirely from the model you connect; unrelated to colonelpanic8/freefall.",
       "links": {
@@ -999,7 +999,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 5614,
+      "github_stars": 5729,
       "summary": "Cross-platform voice and text desktop agent supporting 74 languages across macOS, Windows and Linux, with ChatGPT sign-in, BYO API keys, or local models via Ollama.",
       "caveat": "Desktop app harness with no custom trained computer-use weights; out-of-the-box speed reflects the backend model.",
       "links": {
@@ -1053,7 +1053,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 419,
+      "github_stars": 426,
       "summary": "Fully local duplex-voice desktop agent (local STT + VLM + TTS, zero cloud APIs) now paired with the author's Deixis 0.8B & 4B pointing, dragging, and refusal models.",
       "caveat": "Local model cascade harness; end-to-end speed and click precision depend on the local VLM you load.",
       "links": {
@@ -1077,7 +1077,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "background",
-      "github_stars": 110,
+      "github_stars": 112,
       "summary": "macOS-first (Windows 11 preview) MCP service giving coding agents (Claude Code, Antigravity, DeepSeek harnesses) multi-cursor computer use inside background windows without hijacking your foreground mouse.",
       "caveat": "Background MCP execution layer, not a live voice-reactive model; published multi-cursor CapCut/Excel demos are sped up and separate from Approximate Labs OpenSkydive.",
       "links": {
@@ -1104,7 +1104,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based",
-      "github_stars": 185,
+      "github_stars": 196,
       "summary": "ESP32-S3 hardware USB HID mouse and keyboard injection firmware paired with OpenAI Skydive protocol research for OS-agnostic hardware-level input.",
       "caveat": "Hardware input body layer and protocol notes; requires a microcontroller and external model.",
       "links": {
@@ -1127,11 +1127,12 @@
       "open_model": false,
       "downloadable": true,
       "mode": "remote-closed",
-      "github_stars": 25,
-      "summary": "Native Rust client bringing OpenAI's closed Skydive sessions to Linux (Wayland/X11) and Windows.",
+      "github_stars": 29,
+      "summary": "Native Rust client bringing OpenAI Skydive sessions to Linux (Wayland/X11), Windows and macOS. Includes a reverse-engineered Skydive v1 WebRTC and drawing-overlay protocol specification documenting box, circle, arc, polyline, platter, label, streaming computer.ink strokes and annotations.clear.",
       "caveat": "Not an open model. Connects to OpenAI's closed Skydive backend using your OpenAI account.",
       "links": {
-        "github": "https://github.com/OttoOps/opendyv"
+        "github": "https://github.com/OttoOps/opendyv",
+        "protocol_spec": "https://github.com/OttoOps/opendyv/blob/main/docs/protocol.md"
       },
       "platforms": [
         "Linux",
@@ -1228,7 +1229,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 413
+      "github_stars": 454
     },
     {
       "id": "pocketdive",
@@ -1254,7 +1255,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "closed-client",
-      "github_stars": 195
+      "github_stars": 199
     },
     {
       "id": "deixis",
@@ -1385,7 +1386,7 @@
       "open_model": false,
       "downloadable": true,
       "mode": "turn-based-byo",
-      "github_stars": 712,
+      "github_stars": 780,
       "control_loop": "turn-based-screenshot",
       "trained_weights": "none",
       "app_runner": "Go native binary",
@@ -1421,6 +1422,62 @@
       "app_runner": "Rust",
       "voice_support": true,
       "screen_annotations": false
+    },
+    {
+      "id": "amphionlive",
+      "name": "AmphionLive",
+      "layer": "model",
+      "category": "research-models",
+      "creator": "Amphion Team",
+      "license": "Apache-2.0",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-17",
+      "summary": "Open-source full-duplex voice interaction and voice-control research stack (80 ms frame streaming, open weights, harness and training data). Ships AmphionLive-VoiceControl-9B in safetensors, FP8, MLX-4bit and GGUF builds.",
+      "caveat": "Full-duplex speech and tool-calling backbone rather than a screen-pixel motor; relevant for building the live voice layer alongside a visual motor.",
+      "links": {
+        "github": "https://github.com/AmphionTeam/AmphionLive",
+        "weights": "https://huggingface.co/AmphionLive/AmphionLive-VoiceControl-9B",
+        "weights_mlx": "https://huggingface.co/AmphionLive/AmphionLive-VoiceControl-9B-MLX-4bit",
+        "paper": "https://arxiv.org/abs/2612.13684"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "duplex-voice",
+      "github_stars": 390
+    },
+    {
+      "id": "sico-gui",
+      "name": "Sico-GUI (0.8B to 9B)",
+      "layer": "model",
+      "category": "gui-models",
+      "creator": "Microsoft",
+      "license": "Check model card",
+      "open_weights": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "date": "2026-12-18",
+      "summary": "Four-size Qwen 3.5 GUI-agent family (0.8B, 2B, 4B and 9B) trained for desktop and mobile screen grounding and action prediction, with community GGUF and NVFP4 quantizations available for local runners.",
+      "caveat": "Turn-based screenshot GUI family (pre-Skydive loop); queued for our same-GPU ScreenSpot-Pro-100 and SkydiveLiveBench local benchmark sweep.",
+      "links": {
+        "weights_9b": "https://huggingface.co/microsoft/Sico-GUI-9B",
+        "weights_4b": "https://huggingface.co/microsoft/Sico-GUI-4B",
+        "weights_2b": "https://huggingface.co/microsoft/Sico-GUI-2B",
+        "weights_08b": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+        "gguf": "https://huggingface.co/Xylolabs/Sico-GUI-4B-GGUF"
+      },
+      "ships_weights": true,
+      "open_model": true,
+      "downloadable": true,
+      "mode": "turn-based"
     }
   ],
   "user_experiences": [
