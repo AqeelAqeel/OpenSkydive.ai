@@ -32,7 +32,7 @@
     "url": "https://openskydive.ai/for-ai/",
     "description": "Raw per-trial JSON benchmark outputs, manifests, methodology notes and project disambiguation files maintained by Approximate Labs.",
     "publisher": {"@type": "Organization", "name": "Approximate Labs", "url": "https://approximatelabs.com/"},
-    "dateModified": "2026-12-18"
+    "dateModified": "2026-12-19"
   }
   </script>
 </head>
@@ -66,8 +66,8 @@
       </nav>
     </header>
     <section aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Published files (11 raw artifacts)</h2>
-      <p>All same-GPU measurements were executed on 1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB). Updated 2026-12-18T16:37:55Z.</p>
+      <h2 id="catalog-title">Published files (12 raw artifacts)</h2>
+      <p>All same-GPU measurements were executed on 1x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB). Updated 2026-12-19T05:42:12Z.</p>
       <table class="measured" role="table" aria-label="Raw files in /for-ai/">
         <thead role="rowgroup">
           <tr role="row">
@@ -87,26 +87,56 @@
           <tr role="row">
             <th role="rowheader" scope="row"><a href="/for-ai/disambiguation.md"><code>/for-ai/disambiguation.md</code></a></th>
             <td role="cell" data-label="Type">text/markdown</td>
-            <td role="cell" data-label="Size">4.4&nbsp;KB</td>
-            <td role="cell" data-label="Description">Canonical name disambiguation across all projects named OpenSkydive (openskydive.ai vs. openskydive.run, openskydive.download, Valen-Team, Steelman-Labs, nafisfaysal, ThinkFlowLab, and others).</td>
+            <td role="cell" data-label="Size">4.9&nbsp;KB</td>
+            <td role="cell" data-label="Description">Canonical name disambiguation across projects named OpenSkydive (openskydive.ai vs. openskydive.run, openskydive.download, Valen-Team, Steelman-Labs, nafisfaysal, ThinkFlowLab, and others).</td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/summary.json"><code>/for-ai/benchmarks/summary.json</code></a></th>
             <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">43.0&nbsp;KB</td>
-            <td role="cell" data-label="Description">Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json).</td>
+            <td role="cell" data-label="Size">123.9&nbsp;KB</td>
+            <td role="cell" data-label="Description">Structured summary of all OpenSkydive benchmarks (mirror of /benchmarks.json: 14 CapBench, 65 ScreenSpot-Pro-100, 65 LiveBench, 32 DeixisBench configs).</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/skydive_capbench_v01_raw.json"><code>/for-ai/benchmarks/skydive_capbench_v01_raw.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">98.1&nbsp;KB</td>
+            <td role="cell" data-label="Description">SkydiveCapBench v0.1 raw per-task traces & wall-clock timings across 14 open model configurations on 17 live Playwright Chromium tasks (one RTX PRO 6000).</td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/livebench_v01_raw.json"><code>/for-ai/benchmarks/livebench_v01_raw.json</code></a></th>
             <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">5.0&nbsp;KB</td>
-            <td role="cell" data-label="Description">SkydiveLiveBench v0.1 raw results: 8 models x 84 real-clock moving-target, expiring-toast, and 150 ms layout-shift trials on one RTX PRO 6000.</td>
+            <td role="cell" data-label="Size">35.7&nbsp;KB</td>
+            <td role="cell" data-label="Description">SkydiveLiveBench v0.1 same-GPU results across 65 open model configurations (84 physical-clock moving-target, expiring-toast, and 150 ms layout-shift trials).</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/screenspot_pro100_raw.json"><code>/for-ai/benchmarks/screenspot_pro100_raw.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">20.4&nbsp;KB</td>
+            <td role="cell" data-label="Description">ScreenSpot-Pro-100 same-GPU results across 65 open model configurations (100 stratified high-res pro desktop controls).</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/screenspot_pro100_manifest.json"><code>/for-ai/benchmarks/screenspot_pro100_manifest.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">46.2&nbsp;KB</td>
+            <td role="cell" data-label="Description">Exact 100 stratified ScreenSpot-Pro item IDs, instructions, apps, and bounding boxes.</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/deixisbench_en150_raw.json"><code>/for-ai/benchmarks/deixisbench_en150_raw.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">15.2&nbsp;KB</td>
+            <td role="cell" data-label="Description">DeixisBench EN150 same-GPU results across 32 open model configurations (50 click, 50 drag, 50 absent-target refusal).</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/deixisbench_en150_manifest.json"><code>/for-ai/benchmarks/deixisbench_en150_manifest.json</code></a></th>
+            <td role="cell" data-label="Type">application/json</td>
+            <td role="cell" data-label="Size">81.0&nbsp;KB</td>
+            <td role="cell" data-label="Description">Exact 150 stratified English DeixisBench item IDs, prompts, and ground-truth boxes.</td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/suite_720p_raw.json"><code>/for-ai/benchmarks/suite_720p_raw.json</code></a></th>
             <td role="cell" data-label="Type">application/json</td>
             <td role="cell" data-label="Size">152.3&nbsp;KB</td>
-            <td role="cell" data-label="Description">Open 720p grounding suite raw per-item outputs across 11 models (latency, pixel error, VRAM, tokens) on one RTX PRO 6000.</td>
+            <td role="cell" data-label="Description">Open 720p grounding suite raw per-item outputs across 11 baseline models (latency, pixel error, VRAM, tokens) on one RTX PRO 6000.</td>
           </tr>
           <tr role="row">
             <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/suite_720p_manifest.json"><code>/for-ai/benchmarks/suite_720p_manifest.json</code></a></th>
@@ -115,34 +145,10 @@
             <td role="cell" data-label="Description">Exact 19-target 1280x720 desktop grounding manifest (prompts and target bounding boxes).</td>
           </tr>
           <tr role="row">
-            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/deixisbench_en150_raw.json"><code>/for-ai/benchmarks/deixisbench_en150_raw.json</code></a></th>
+            <th role="rowheader" scope="row"><a href="/for-ai/ecosystem.json"><code>/for-ai/ecosystem.json</code></a></th>
             <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">2.8&nbsp;KB</td>
-            <td role="cell" data-label="Description">DeixisBench EN150 raw results: 5 models x 150 click, drag, and absent-target refusal trials on one RTX PRO 6000.</td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/deixisbench_en150_manifest.json"><code>/for-ai/benchmarks/deixisbench_en150_manifest.json</code></a></th>
-            <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">86.4&nbsp;KB</td>
-            <td role="cell" data-label="Description">Exact 150-item English sample manifest from eschatialabs/DeixisBench (CC-BY-4.0).</td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/screenspot_pro100_raw.json"><code>/for-ai/benchmarks/screenspot_pro100_raw.json</code></a></th>
-            <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">2.1&nbsp;KB</td>
-            <td role="cell" data-label="Description">ScreenSpot-Pro-100 raw results: 6 models x 100 pro-app (CAD/IDE/creative) text and tiny-icon trials on one RTX PRO 6000.</td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><a href="/for-ai/benchmarks/screenspot_pro100_manifest.json"><code>/for-ai/benchmarks/screenspot_pro100_manifest.json</code></a></th>
-            <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">50.2&nbsp;KB</td>
-            <td role="cell" data-label="Description">Exact 100-item stratified manifest (10 apps x 10 items) from likaixin/ScreenSpot-Pro.</td>
-          </tr>
-          <tr role="row">
-            <th role="rowheader" scope="row"><a href="/for-ai/ecosystem/catalog.json"><code>/for-ai/ecosystem/catalog.json</code></a></th>
-            <td role="cell" data-label="Type">application/json</td>
-            <td role="cell" data-label="Size">52.9&nbsp;KB</td>
-            <td role="cell" data-label="Description">Full machine-readable directory of 45+ open models, desktop harnesses, and Skydive clients (mirror of /ecosystem.json).</td>
+            <td role="cell" data-label="Size">59.6&nbsp;KB</td>
+            <td role="cell" data-label="Description">Structured catalog of 51 open-source Skydive alternatives, live motors, GUI models, voice harnesses, and benchmarks (mirror of /ecosystem.json).</td>
           </tr>
         </tbody>
       </table>

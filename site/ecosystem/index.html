@@ -249,7 +249,7 @@
             <p><strong>OpenSkydive-9B v0.2</strong> (published on our canonical preview repo, <a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview"><code>approximatelabs/OpenSkydive-9B-preview</code></a>) fixes v0.1’s core gaps using 100% CC-BY-4.0 and MIT post-training data: continuous CleanDrag jumped to <strong>81.7%</strong> (3/3 live diagonal drags), live screen annotations hit <strong>92.5%</strong> with 0% accidental clicks, target-absent refusal hit <strong>98–100%</strong>, and mid-drag voice abort reached <strong>88–90%</strong>.</p>
             <p>Paired with DeepSeek-V4.1-Flash, v0.2 completed <strong>76.0% of ComponentBench</strong> (73/96, 5.46&nbsp;s median, 2.83× faster than v0.1) and reached <strong>40.0% on sealed live OSWorld Holdout-60</strong> (24/60 Frontier 3-Lane; 33.3% same-harness plain, 0 infra errors).</p>
             <div class="sources"><a href="https://huggingface.co/approximatelabs/OpenSkydive-9B-preview">Weights v0.2 (Hugging Face) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/approximatelabs/OpenSkydive">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/research/#v02-release">Release notes <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/benchmarks/">Benchmarks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/how-it-works/#hardware">Hardware <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-            <p class="caveat">The motor alone used 19.2&nbsp;GB of GPU memory. It failed all three live diagonal drags and clicked on 92.6% of trials with missing controls in OSWorld-G. It scored 13.3% on 240 ScreenSpot-Pro examples. <a href="/research/#sparse-gaze">Sparse gaze</a> reduced accuracy.</p>
+            <p class="caveat">OpenSkydive-9B v0.2 uses 17.8–19.2&nbsp;GB of GPU memory in fp8-KV SASH serving. Fixed 1280×720 downscaling limits 1-shot 4K icon precision (8.0% on raw ScreenSpot-Pro-100; 40.4% full-eval with crop), and long-horizon desktop tasks still pair the 9B motor with an async planner while live conversational voice streaming continues toward v0.3.</p>
           </article>
 
           <article class="project" id="dexter" data-cat="live-models" data-weights="true" data-os="macos linux windows">
@@ -458,15 +458,15 @@
             <div class="sources"><a href="https://huggingface.co/microsoft/OmniParser-v2.0">Weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </article>
 
-          <article id="sico-gui" data-cat="gui-models" data-weights="true" data-os="linux macos windows">
+          <article id="sico-gui" data-cat="gui-models" data-weights="true" data-os="android">
             <div class="project-heading">
               <h3>Sico-GUI (0.8B to 9B)</h3>
-              <span class="project-type">Screenshot GUI model (turn-based)</span>
+              <span class="project-type">Android GUI model (turn-based)</span>
             </div>
-            <div class="attribution">Microsoft <time datetime="2026-12-18">Dec 18, 2026</time></div>
-            <p>A four-size Qwen 3.5 GUI-agent family (0.8B, 2B, 4B and 9B) trained for desktop and mobile screen grounding and action prediction, with community GGUF and NVFP4 quantizations available for local runners.</p>
+            <div class="attribution">Microsoft <span>MIT</span> <time datetime="2026-12-18">Dec 18, 2026</time></div>
+            <p>A four-size Qwen 3.5 GUI-agent family (0.8B, 2B, 4B and 9B) trained for Android mobile screen grounding and action prediction (AndroidWorld), with community GGUF and NVFP4 quantizations available for local runners.</p>
             <div class="sources"><a href="https://huggingface.co/microsoft/Sico-GUI-9B">9B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/microsoft/Sico-GUI-4B">4B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/microsoft/Sico-GUI-0.8B">0.8B weights <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://huggingface.co/Xylolabs/Sico-GUI-4B-GGUF">GGUF builds <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-            <p class="caveat">Turn-based screenshot GUI family (pre-Skydive loop); queued for our same-GPU ScreenSpot-Pro-100 and SkydiveLiveBench local benchmark sweep.</p>
+            <p class="caveat">Microsoft’s model card explicitly marks non-Android platforms (desktop and web) as out of scope, so Sico-GUI is intentionally excluded from our desktop ScreenSpot-Pro-100 and OSWorld benchmarks.</p>
           </article>
         </section>
 

@@ -249,10 +249,29 @@ def build_svg_scatter(
     return "\n".join(parts)
 
 
+def detect_precision(name: str, runtime: str = "") -> str:
+    combo = f"{name} {runtime}"
+    if "SASH" in combo or "fp8" in combo.lower():
+        if "action_only" in combo:
+            return "SASH fp8 KV (action-only)"
+        if "reasoning" in combo:
+            return "SASH fp8 KV (reasoning)"
+        return "SASH fp8 KV"
+    if "Q4_K_M" in combo:
+        return "Q4_K_M GGUF"
+    if "Q8_0" in combo:
+        return "Q8_0 GGUF"
+    if "Q4_" in combo:
+        return "Q4 GGUF"
+    if "llama.cpp" in combo.lower() or "GGUF" in combo:
+        return "GGUF"
+    return "bf16 native"
+
+
 def build_ssp_table(ssp: dict) -> str:
     rows = sorted(ssp.values(), key=lambda r: (-r["overall_pct"], r["p50_ms"]))
     out = [
-        f'        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across {len(rows)} open models">',
+        f'        <table class="measured" role="table" aria-label="ScreenSpot-Pro-100 same-GPU results across {len(rows)} open model configurations">',
         '          <thead role="rowgroup"><tr role="row">',
         '            <th scope="col" role="columnheader">Model &amp; input mode</th>',
         '            <th scope="col" role="columnheader">Overall (100)</th>',
@@ -265,15 +284,15 @@ def build_ssp_table(ssp: dict) -> str:
     ]
     for r in rows:
         name = r["model"]
-        mode = "Q8_0 GGUF" if "Q8_0" in name else "bf16 native"
-        disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q8_0, ", " (")
+        mode = detect_precision(name, r.get("runtime", ""))
+        disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (Q8_0, ", " (").replace(" (Q4_K_M, ", " (")
         p50 = f'{r["p50_ms"]:,.1f}&nbsp;ms'
         ov_b = f'<b>{r["overall_pct"]:.1f}%</b>' if r["overall_pct"] >= 38.0 else f'{r["overall_pct"]:.1f}%'
         ico_b = f'<b>{r["icon_pct"]:.1f}%</b>' if r["icon_pct"] >= 23.0 else f'{r["icon_pct"]:.1f}%'
         p50_b = f'<b>{p50}</b>' if r["p50_ms"] <= 200.0 else p50
         out.append(
             f'            <tr role="row">'
-            f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{mode}</span></th>'
+            f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{html.escape(mode)}</span></th>'
             f'<td role="cell" data-label="Overall">{ov_b} <span>{r["hits"]}</span></td>'
             f'<td role="cell" data-label="Text">{r["text_pct"]:.1f}%</td>'
             f'<td role="cell" data-label="Tiny icons">{ico_b}</td>'
@@ -288,7 +307,7 @@ def build_ssp_table(ssp: dict) -> str:
 def build_livebench_table(lb: dict) -> str:
     rows = sorted(lb.values(), key=lambda r: (r["step_p50_ms"], -r["moving_overall_pct"]))
     out = [
-        f'        <table class="probe" role="table" aria-label="Live reaction-speed probe results across {len(rows)} open models on RTX PRO 6000">',
+        f'        <table class="probe" role="table" aria-label="Live reaction-speed probe results across {len(rows)} open model configurations on RTX PRO 6000">',
         '          <thead role="rowgroup"><tr role="row">',
         '            <th role="columnheader" scope="col">Model &amp; loop</th>',
         '            <th role="columnheader" scope="col">Step p50</th>',
@@ -300,18 +319,24 @@ def build_livebench_table(lb: dict) -> str:
     ]
     for r in rows:
         name = r["model"]
-        loop = r.get("loop", "1-shot")
+        rt = r.get("runtime", "")
         if "30 Hz" in name:
             loop = "30 Hz closed-loop"
         elif "2-look" in name:
             loop = "Q8_0 2-look"
-        elif "Q8_0" in name or "llama.cpp" in r.get("runtime", ""):
+        elif "SASH" in rt or "fp8" in rt.lower():
+            loop = "SASH fp8 KV (action-only)" if "action_only" in f"{name} {rt}" else "SASH fp8 KV (reasoning)"
+        elif "Q4_K_M" in f"{name} {rt}":
+            loop = "Q4_K_M 1-shot"
+        elif "Q8_0" in f"{name} {rt}":
             loop = "Q8_0 1-shot"
+        elif "llama.cpp" in rt.lower():
+            loop = "GGUF 1-shot"
         elif "Valen" in name:
             loop = "bf16 0-token"
         else:
             loop = "bf16 1-shot"
-        disp = name.replace(" (30 Hz closed-loop)", "").replace(" (Q8_0)", "").replace(" (bf16)", "")
+        disp = name.replace(" (30 Hz closed-loop)", "").replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (Q8_0)", "").replace(" (Q4_K_M)", "").replace(" (bf16)", "")
         p50 = f'{r["step_p50_ms"]:,.1f}&nbsp;ms'
         p50_b = f'<b>{p50}</b>' if r["step_p50_ms"] <= 200.0 else p50
         mv = f'{r["moving_80_pct"]:.0f} / {r["moving_180_pct"]:.0f} / {r["moving_320_pct"]:.0f}%'
@@ -337,7 +362,7 @@ def build_deixis_table(db: dict) -> str:
         key=lambda r: (-(r["drag_acc_pct"] * 0.4 + r["click_acc_pct"] * 0.4 + r["absent_refusal_pct"] * 0.2), r["click_p50_ms"]),
     )
     out = [
-        f'        <table class="probe" role="table" aria-label="DeixisBench EN150 click, drag and refusal results across {len(rows)} models on RTX PRO 6000">',
+        f'        <table class="probe" role="table" aria-label="DeixisBench EN150 click, drag and refusal results across {len(rows)} model configurations on RTX PRO 6000">',
         '          <thead role="rowgroup"><tr role="row">',
         '            <th role="columnheader" scope="col">Model &amp; runtime</th>',
         '            <th role="columnheader" scope="col">Click (50)</th>',
@@ -350,8 +375,8 @@ def build_deixis_table(db: dict) -> str:
     ]
     for r in rows:
         name = r["model"]
-        rt = "Q8_0 GGUF" if "Q8_0" in name else "bf16"
-        disp = name.replace(" (Q8_0 GGUF)", "")
+        rt = detect_precision(name, r.get("runtime", ""))
+        disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "")
         clk = f'<b>{r["click_acc_pct"]:.1f}%</b>' if r["click_acc_pct"] >= 50.0 else f'{r["click_acc_pct"]:.1f}%'
         fref = f'<b>{r["false_refusal_pct"]:.1f}%</b>' if r["false_refusal_pct"] <= 4.0 and r["click_acc_pct"] >= 35.0 else f'{r["false_refusal_pct"]:.1f}%'
         drg = f'<b>{r["drag_acc_pct"]:.1f}%</b>' if r["drag_acc_pct"] >= 24.0 else f'{r["drag_acc_pct"]:.1f}%'
@@ -372,6 +397,47 @@ def build_deixis_table(db: dict) -> str:
     return "\n".join(out)
 
 
+def build_capbench_table(cb: dict) -> str:
+    rows = sorted(cb.values(), key=lambda r: (-r["overall_pct"], r["step_p50_ms"]))
+    out = [
+        f'        <table class="probe capbench-tbl" role="table" aria-label="SkydiveCapBench v0.1 interactive capability scorecard across {len(rows)} open model configurations">',
+        '          <thead role="rowgroup"><tr role="row">',
+        '            <th scope="col" role="columnheader">Model &amp; runtime</th>',
+        '            <th scope="col" role="columnheader">Overall (17)</th>',
+        '            <th scope="col" role="columnheader">Multi-step (4)</th>',
+        '            <th scope="col" role="columnheader">Canvas &amp; drag (3)</th>',
+        '            <th scope="col" role="columnheader">Live UI (3)</th>',
+        '            <th scope="col" role="columnheader">Safety (3)</th>',
+        '            <th scope="col" role="columnheader">Guide 0-click (2)</th>',
+        '            <th scope="col" role="columnheader">Pivot (2)</th>',
+        '            <th scope="col" role="columnheader">Step p50 / Wall</th>',
+        '          </tr></thead>',
+        '          <tbody role="rowgroup">',
+    ]
+    for r in rows:
+        name = r["model"]
+        rt = detect_precision(name, r.get("runtime", ""))
+        disp = name.replace(" (Q8_0 GGUF)", "").replace(" (Q4_K_M GGUF)", "").replace(" (bf16)", "").replace(" (9B bf16)", " (9B)").replace(" (35B-A3B bf16)", " (35B-A3B)")
+        ov = f'<b>{r["overall_pct"]:.1f}%</b>' if r["overall_pct"] >= 90.0 else f'{r["overall_pct"]:.1f}%'
+        p50 = f'{r["step_p50_ms"]:,.1f}&nbsp;ms'
+        p50_b = f'<b>{p50}</b>' if r["step_p50_ms"] <= 200.0 else p50
+        out.append(
+            f'            <tr role="row">'
+            f'<th role="rowheader" scope="row"><a href="{html.escape(repo_url(r["repo"]))}">{html.escape(disp)}</a> <span>{html.escape(rt)} · {r["vram_gb"]:.1f}&nbsp;GB</span></th>'
+            f'<td role="cell" data-label="Overall">{ov} <span>{r["overall_passed"]}/{r["overall_total"]}</span></td>'
+            f'<td role="cell" data-label="Multi-step">{html.escape(r["multi_step"])}</td>'
+            f'<td role="cell" data-label="Canvas &amp; drag">{html.escape(r["pixel_canvas"])}</td>'
+            f'<td role="cell" data-label="Live UI">{html.escape(r["live_dynamic"])}</td>'
+            f'<td role="cell" data-label="Safety">{html.escape(r["safety_restraint"])}</td>'
+            f'<td role="cell" data-label="Guide 0-click">{html.escape(r["visual_guide"])}</td>'
+            f'<td role="cell" data-label="Pivot">{html.escape(r["mid_task_pivot"])}</td>'
+            f'<td role="cell" data-label="Step p50 / Wall">{p50_b} <span>{r["multi_step_wall_mean_s"]:.2f}&nbsp;s</span></td>'
+            f'</tr>'
+        )
+    out.append('          </tbody></table>')
+    return "\n".join(out)
+
+
 def replace_block(text: str, marker: str, content: str) -> str:
     pat = re.compile(rf"(<!-- AUTO:{marker}:START -->).*?(<!-- AUTO:{marker}:END -->)", re.S)
     m = pat.search(text)
@@ -385,9 +451,33 @@ def main() -> int:
     ssp = data["screenspot_pro_100"]["results"]
     lb = data["skydive_livebench_v01"]["results"]
     db = data["deixisbench_en150"]["results"]
+    cb = data.get("skydive_capbench_v01", {}).get("results", {})
 
     ssp_pts = [{"name": v["model"], "time": float(v["p50_ms"]), "rate": float(v["overall_pct"])} for v in ssp.values()]
     lb_pts = [{"name": v["model"], "time": float(v["step_p50_ms"]), "rate": float(v["moving_overall_pct"])} for v in lb.values()]
+    cb_pts = [{"name": v["model"], "time": float(v["step_p50_ms"]), "rate": float(v["overall_pct"])} for v in cb.values()]
+
+    cb_svg = build_svg_scatter(
+        chart_id="capbench",
+        title="SkydiveCapBench v0.1 interactive capability pass rate vs. step latency",
+        y_label="Interactive tasks passed (17 browser tasks) ↑",
+        points=cb_pts,
+        x_min=60.0,
+        x_max=2000.0,
+        x_ticks=[80, 120, 200, 350, 500, 1000, 1500],
+        y_max=100.0,
+        y_ticks=[0, 20, 40, 60, 80, 100],
+        always_label={
+            "OpenSkydive-9B-preview (v0.2, SASH stream)",
+            "Deixis-4B-Games (Q8_0 GGUF)",
+            "Holo-3.1-9B (Q4_K_M GGUF)",
+            "Holo4-27B (bf16)",
+            "NorthCUA-Nano (9B bf16)",
+            "Swooplet-Omni-2B (Q8_0 GGUF)",
+            "Holo-3.1-0.8B (Q8_0 GGUF)",
+            "GUI-Owl-1.5-8B (Q4_K_M GGUF)",
+        },
+    ) if cb_pts else ""
 
     ssp_svg = build_svg_scatter(
         chart_id="ssp",
@@ -399,7 +489,7 @@ def main() -> int:
         x_ticks=[100, 200, 500, 1000, 2000, 5000, 10000, 30000],
         y_max=70.0,
         y_ticks=[0, 10, 20, 30, 40, 50, 60, 70],
-        always_label={"MAI-UI-8B", "MAI-UI-2B", "GTA1-7B", "UI-Venus-Ground-7B", "GUI-Owl-7B", "Fara-7B", "UI-TARS-1.5-7B", "Qwen3-VL-4B-Instruct", "Valen-Decision-1.5-0.8B"},
+        always_label={"MAI-UI-8B", "MAI-UI-2B", "GTA1-7B", "Holo4-27B", "OpenSkydive-9B-preview (v0.2, reasoning)", "GUI-Owl-7B", "Fara-7B", "UI-TARS-1.5-7B", "Valen-Decision-1.5-0.8B"},
     )
     lb_svg = build_svg_scatter(
         chart_id="livebench",
@@ -416,8 +506,8 @@ def main() -> int:
             "Valen-Decision-1.5 0.8B",
             "LFM3-VL-2B-CU (Q8_0)",
             "Deixis-0.8B (Q8_0)",
-            "Valen-Decision-1.5 4B",
-            "Qwen3-VL-4B-Instruct",
+            "OpenSkydive-9B-preview (v0.2, action_only)",
+            "Holo4-27B",
             "Holo-3.1 9B",
             "Fara-7B",
             "UI-Venus-Ground-7B",
@@ -425,17 +515,23 @@ def main() -> int:
     )
 
     page = BENCH_HTML.read_text(encoding="utf-8")
+    if cb_pts and "<!-- AUTO:CAPBENCH_CHART:START -->" in page:
+        page = replace_block(page, "CAPBENCH_CHART", cb_svg)
+        page = replace_block(page, "CAPBENCH_TABLE", build_capbench_table(cb))
+        page = re.sub(r"SkydiveCapBench v0\.1, \d+ model configs", f"SkydiveCapBench v0.1, {len(cb)} model configs", page)
     page = replace_block(page, "SSP_CHART", ssp_svg)
     page = replace_block(page, "SSP_TABLE", build_ssp_table(ssp))
     page = replace_block(page, "DEIXIS_TABLE", build_deixis_table(db))
     page = replace_block(page, "LB_CHART", lb_svg)
     page = replace_block(page, "LB_TABLE", build_livebench_table(lb))
-    page = re.sub(r"ScreenSpot-Pro-100, \d+ models", f"ScreenSpot-Pro-100, {len(ssp)} models", page)
-    page = re.sub(r"DeixisBench EN150(?:, \d+ models)?", f"DeixisBench EN150, {len(db)} models", page)
-    page = re.sub(r"we evaluated \d+ models \(both PyTorch bf16", f"we evaluated {len(db)} models (both PyTorch bf16", page)
-    page = re.sub(r"Reaction-speed diagnostic \(\d+ models", f"Reaction-speed diagnostic ({len(lb)} models", page)
+    page = re.sub(r"ScreenSpot-Pro-100, \d+ (?:models|model configs)", f"ScreenSpot-Pro-100, {len(ssp)} model configs", page)
+    page = re.sub(r"DeixisBench EN150(?:, \d+ (?:models|model configs))?", f"DeixisBench EN150, {len(db)} model configs", page)
+    page = re.sub(r"we evaluated \d+ (?:models|model configs) \(both PyTorch bf16", f"we evaluated {len(db)} model configs (both PyTorch bf16", page)
+    page = re.sub(r"Reaction-speed diagnostic \(\d+ (?:models|model configs)", f"Reaction-speed diagnostic ({len(lb)} model configs", page)
+    page = re.sub(r"All \d+ (?:models|model configs) from the table below are plotted above", f"All {len(ssp)} model configs from the table below are plotted above", page, count=1)
+    page = re.sub(r"All \d+ (?:models|model configs) from the LiveBench table below", f"All {len(lb)} model configs from the LiveBench table below", page)
     BENCH_HTML.write_text(page, encoding="utf-8")
-    print(f"Rendered synced SVG charts & tables: ScreenSpot-Pro-100 ({len(ssp)} models), DeixisBench ({len(db)} models), LiveBench ({len(lb)} models).")
+    print(f"Rendered synced SVG charts & tables: CapBench ({len(cb)}), ScreenSpot-Pro-100 ({len(ssp)}), DeixisBench ({len(db)}), LiveBench ({len(lb)}).")
     return 0
 
 

@@ -145,16 +145,17 @@
         "Linux",
         "macOS"
       ],
-      "date": "2026-12-17",
-      "summary": "Full-parameter 9.42B post-training of Lumine-2 merged 50/50 via WiSE-FT (Dense K=880 default + experimental 6.25M sparse visual router, scripts, logs, and 5 uncut 1x demos). Hits 19/19 (Rep 1) and 18/19 (Rep 2, 7.3 px, 160.3 ms p50) on suite_720p, 34.2% OSWorld-G, 65.6% live ComponentBench, and 29.2% paired OSWorld holdout-60 with DeepSeek-V4.1-Flash.",
-      "caveat": "Early supervised research preview; long/diagonal drag calibration (28-31% exact), target-absent refusal (50/54 false clicks), and sparse-gaze accuracy drops remain unresolved.",
+      "date": "2026-12-18",
+      "summary": "Full-parameter 9.42B live visual motor post-trained on 100% CC-BY-4.0/MIT data on top of Lumine-2. Runs at 7.7-9.0 Hz (111.7-129.6 ms/step Dense K=880 on RTX PRO 6000) and outputs 30 Hz mouse/keyboard actions plus non-clicking [ANNOTATE:] screen highlights. Reaches 81.7% CleanDrag (3/3 live diagonal drags), 92.5% live annotations with 0% accidental clicks, 98-100% target-absent refusal, 76.0% ComponentBench (5.46 s median), and 40.0% OSWorld Holdout-60 (24/60 Frontier 3-Lane; 33.3% plain).",
+      "caveat": "Uses 17.8-19.2 GB VRAM in fp8-KV SASH serving. Fixed 1280x720 downscaling limits 1-shot 4K icon precision (8.0% raw ScreenSpot-Pro-100; 40.4% full-eval with crop), and long-horizon desktop tasks still pair the 9B motor with an async planner while live conversational voice streaming continues toward v0.3.",
       "links": {
         "weights": "https://huggingface.co/approximatelabs/OpenSkydive-9B-preview",
         "website": "https://openskydive.ai/",
-        "research": "https://openskydive.ai/research/#v01-release",
+        "research": "https://openskydive.ai/research/#v02-release",
         "benchmarks": "https://openskydive.ai/benchmarks/",
         "discord": "https://discord.gg/c8BhwSZxCK",
-        "github": "https://github.com/approximatelabs/OpenSkydive"
+        "github": "https://github.com/approximatelabs/OpenSkydive",
+        "site_repo": "https://github.com/approximatelabs/OpenSkydive.ai"
       },
       "ships_weights": true,
       "open_model": true,
@@ -165,7 +166,7 @@
       "trained_weights": "Yes: 9B live visual motor (v0.2 preview on HF)",
       "app_runner": "Pre-alpha stack (Linux / Mac)",
       "voice_support": "Local voice barge-in",
-      "screen_annotations": "Roadmap"
+      "screen_annotations": "Yes: native [ANNOTATE:] box/circle/arrow highlights (0% clicks)"
     },
     {
       "id": "lumine2",
@@ -1482,16 +1483,14 @@
       "layer": "model",
       "category": "gui-models",
       "creator": "Microsoft",
-      "license": "Check model card",
+      "license": "MIT",
       "open_weights": true,
       "platforms": [
-        "Linux",
-        "macOS",
-        "Windows"
+        "Android"
       ],
       "date": "2026-12-18",
-      "summary": "Four-size Qwen 3.5 GUI-agent family (0.8B, 2B, 4B and 9B) trained for desktop and mobile screen grounding and action prediction, with community GGUF and NVFP4 quantizations available for local runners.",
-      "caveat": "Turn-based screenshot GUI family (pre-Skydive loop); queued for our same-GPU ScreenSpot-Pro-100 and SkydiveLiveBench local benchmark sweep.",
+      "summary": "Four-size Qwen 3.5 GUI-agent family (0.8B, 2B, 4B and 9B) trained for Android mobile screen grounding and action prediction (AndroidWorld), with community GGUF and NVFP4 quantizations.",
+      "caveat": "Microsoft's model card explicitly marks non-Android platforms (desktop and web) as out of scope, so Sico-GUI is intentionally excluded from our desktop ScreenSpot-Pro-100 and OSWorld benchmarks.",
       "links": {
         "weights_9b": "https://huggingface.co/microsoft/Sico-GUI-9B",
         "weights_4b": "https://huggingface.co/microsoft/Sico-GUI-4B",

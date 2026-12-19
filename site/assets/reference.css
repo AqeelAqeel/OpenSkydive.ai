@@ -768,6 +768,11 @@ tr:not(:last-child)>*,thead th{border-bottom:1px solid var(--rule)}
 @media(max-width:600px){
   .probe tbody tr{grid-template-columns:1.1fr 1fr}
 }
+@media(min-width:681px){
+  .capbench-tbl th:nth-child(1){width:24%}
+  .capbench-tbl th:nth-child(n+2){width:auto}
+}
+.capbench-tbl td span:before{content:" · "}
 
 /* Scorecard and suite */
 #scorecard :is(dl,ul){font-size:var(--body);color:var(--text);line-height:1.48;text-wrap:pretty}

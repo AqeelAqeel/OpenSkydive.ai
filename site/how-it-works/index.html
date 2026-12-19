@@ -237,7 +237,7 @@
       <h2>Why true live control needs a new architecture</h2>
       <p>In our <a href="/research/#macos">first macOS recording</a>, OpenSkydive draws a rectangle. By the time the planner asks for another one, the app has switched back to the selection tool. The agent leaves a stray line and never draws the second box.</p>
       <p>A voice app can capture the screen in milliseconds and still wait seconds for a model to answer. Even a fast pointer needs to know when the screen, the plan or your instructions have changed.</p>
-      <p>At Approximate Labs, we’re building a streaming model that learns to watch, listen and plan together. The goal is to let a word like “stop” interrupt a drag. Today’s <a href="/research/#v01-release">OpenSkydive-9B pre&#8209;alpha</a> still uses a separate planner. Its median step took <a href="/benchmarks/#measured">160.3&nbsp;ms</a> in our GPU test, within the 200&nbsp;ms frame interval above.</p>
+      <p>At Approximate Labs, we’re building a streaming model that learns to watch, listen and plan together. The goal is to let spoken instructions steer or interrupt a live drag. Today’s <a href="/research/#v02-release">OpenSkydive-9B v0.2 preview</a> still pairs with a separate async planner for long workflows, running at <a href="/benchmarks/#measured">111.7–149.5&nbsp;ms/step</a> on one GPU, well inside the 200&nbsp;ms live frame window above.</p>
     </div>
     <section class="experience" id="experience" aria-labelledby="exp-title">
       <h2 id="exp-title">What it actually feels like today</h2>
