@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BENCH_JSON = SITE / "benchmarks.json"
 BENCH_HTML = SITE / "benchmarks/index.html"
+COSTS_HTML = SITE / "costs/index.html"
 
 
 def short_label(name: str) -> str:
@@ -438,6 +439,52 @@ def build_capbench_table(cb: dict) -> str:
     return "\n".join(out)
 
 
+def cost_rows(ms: list[dict]) -> list[dict]:
+    """Same-GPU step measurements used by /costs/, fastest first."""
+    return sorted(ms, key=lambda r: r["step_p50_ms"])
+
+
+def build_costs_table(ms: list[dict]) -> str:
+    rows = cost_rows(ms)
+    out = [
+        f'        <table class="probe cost-tbl" role="table" aria-label="Step latency, output tokens and VRAM for {len(rows)} open model configurations on one GPU">',
+        '          <thead role="rowgroup"><tr role="row">',
+        '            <th scope="col" role="columnheader">Model &amp; runtime</th>',
+        '            <th scope="col" role="columnheader">VRAM</th>',
+        '            <th scope="col" role="columnheader">Output tokens / step</th>',
+        '            <th scope="col" role="columnheader">Step p50 / p95</th>',
+        '            <th scope="col" role="columnheader">Steps / s</th>',
+        '            <th scope="col" role="columnheader">What was timed</th>',
+        '          </tr></thead>',
+        '          <tbody role="rowgroup">',
+    ]
+    for r in rows:
+        name = html.escape(r["model"])
+        link = f'<a href="{html.escape(r["repo"])}">{name}</a>' if r.get("repo") else name
+        tokens = f'{r["output_tokens"]}' if r["output_tokens"] else '0 <small>coordinates from a model head</small>'
+        p50 = f'{r["step_p50_ms"]:,.1f}&nbsp;ms'
+        hz = f'{r["cadence_hz"]:.1f}'
+        out.append(
+            f'            <tr role="row">'
+            f'<th role="rowheader" scope="row">{link} <span>{html.escape(r["params"])} · {html.escape(r["runtime"])}</span></th>'
+            f'<td role="cell" data-label="VRAM">{r["vram_gb"]:.1f}&nbsp;GB</td>'
+            f'<td role="cell" data-label="Tokens out / step">{tokens}</td>'
+            f'<td role="cell" data-label="Step p50 / p95">{f"<b>{p50}</b>" if r["meets_5hz"] else p50} <span>{r["step_p95_ms"]:,.1f}&nbsp;ms</span></td>'
+            f'<td role="cell" data-label="Steps / s">{f"<b>{hz}</b>" if r["meets_5hz"] else hz}</td>'
+            f'<td role="cell" data-label="What was timed">{html.escape(r["eval_mode"])}</td>'
+            f'</tr>'
+        )
+    out.append('          </tbody></table>')
+    return "\n".join(out)
+
+
+def build_costs_data(ms: list[dict]) -> str:
+    keep = ("id", "model", "params", "runtime", "eval_mode", "vram_gb", "output_tokens", "step_p50_ms", "step_p95_ms", "cadence_hz", "meets_5hz")
+    rows = [{k: r[k] for k in keep} | {"own": r["id"].startswith("openskydive")} for r in cost_rows(ms)]
+    body = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="cost-data">{body}</script>'
+
+
 def replace_block(text: str, marker: str, content: str) -> str:
     pat = re.compile(rf"(<!-- AUTO:{marker}:START -->).*?(<!-- AUTO:{marker}:END -->)", re.S)
     m = pat.search(text)
@@ -531,7 +578,14 @@ def main() -> int:
     page = re.sub(r"All \d+ (?:models|model configs) from the table below are plotted above", f"All {len(ssp)} model configs from the table below are plotted above", page, count=1)
     page = re.sub(r"All \d+ (?:models|model configs) from the LiveBench table below", f"All {len(lb)} model configs from the LiveBench table below", page)
     BENCH_HTML.write_text(page, encoding="utf-8")
-    print(f"Rendered synced SVG charts & tables: CapBench ({len(cb)}), ScreenSpot-Pro-100 ({len(ssp)}), DeixisBench ({len(db)}), LiveBench ({len(lb)}).")
+
+    ms = data["measured_same_hardware"]
+    costs = COSTS_HTML.read_text(encoding="utf-8")
+    costs = replace_block(costs, "COSTS_TABLE", build_costs_table(ms))
+    costs = replace_block(costs, "COSTS_DATA", build_costs_data(ms))
+    costs = re.sub(r"\(\d+ model configs, one GPU\)", f"({len(ms)} model configs, one GPU)", costs)
+    COSTS_HTML.write_text(costs, encoding="utf-8")
+    print(f"Rendered synced SVG charts & tables: CapBench ({len(cb)}), ScreenSpot-Pro-100 ({len(ssp)}), DeixisBench ({len(db)}), LiveBench ({len(lb)}), Costs ({len(ms)}).")
     return 0
 
 
