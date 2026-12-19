@@ -52,7 +52,7 @@ if (pulse) {
   const isPreview = /^(100\.|127\.|localhost$|\[::1\]$)/.test(location.hostname);
   const replies = {
     'use-local-app': ['Noted. Start with ', 'choosing a local project', '/ecosystem/#which-to-pick'],
-    'follow-models': ['Noted. Check ', 'OpenSkydive-9B v0.1 weights & release notes', '/research/#v01-release'],
+    'follow-models': ['Noted. Check ', 'OpenSkydive-9B v0.2 preview weights & release notes', '/research/#v02-release'],
     'compare-benchmarks': ['Noted. Jump to ', 'SkydiveLiveBench & same-GPU results', '/benchmarks/#livebench'],
     'research-collab': ['Noted. Join builders and researchers in ', 'OpenSkydive Discord', 'https://discord.gg/c8BhwSZxCK'],
   };

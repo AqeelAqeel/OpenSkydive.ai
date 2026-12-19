@@ -135,7 +135,7 @@
     },
     {
       "id": "openskydive",
-      "name": "OpenSkydive-9B (v0.1-pre-alpha)",
+      "name": "OpenSkydive-9B-preview (v0.2)",
       "layer": "model",
       "category": "live-models",
       "creator": "Approximate Labs",
@@ -162,7 +162,7 @@
       "mode": "servo",
       "type": "All 5 layers \u00b7 Live 9B stack",
       "control_loop": "Live continuous: 5 Hz video -> 30 Hz mouse/keys + async planner",
-      "trained_weights": "Yes: 9B live motor (v0.1-pre-alpha on HF)",
+      "trained_weights": "Yes: 9B live visual motor (v0.2 preview on HF)",
       "app_runner": "Pre-alpha stack (Linux / Mac)",
       "voice_support": "Local voice barge-in",
       "screen_annotations": "Roadmap"
