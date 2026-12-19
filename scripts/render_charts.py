@@ -14,6 +14,7 @@ SITE = ROOT / "site"
 BENCH_JSON = SITE / "benchmarks.json"
 BENCH_HTML = SITE / "benchmarks/index.html"
 COSTS_HTML = SITE / "costs/index.html"
+GUIDE_HTML = SITE / "how-it-works/index.html"
 
 
 def short_label(name: str) -> str:
@@ -485,11 +486,59 @@ def build_costs_data(ms: list[dict]) -> str:
     return f'<script type="application/json" id="cost-data">{body}</script>'
 
 
+def fmt_duration(ms: float) -> str:
+    s = ms / 1000
+    if s < 59.95:
+        return f"{s:.1f}&nbsp;s"
+    sec = round(s)
+    if sec < 3600:
+        return f"{sec // 60}m&nbsp;{sec % 60}s"
+    mins = round(s / 60)
+    return f"{mins // 60}h&nbsp;{mins % 60}m"
+
+
+def fmt_money(v: float) -> str:
+    return f"${v:.2g}" if v < 0.01 else f"${v:,.2f}"
+
+
+TEASER_STEPS = 1000
+TEASER_RATE = 2.00  # example $/GPU-hour, stated in the page copy
+
+
+def build_costs_teaser(ms: list[dict]) -> str:
+    """Compact time/cost bars for /how-it-works/: fastest, OpenSkydive, a mid turn-based model, slowest."""
+    rows = cost_rows(ms)
+    turn = [r for r in rows if r.get("approach") == "turn-based"]
+    pick = [rows[0], *[r for r in rows if r["id"].startswith("openskydive")]]
+    if turn:
+        pick.append(turn[(len(turn) - 1) // 2])
+    pick.append(rows[-1])
+    seen, chosen = set(), []
+    for r in sorted(pick, key=lambda r: r["step_p50_ms"]):
+        if r["id"] not in seen:
+            seen.add(r["id"])
+            chosen.append(r)
+    top = chosen[-1]["step_p50_ms"]
+    out = ['      <ol class="cost-bars">']
+    for r in chosen:
+        ms_total = r["step_p50_ms"] * TEASER_STEPS
+        cost = ms_total / 1000 / 3600 * TEASER_RATE
+        width = max(1.5, r["step_p50_ms"] / top * 100)
+        kind = "own" if r["id"].startswith("openskydive") else "other"
+        out.append(
+            f'        <li class="{kind}"><span class="name">{html.escape(r["model"])}</span>'
+            f'<span class="track" aria-hidden="true"><i style="width:{width:.1f}%"></i></span>'
+            f'<span class="val">{fmt_duration(ms_total)} · {fmt_money(cost)}</span></li>'
+        )
+    out.append('      </ol>')
+    return "\n".join(out)
+
+
 def replace_block(text: str, marker: str, content: str) -> str:
     pat = re.compile(rf"(<!-- AUTO:{marker}:START -->).*?(<!-- AUTO:{marker}:END -->)", re.S)
     m = pat.search(text)
     if not m:
-        raise RuntimeError(f"Missing marker <!-- AUTO:{marker}:START --> in benchmarks/index.html")
+        raise RuntimeError(f"Missing marker <!-- AUTO:{marker}:START -->")
     return text[:m.start(1)] + m.group(1) + "\n" + content + "\n" + m.group(2) + text[m.end(2):]
 
 
@@ -585,6 +634,8 @@ def main() -> int:
     costs = replace_block(costs, "COSTS_DATA", build_costs_data(ms))
     costs = re.sub(r"\(\d+ model configs, one GPU\)", f"({len(ms)} model configs, one GPU)", costs)
     COSTS_HTML.write_text(costs, encoding="utf-8")
+    guide = GUIDE_HTML.read_text(encoding="utf-8")
+    GUIDE_HTML.write_text(replace_block(guide, "COSTS_TEASER", build_costs_teaser(ms)), encoding="utf-8")
     print(f"Rendered synced SVG charts & tables: CapBench ({len(cb)}), ScreenSpot-Pro-100 ({len(ssp)}), DeixisBench ({len(db)}), LiveBench ({len(lb)}), Costs ({len(ms)}).")
     return 0
 
