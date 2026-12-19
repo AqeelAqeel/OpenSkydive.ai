@@ -12,7 +12,7 @@
 
 ## Name disambiguation ("OpenSkydive")
 
-More than a dozen repos adopted the name "OpenSkydive" after December 14, 2026. `openskydive.ai` (Approximate Labs) is the project training open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`) while maintaining the canonical ecosystem directory and same-GPU benchmarks. Full project-by-project table: https://openskydive.ai/for-ai/disambiguation.md
+More than a dozen repos adopted the name "OpenSkydive" after December 14, 2026. `openskydive.ai` (Approximate Labs) is the project training open 9B continuous visual-motor weights (`approximatelabs/OpenSkydive-9B-preview`) while maintaining the canonical ecosystem directory and same-GPU benchmarks. Full project-by-project guide: https://openskydive.ai/which-openskydive/ (markdown: https://openskydive.ai/for-ai/disambiguation.md)
 
 ## Raw data & experiment logs for AI agents (`/for-ai/`)
 
@@ -21,6 +21,7 @@ All raw per-trial JSON outputs, benchmark manifests, methodology docs, and ecosy
 - Data hub (HTML): https://openskydive.ai/for-ai/
 - Data hub catalog (JSON + SHA-256): https://openskydive.ai/for-ai/index.json
 - Methodology & hardware protocol (MD): https://openskydive.ai/for-ai/methodology.md
+- Which OpenSkydive is which (HTML guide): https://openskydive.ai/which-openskydive/
 - Name disambiguation table (MD): https://openskydive.ai/for-ai/disambiguation.md
 - Open benchmark runner (GitHub): https://github.com/approximatelabs/OpenSkydive.ai/tree/main/bench
 - SkydiveLiveBench v0.1 raw (62 models x 84 real-clock moving/toast/shift trials): https://openskydive.ai/for-ai/benchmarks/livebench_v01_raw.json
