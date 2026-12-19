@@ -1,36 +1,62 @@
 // Hardware fit: the tier header over "Choosing a project" sticks while you read
-// the rows below it. Pick a tier to light up that column on every row.
+// the rows. Open a tier for its details; its column stays lit after you close it.
 (() => {
   const guide = document.getElementById('which-to-pick');
   const bar = guide && guide.querySelector('.fit-bar');
-  if (!bar) return;
+  const modal = document.getElementById('tier-modal');
+  if (!bar || !modal || typeof modal.showModal !== 'function') return;
 
-  const toggle = bar.querySelector('.fit-toggle');
-  const tierButtons = [...bar.querySelectorAll('[data-tier]')];
-  const cells = [...guide.querySelectorAll('.fit li[data-tier]')];
-  const status = bar.querySelector('#fit-status');
+  const tierButtons = [...bar.querySelectorAll('button[data-tier]')];
+  const rows = [...guide.querySelectorAll('.guide-row')];
+  const title = modal.querySelector('#tier-modal-title');
+  const list = modal.querySelector('.tier-projects');
+  let opener = null;
 
-  function setOpen(open) {
-    bar.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Hide specs' : 'Show specs';
-  }
-  const wide = window.matchMedia('(min-width: 700px)');
-  toggle.hidden = false;
-  setOpen(wide.matches);
-  toggle.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
-
-  function pick(tier) {
+  function highlight(tier) {
     if (tier) guide.dataset.tier = tier;
     else delete guide.dataset.tier;
     for (const b of tierButtons) b.setAttribute('aria-pressed', String(b.dataset.tier === tier));
-    for (const li of cells) li.classList.toggle('on', li.dataset.tier === tier);
-    const name = tier && bar.querySelector(`[data-tier="${tier}"] b`).textContent;
-    status.textContent = name ? `Showing fit for ${name}. Press again to clear.` : 'Showing all tiers.';
+    for (const li of guide.querySelectorAll('.fit li')) li.classList.toggle('on', li.dataset.tier === tier);
   }
-  for (const b of tierButtons) {
-    b.addEventListener('click', () => pick(guide.dataset.tier === b.dataset.tier ? null : b.dataset.tier));
+
+  function open(button) {
+    const tier = button.dataset.tier;
+    opener = button;
+    title.textContent = button.querySelector('b').textContent;
+    for (const d of modal.querySelectorAll('.tier-detail')) d.hidden = d.dataset.tier !== tier;
+    list.replaceChildren(...rows.map(row => {
+      const cell = row.querySelector(`.fit li[data-tier="${tier}"]`);
+      const h3 = row.querySelector('h3').cloneNode(true);
+      const org = h3.querySelector('span');
+      if (org) org.remove();
+      const li = document.createElement('li');
+      const go = document.createElement('button');
+      go.type = 'button';
+      go.innerHTML = `<span class="mark" role="img"></span><b></b><span></span>`;
+      go.querySelector('.mark').setAttribute('aria-label', cell.querySelector('.mark').getAttribute('aria-label'));
+      go.querySelector('.mark').parentElement.dataset.fit = cell.dataset.fit;
+      go.querySelector('b').textContent = h3.textContent.trim();
+      const os = document.createElement('small');
+      os.textContent = row.querySelector('.fit-os').lastChild.textContent;
+      go.querySelector('b').append(os);
+      go.querySelector('span:not(.mark)').textContent = cell.querySelector('.fit-note').textContent;
+      go.addEventListener('click', () => {
+        modal.close();
+        row.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      });
+      li.append(go);
+      return li;
+    }));
+    highlight(tier);
+    modal.showModal();
+    modal.scrollTop = 0;
   }
+
+  for (const b of tierButtons) b.addEventListener('click', () => open(b));
+  modal.querySelector('.tier-clear').addEventListener('click', () => { highlight(null); modal.close(); });
+  // A click on the backdrop lands on the dialog element itself.
+  modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+  modal.addEventListener('close', () => { if (opener && document.contains(opener)) opener.focus({preventScroll: true}); });
 
   // Shadow once the bar is pinned to the top of the viewport.
   if ('IntersectionObserver' in window) {
@@ -42,10 +68,9 @@
     }).observe(sentinel);
   }
 
-  // Arriving from "Choose a project": open the specs and draw the eye to the bar.
+  // Arriving from "Choose a project": draw the eye to the bar.
   function arrive() {
     if (location.hash !== '#which-to-pick') return;
-    if (wide.matches) setOpen(true);
     bar.classList.remove('flash');
     void bar.offsetWidth;
     bar.classList.add('flash');
